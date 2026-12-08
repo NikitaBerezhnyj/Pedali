@@ -74,9 +74,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareRideTitle => 'Поділитися поїздкою';
 
   @override
-  String get shareImageError => 'Не вдалося підготувати зображення';
-
-  @override
   String get shareMovingTimeLabel => 'ЧАС У РУСІ';
 
   @override

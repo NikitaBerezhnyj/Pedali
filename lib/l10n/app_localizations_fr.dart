@@ -74,9 +74,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareRideTitle => 'Partager la sortie';
 
   @override
-  String get shareImageError => 'Impossible de préparer l’image';
-
-  @override
   String get shareMovingTimeLabel => 'TEMPS EN MOUVEMENT';
 
   @override

@@ -27,7 +27,6 @@
     }
   },
   "shareRideTitle": "Compartir salida",
-  "shareImageError": "No se pudo preparar la imagen",
   "shareMovingTimeLabel": "TIEMPO EN MOVIMIENTO",
   "shareAvgSpeedLabel": "VEL. MEDIA",
   "shareMaxSpeedLabel": "VEL. MÁXIMA",

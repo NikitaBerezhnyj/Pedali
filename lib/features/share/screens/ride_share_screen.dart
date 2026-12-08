@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kolo_share/kolo_share.dart';
 import 'package:pedali/features/share/domain/share_card_data.dart';
 import 'package:pedali/features/share/widgets/ride_share_card.dart';
-import 'package:pedali/features/share/widgets/share_card_screen.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class RideShareScreen extends StatelessWidget {
@@ -16,8 +16,9 @@ class RideShareScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
 
-    return ShareCardScreen(
+    return KoloShareCardScreen(
       title: t.shareRideTitle,
+      fileName: 'pedali_ride',
       card: RideShareCard(data: data),
     );
   }

@@ -210,12 +210,6 @@ abstract class AppLocalizations {
   /// **'Share ride'**
   String get shareRideTitle;
 
-  /// No description provided for @shareImageError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t prepare the image'**
-  String get shareImageError;
-
   /// No description provided for @shareMovingTimeLabel.
   ///
   /// In en, this message translates to:

@@ -27,7 +27,6 @@
     }
   },
   "shareRideTitle": "Share ride",
-  "shareImageError": "Couldn't prepare the image",
   "shareMovingTimeLabel": "MOVING TIME",
   "shareAvgSpeedLabel": "AVG. SPEED",
   "shareMaxSpeedLabel": "MAX. SPEED",

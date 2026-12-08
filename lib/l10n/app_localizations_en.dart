@@ -73,9 +73,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareRideTitle => 'Share ride';
 
   @override
-  String get shareImageError => 'Couldn\'t prepare the image';
-
-  @override
   String get shareMovingTimeLabel => 'MOVING TIME';
 
   @override
