@@ -29,7 +29,10 @@ class SpeedLegend extends ConsumerWidget {
     );
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: KoloSpace.sm,
+      ),
       decoration: BoxDecoration(
         color: cs.surface.withValues(alpha: 0.92),
         borderRadius: KoloRadius.inner,
@@ -38,7 +41,7 @@ class SpeedLegend extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(units.formatSpeed(scale.minMps, t), style: labelStyle),
-          const SizedBox(width: 8),
+          const SizedBox(width: KoloSpace.sm),
           Container(
             width: 56,
             height: 6,
@@ -47,7 +50,7 @@ class SpeedLegend extends ConsumerWidget {
               gradient: const LinearGradient(colors: SpeedColorScale.palette),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: KoloSpace.sm),
           Text(units.formatSpeed(scale.maxMps, t), style: labelStyle),
         ],
       ),

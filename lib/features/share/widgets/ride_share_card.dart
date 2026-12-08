@@ -65,7 +65,7 @@ class RideShareCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(vertical: KoloSpace.sm),
                     child: SizedBox.expand(
                       child: CustomPaint(
                         painter: RoutePainter(
@@ -133,7 +133,7 @@ class _Stat extends StatelessWidget {
               letterSpacing: 1.2,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: KoloSpace.xs),
           Text(
             value,
             maxLines: 1,

@@ -85,7 +85,7 @@ class AchievementShareCard extends StatelessWidget {
                           letterSpacing: 1.2,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: KoloSpace.xs),
                       Text(
                         label,
                         maxLines: 1,
@@ -97,7 +97,7 @@ class AchievementShareCard extends StatelessWidget {
                           height: 1,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: KoloSpace.sm),
                       Text(
                         description,
                         textAlign: TextAlign.center,

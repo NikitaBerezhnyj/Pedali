@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:pedali/core/widgets/app_circle_button.dart';
@@ -86,7 +87,7 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
                         tooltip: t.showFullRoute,
                         onPressed: () => _controller.fitCamera(_fit),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: KoloSpace.sm),
                       const RouteColorModeButton(),
                     ],
                   ),

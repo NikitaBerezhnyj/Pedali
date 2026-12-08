@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/core/widgets/app_circle_button.dart';
 import 'package:pedali/features/recording/domain/recorder_state.dart';
@@ -38,7 +39,7 @@ class RecordingControls extends StatelessWidget {
               tooltip: t.pause,
               onPressed: onPause,
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: KoloSpace.sm),
             stop,
           ],
         );
@@ -52,7 +53,7 @@ class RecordingControls extends StatelessWidget {
               tooltip: t.resume,
               onPressed: onResume,
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: KoloSpace.sm),
             stop,
           ],
         );

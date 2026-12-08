@@ -147,7 +147,7 @@ class RideDetailScreen extends ConsumerWidget {
                       includeTime: true,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: KoloSpace.md),
                   KoloAsyncView(
                     value: ref.watch(routePointsProvider(rideId)),
                     loading: const KoloSkeleton(
