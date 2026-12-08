@@ -17,7 +17,8 @@ List<double> smoothedSpeeds(List<TrackPoint> points, {int window = 11}) {
 
 double _rawSpeed(List<TrackPoint> points, int i) {
   final reported = points[i].speedMps;
-  if (reported != null) return reported;
+  // Android reports 0 when it has no speed, not only when standing still.
+  if (reported != null && reported > 0) return reported;
 
   final a = points[i > 0 ? i - 1 : i];
   final b = points[i > 0 ? i : i + 1];
