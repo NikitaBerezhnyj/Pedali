@@ -45,196 +45,196 @@ class AppLocalizationsEs extends AppLocalizations {
   String get keepScreenOnDescription => 'Consume más batería';
 
   @override
-  String get statsTitle => 'Statistiques';
+  String get statsTitle => 'Estadísticas';
 
   @override
-  String get statsEmptyTitle => 'Vos records apparaîtront ici';
+  String get statsEmptyTitle => 'Tus récords aparecerán aquí';
 
   @override
-  String get statsEmptyDescription => 'Enregistrez votre première sortie pour commencer à suivre vos statistiques.';
+  String get statsEmptyDescription => 'Registra tu primera salida para empezar a consultar tus estadísticas.';
 
   @override
-  String get recordsTitle => 'Records';
+  String get recordsTitle => 'Récords';
 
   @override
-  String get longestRideLabel => 'Sortie la plus longue';
+  String get longestRideLabel => 'Salida más larga';
 
   @override
-  String get fastestRideLabel => 'Sortie la plus rapide';
+  String get fastestRideLabel => 'Salida más rápida';
 
   @override
-  String get longestRideByTimeLabel => 'Sortie la plus longue en durée';
+  String get longestRideByTimeLabel => 'Salida de mayor duración';
 
   @override
-  String get monthlyStatsTitle => 'Par mois';
+  String get monthlyStatsTitle => 'Por mes';
 
   @override
-  String get monthlyStatsErrorTitle => 'Impossible de charger les statistiques';
+  String get monthlyStatsErrorTitle => 'No se pudieron cargar las estadísticas';
 
   @override
-  String get monthlyStatsEmpty => 'Aucune donnée pour le moment';
+  String get monthlyStatsEmpty => 'Todavía no hay datos';
 
   @override
   String monthlyStatsSubtitle(int rideCount, String duration) {
     String _temp0 = intl.Intl.pluralLogic(
       rideCount,
       locale: localeName,
-      other: '$rideCount sorties',
-      one: '$rideCount sortie',
-      zero: 'Aucune sortie',
+      other: '$rideCount salidas',
+      one: '$rideCount salida',
+      zero: 'Ninguna salida',
     );
     return '$_temp0 • $duration';
   }
 
   @override
-  String get shareRideTitle => 'Partager la sortie';
+  String get shareRideTitle => 'Compartir salida';
 
   @override
-  String get shareButton => 'Partager';
+  String get shareButton => 'Compartir';
 
   @override
-  String get shareImageError => 'Impossible de préparer l’image';
+  String get shareImageError => 'No se pudo preparar la imagen';
 
   @override
-  String get shareMovingTimeLabel => 'TEMPS EN MOUVEMENT';
+  String get shareMovingTimeLabel => 'TIEMPO EN MOVIMIENTO';
 
   @override
-  String get shareAvgSpeedLabel => 'VIT. MOYENNE';
+  String get shareAvgSpeedLabel => 'VEL. MEDIA';
 
   @override
-  String get shareMaxSpeedLabel => 'VIT. MAXIMALE';
+  String get shareMaxSpeedLabel => 'VEL. MÁXIMA';
 
   @override
-  String get finishRideTitle => 'Terminer la sortie ?';
+  String get finishRideTitle => '¿Finalizar salida?';
 
   @override
-  String get finishRideMessage => 'L’enregistrement s’arrêtera et la sortie sera enregistrée.';
+  String get finishRideMessage => 'La grabación se detendrá y la salida se guardará.';
 
   @override
-  String get finishRideConfirm => 'Terminer';
+  String get finishRideConfirm => 'Finalizar';
 
   @override
-  String get shortRideTitle => 'Sortie très courte';
+  String get shortRideTitle => 'Salida muy corta';
 
   @override
-  String get shortRideMessage => 'La sauvegarder quand même ?';
+  String get shortRideMessage => '¿Guardarla de todos modos?';
 
   @override
-  String get saveRide => 'Enregistrer';
+  String get saveRide => 'Guardar';
 
   @override
-  String get discardRide => 'Supprimer';
+  String get discardRide => 'Eliminar';
 
   @override
-  String get back => 'Retour';
+  String get back => 'Atrás';
 
   @override
-  String get myLocation => 'Ma position';
+  String get myLocation => 'Mi ubicación';
 
   @override
-  String get gpsUnstable => 'GPS instable — enregistrement en pause';
+  String get gpsUnstable => 'El GPS es inestable — grabación en pausa';
 
   @override
-  String get gpsSearching => 'GPS : recherche du signal';
+  String get gpsSearching => 'GPS: buscando señal';
 
   @override
   String gpsAccuracy(int accuracy) {
-    return 'GPS : ±$accuracy m';
+    return 'GPS: ±$accuracy m';
   }
 
   @override
-  String get finish => 'Terminer';
+  String get finish => 'Finalizar';
 
   @override
-  String get pause => 'Pause';
+  String get pause => 'Pausa';
 
   @override
-  String get resume => 'Reprendre';
+  String get resume => 'Continuar';
 
   @override
-  String get distance => 'distance';
+  String get distance => 'distancia';
 
   @override
-  String get movingTime => 'Temps en mouvement';
+  String get movingTime => 'Tiempo en movimiento';
 
   @override
-  String get elapsedTime => 'Temps total';
+  String get elapsedTime => 'Tiempo total';
 
   @override
-  String get averageSpeedShort => 'Vit. moyenne';
+  String get averageSpeedShort => 'Vel. media';
 
   @override
-  String get maximumShort => 'Max.';
+  String get maximumShort => 'Máx.';
 
   @override
-  String get deleteRideTitle => 'Supprimer la sortie ?';
+  String get deleteRideTitle => '¿Eliminar salida?';
 
   @override
-  String get deleteRideMessage => 'La sortie et son itinéraire seront définitivement supprimés.';
+  String get deleteRideMessage => 'La salida y su ruta se eliminarán permanentemente.';
 
   @override
-  String get delete => 'Supprimer';
+  String get delete => 'Eliminar';
 
   @override
-  String get rideDetailsTitle => 'Détails de la sortie';
+  String get rideDetailsTitle => 'Detalles de la salida';
 
   @override
-  String get share => 'Partager';
+  String get share => 'Compartir';
 
   @override
-  String get rideLoadError => 'Impossible de charger la sortie';
+  String get rideLoadError => 'No se pudo cargar la salida';
 
   @override
-  String get rideNotFoundTitle => 'Sortie introuvable';
+  String get rideNotFoundTitle => 'Salida no encontrada';
 
   @override
-  String get rideNotFoundDescription => 'Elle a peut-être déjà été supprimée.';
+  String get rideNotFoundDescription => 'Es posible que ya haya sido eliminada.';
 
   @override
-  String get routeLoadError => 'Impossible de charger l’itinéraire';
+  String get routeLoadError => 'No se pudo cargar la ruta';
 
   @override
-  String get achievements => 'Succès';
+  String get achievements => 'Logros';
 
   @override
-  String get longestRideAchievement => 'Sortie la plus longue';
+  String get longestRideAchievement => 'Salida más larga';
 
   @override
-  String get highestAverageSpeedAchievement => 'Vitesse moyenne la plus élevée';
+  String get highestAverageSpeedAchievement => 'Mayor velocidad media';
 
   @override
-  String get longestMovingTimeAchievement => 'Temps en mouvement le plus long';
+  String get longestMovingTimeAchievement => 'Mayor tiempo en movimiento';
 
   @override
-  String get stats => 'Statistiques';
+  String get stats => 'Estadísticas';
 
   @override
-  String get totalTime => 'Temps total';
+  String get totalTime => 'Tiempo total';
 
   @override
-  String get averageSpeed => 'Vitesse moyenne';
+  String get averageSpeed => 'Velocidad media';
 
   @override
-  String get maximumSpeed => 'Vitesse maximale';
+  String get maximumSpeed => 'Velocidad máxima';
 
   @override
-  String get unfinishedRideTitle => 'Sortie inachevée';
+  String get unfinishedRideTitle => 'Salida sin terminar';
 
   @override
   String unfinishedRideMessage(String ago, String distance) {
-    return 'Il semble que l’application se soit fermée pendant l’enregistrement.\n\nCommencée il y a $ago · $distance\n\nVoulez-vous continuer cette sortie ou supprimer l’enregistrement ?';
+    return 'Parece que la aplicación se cerró durante la grabación.\n\nIniciada hace $ago · $distance\n\n¿Quieres continuar esta salida o eliminar la grabación?';
   }
 
   @override
-  String get continueLabel => 'Continuer';
+  String get continueLabel => 'Continuar';
 
   @override
   String startedDaysAgo(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'il y a $count jours',
-      one: 'il y a $count jour',
+      other: 'hace $count días',
+      one: 'hace $count día',
     );
     return '$_temp0';
   }
@@ -244,8 +244,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'il y a $count heures',
-      one: 'il y a $count heure',
+      other: 'hace $count horas',
+      one: 'hace $count hora',
     );
     return '$_temp0';
   }
@@ -255,29 +255,29 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'il y a $count minutes',
-      one: 'il y a $count minute',
+      other: 'hace $count minutos',
+      one: 'hace $count minuto',
     );
     return '$_temp0';
   }
 
   @override
-  String get startedJustNow => 'à l’instant';
+  String get startedJustNow => 'justo ahora';
 
   @override
-  String get statistics => 'Statistiques';
+  String get statistics => 'Estadísticas';
 
   @override
-  String get settings => 'Paramètres';
+  String get settings => 'Ajustes';
 
   @override
-  String get rideListEmptyTitle => 'À vélo !';
+  String get rideListEmptyTitle => 'Hora de salir';
 
   @override
-  String get rideListEmptyDescription => 'Enregistrez votre première sortie et elle apparaîtra ici.';
+  String get rideListEmptyDescription => 'Registra tu primera salida y aparecerá aquí.';
 
   @override
-  String get startRide => 'Commencer la sortie';
+  String get startRide => 'Comenzar salida';
 
   @override
   String get routeNotVisibleTitle => 'La ruta aún no está disponible';
