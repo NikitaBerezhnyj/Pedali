@@ -124,7 +124,6 @@
   "achievementDescMaxSpeed": "Reach {n} km/h",
   "achievementDescRideDuration": "Keep moving for {count, plural, one{{count} hour} other{{count} hours}} in a single ride",
   "achievementProgress": "{current} / {target}",
-  "achievementCompleted": "Completed",
   "shareAchievementTitle": "Share achievement",
   "recordLongestDistance": "Longest by distance",
   "recordLongestTime": "Longest by time",
@@ -135,7 +134,5 @@
   "ridePaused": "Ride paused",
   "recordingNotificationText": "Recording your ride",
   "locationAccessError": "Location access unavailable. Check the permission and make sure location is turned on.",
-  "achievementUnlocked": "New achievement",
-  "viewAllAchievements": "All achievements",
   "routeColorTooltip": "Route color"
 }

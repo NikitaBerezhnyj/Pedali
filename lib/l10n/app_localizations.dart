@@ -690,12 +690,6 @@ abstract class AppLocalizations {
   /// **'{current} / {target}'**
   String achievementProgress(Object current, Object target);
 
-  /// No description provided for @achievementCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get achievementCompleted;
-
   /// No description provided for @shareAchievementTitle.
   ///
   /// In en, this message translates to:
@@ -755,18 +749,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location access unavailable. Check the permission and make sure location is turned on.'**
   String get locationAccessError;
-
-  /// No description provided for @achievementUnlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'New achievement'**
-  String get achievementUnlocked;
-
-  /// No description provided for @viewAllAchievements.
-  ///
-  /// In en, this message translates to:
-  /// **'All achievements'**
-  String get viewAllAchievements;
 
   /// No description provided for @routeColorTooltip.
   ///

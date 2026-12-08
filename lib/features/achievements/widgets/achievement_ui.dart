@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
@@ -37,6 +38,15 @@ extension AchievementUi on Achievement {
     AchievementMetric.maxSpeed => t.achievementDescMaxSpeed(target),
     AchievementMetric.rideDuration => t.achievementDescRideDuration(target),
   };
+
+  KoloAchievement card(AppLocalizations t) => KoloAchievement(
+    icon: metric.icon,
+    title: label(t),
+    description: description(t),
+    achieved: achieved,
+    progress: progress,
+    progressText: progressText(t),
+  );
 
   String progressText(AppLocalizations t) {
     final isHours = metric == AchievementMetric.rideDuration;

@@ -124,7 +124,6 @@
   "achievementDescMaxSpeed": "Розженіться до {n} км/год",
   "achievementDescRideDuration": "Будьте в русі {count, plural, one{{count} годину} few{{count} години} many{{count} годин} other{{count} години}} за одну поїздку",
   "achievementProgress": "{current} / {target}",
-  "achievementCompleted": "Виконано",
   "shareAchievementTitle": "Поділитися досягненням",
   "recordLongestDistance": "Найдовша за відстанню",
   "recordLongestTime": "Найдовша за часом",
@@ -135,7 +134,5 @@
   "ridePaused": "Поїздка на паузі",
   "recordingNotificationText": "Записую поїздку",
   "locationAccessError": "Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.",
-  "achievementUnlocked": "Нове досягнення",
-  "viewAllAchievements": "Усі досягнення",
   "routeColorTooltip": "Колір маршруту"
 }

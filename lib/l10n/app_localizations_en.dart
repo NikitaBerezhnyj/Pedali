@@ -383,9 +383,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get achievementCompleted => 'Completed';
-
-  @override
   String get shareAchievementTitle => 'Share achievement';
 
   @override
@@ -415,12 +412,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get locationAccessError =>
       'Location access unavailable. Check the permission and make sure location is turned on.';
-
-  @override
-  String get achievementUnlocked => 'New achievement';
-
-  @override
-  String get viewAllAchievements => 'All achievements';
 
   @override
   String get routeColorTooltip => 'Route color';

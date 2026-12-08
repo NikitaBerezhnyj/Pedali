@@ -165,7 +165,7 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
 
     if (unlocked.isEmpty || !mounted) return;
 
-    await Navigator.push(context, AchievementUnlockScreen.route(unlocked));
+    await Navigator.push(context, achievementUnlockRoute(unlocked));
   }
 
   @override

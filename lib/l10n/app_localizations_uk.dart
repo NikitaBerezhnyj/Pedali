@@ -395,9 +395,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get achievementCompleted => 'Виконано';
-
-  @override
   String get shareAchievementTitle => 'Поділитися досягненням';
 
   @override
@@ -427,12 +424,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get locationAccessError =>
       'Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.';
-
-  @override
-  String get achievementUnlocked => 'Нове досягнення';
-
-  @override
-  String get viewAllAchievements => 'Усі досягнення';
 
   @override
   String get routeColorTooltip => 'Колір маршруту';
