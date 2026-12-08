@@ -28,7 +28,7 @@ class RecordingPanel extends StatelessWidget {
 
   static const sheetMin = 0.10;
   static const sheetInitial = 0.30;
-  static const sheetMax = 0.30;
+  static const sheetMax = 0.5;
 
   @override
   Widget build(BuildContext context) {
