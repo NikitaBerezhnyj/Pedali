@@ -513,29 +513,29 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/kolo_app"
-      ref: "v0.3.0"
-      resolved-ref: "180480c3fb36e89dcb8371d1716c15a87f3adca4"
+      ref: "v0.3.1"
+      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.0"
+    version: "0.3.1"
   kolo_share:
     dependency: "direct main"
     description:
       path: "packages/kolo_share"
-      ref: "v0.3.0"
-      resolved-ref: "180480c3fb36e89dcb8371d1716c15a87f3adca4"
+      ref: "v0.3.1"
+      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.0"
+    version: "0.3.1"
   kolo_ui:
     dependency: transitive
     description:
       path: "packages/kolo_ui"
-      ref: "180480c3fb36e89dcb8371d1716c15a87f3adca4"
-      resolved-ref: "180480c3fb36e89dcb8371d1716c15a87f3adca4"
+      ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
+      resolved-ref: "6ff7087cef4f2dd24c834de742f138713cb900f4"
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.3.0"
+    version: "0.3.1"
   latlong2:
     dependency: "direct main"
     description:
