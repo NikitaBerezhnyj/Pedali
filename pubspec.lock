@@ -521,20 +521,20 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/kolo_app"
-      ref: "v0.1.0"
-      resolved-ref: "557cabda08dd9b3be79baa4a02292d037973dfb2"
+      ref: "v0.2.0"
+      resolved-ref: b7d73fcbf92f59a94d2dd91c480738b28df726f2
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.1.0"
+    version: "0.2.0"
   kolo_ui:
     dependency: transitive
     description:
       path: "packages/kolo_ui"
-      ref: "557cabda08dd9b3be79baa4a02292d037973dfb2"
-      resolved-ref: "557cabda08dd9b3be79baa4a02292d037973dfb2"
+      ref: b7d73fcbf92f59a94d2dd91c480738b28df726f2
+      resolved-ref: b7d73fcbf92f59a94d2dd91c480738b28df726f2
       url: "https://github.com/NikitaBerezhnyj/kolo-core.git"
     source: git
-    version: "0.1.0"
+    version: "0.2.0"
   latlong2:
     dependency: "direct main"
     description:
