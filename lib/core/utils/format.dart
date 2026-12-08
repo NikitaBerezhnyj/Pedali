@@ -7,10 +7,10 @@ String formatDuration(Duration duration, AppLocalizations t) {
   final s = duration.inSeconds.remainder(60);
 
   if (h > 0) {
-    return '${h}${t.hourShort} ${m}${t.minuteShort}';
+    return '$h${t.hourShort} $m${t.minuteShort}';
   }
 
-  return '${m}${t.minuteShort} ${s}${t.secondShort}';
+  return '$m${t.minuteShort} $s${t.secondShort}';
 }
 
 String formatStartedAt(
