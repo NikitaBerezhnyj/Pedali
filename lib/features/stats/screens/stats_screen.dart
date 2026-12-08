@@ -40,7 +40,10 @@ class StatsScreen extends ConsumerWidget {
               message: t.statsEmptyDescription,
             )
           : ListView(
-              padding: const EdgeInsets.all(KoloSpace.md),
+              padding: EdgeInsets.symmetric(
+                horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+                vertical: KoloSpace.md,
+              ),
               children: [
                 KoloSection(
                   title: t.recordsTitle,

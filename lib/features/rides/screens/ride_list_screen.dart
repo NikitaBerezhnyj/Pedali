@@ -223,7 +223,12 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(KoloSpace.md),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: koloSidePadding(
+                      MediaQuery.sizeOf(context).width,
+                    ),
+                    vertical: KoloSpace.md,
+                  ),
                   itemCount: rides.length,
                   itemBuilder: (context, i) {
                     final ride = rides[i];

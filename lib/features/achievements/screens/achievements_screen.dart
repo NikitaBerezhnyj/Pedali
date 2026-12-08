@@ -23,7 +23,10 @@ class AchievementsScreen extends ConsumerWidget {
         errorMessage: t.ridesLoadError,
         onRetry: () => ref.invalidate(finishedRidesProvider),
         data: (achievements) => ListView(
-          padding: const EdgeInsets.all(KoloSpace.md),
+          padding: EdgeInsets.symmetric(
+            horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+            vertical: KoloSpace.md,
+          ),
           children: [
             for (final metric in AchievementMetric.values)
               Padding(

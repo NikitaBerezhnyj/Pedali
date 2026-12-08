@@ -132,7 +132,10 @@ class RideDetailScreen extends ConsumerWidget {
           return SafeArea(
             top: false,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(KoloSpace.md),
+              padding: EdgeInsets.symmetric(
+                horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+                vertical: KoloSpace.md,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
