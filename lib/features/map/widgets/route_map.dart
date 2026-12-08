@@ -96,7 +96,7 @@ class RouteMap extends StatelessWidget {
     required this.segments,
     this.height = defaultHeight,
     this.onExpand,
-    this.fitPadding = const EdgeInsets.all(32),
+    this.fitPadding = const EdgeInsets.fromLTRB(32, 32, 76, 64),
   });
 
   static const double defaultHeight = 300;
@@ -174,9 +174,10 @@ class RouteMap extends StatelessWidget {
                 ),
               ),
 
+            // Leaves the corner to the map attribution, which must stay reachable.
             const Positioned(
               right: 12,
-              bottom: 12,
+              bottom: 56,
               child: RouteColorModeButton(),
             ),
 
