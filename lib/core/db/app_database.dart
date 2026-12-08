@@ -5,7 +5,8 @@ part 'app_database.g.dart';
 
 @DriftDatabase(tables: [Rides, RideSegments, TrackPoints])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(driftDatabase(name: 'pedali'));
+  AppDatabase([QueryExecutor? executor])
+    : super(executor ?? driftDatabase(name: 'pedali'));
 
   @override
   int get schemaVersion => 1;
