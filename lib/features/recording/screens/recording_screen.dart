@@ -1,9 +1,9 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:pedali/core/widgets/app_circle_button.dart';
-import 'package:pedali/core/widgets/show_confirm_dialog.dart';
 import 'package:pedali/features/recording/domain/recorder_state.dart';
 import 'package:pedali/features/recording/providers/recorder_controller_provider.dart';
 import 'package:pedali/features/recording/widgets/recording_map.dart';
@@ -11,7 +11,6 @@ import 'package:pedali/features/recording/widgets/recording_panel.dart';
 import 'package:pedali/features/settings/providers/keep_screen_on_provider.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 class RecordingScreen extends ConsumerStatefulWidget {
@@ -53,12 +52,11 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
   Future<void> _confirmStop() async {
     final t = AppLocalizations.of(context)!;
 
-    final confirmed = await showConfirmDialog(
+    final confirmed = await showKoloConfirm(
       context,
       title: t.finishRideTitle,
       message: t.finishRideMessage,
       confirmLabel: t.finishRideConfirm,
-      cancelLabel: t.cancel,
       destructive: true,
     );
 
@@ -77,16 +75,27 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       savedRideId = rideId;
       controller.acknowledgeSaved();
     } else {
-      final keep = await showConfirmDialog(
-        context,
-        title: t.shortRideTitle,
-        message: t.shortRideMessage,
-        confirmLabel: t.saveRide,
-        cancelLabel: t.discardRide,
+      // Not a confirmation: both answers act, so it cannot be dismissed.
+      final keep = await showDialog<bool>(
+        context: context,
         barrierDismissible: false,
+        builder: (dialog) => AlertDialog(
+          title: Text(t.shortRideTitle),
+          content: Text(t.shortRideMessage),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(t.discardRide),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(t.saveRide),
+            ),
+          ],
+        ),
       );
 
-      if (keep) {
+      if (keep ?? false) {
         savedRideId = rideId;
         controller.acknowledgeSaved();
       } else {
@@ -114,7 +123,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     });
 
     final screenHeight = MediaQuery.of(context).size.height;
-    const gapAboveSheet = AppSpacing.md;
+    const gapAboveSheet = KoloSpace.md;
 
     return PopScope(
       canPop: s.status != RecorderStatus.saving,
@@ -134,11 +143,11 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
               },
             ),
             Positioned(
-              top: MediaQuery.of(context).padding.top + AppSpacing.sm,
+              top: MediaQuery.of(context).padding.top + KoloSpace.sm,
               left: 12,
               child: AppCircleButton(
-                icon: Icons.arrow_back,
-                tooltip: t.back,
+                icon: Icons.arrow_back_rounded,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => Navigator.maybePop(context),
               ),
             ),
@@ -157,7 +166,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
                   );
                 },
                 child: AppCircleButton(
-                  icon: Icons.my_location,
+                  icon: Icons.my_location_rounded,
                   tooltip: t.myLocation,
                   onPressed: () => _recenter(s.currentPosition),
                 ),

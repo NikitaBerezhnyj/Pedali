@@ -1,8 +1,8 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:pedali/core/widgets/empty_state.dart';
 import 'package:pedali/features/map/domain/route_color_mode.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
 import 'package:pedali/features/map/providers/route_color_mode_provider.dart';
@@ -12,7 +12,6 @@ import 'package:pedali/features/map/widgets/route_color_mode_button.dart';
 import 'package:pedali/features/map/widgets/route_endpoints_layer.dart';
 import 'package:pedali/features/map/widgets/speed_legend.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class RoutePolylineLayer extends StatelessWidget {
   const RoutePolylineLayer({super.key, required this.segments});
@@ -21,7 +20,7 @@ class RoutePolylineLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.primary;
+    final color = context.koloColors.seed;
 
     return PolylineLayer(
       polylines: segments
@@ -116,20 +115,15 @@ class RouteMap extends StatelessWidget {
 
     if (points.length < 2) {
       return Container(
-        height: height,
+        constraints: BoxConstraints(minHeight: height),
         decoration: BoxDecoration(
-          borderRadius: AppRadius.md,
-          color: theme.colorScheme.surfaceContainerLow,
+          borderRadius: KoloRadius.container,
+          color: theme.colorScheme.surfaceContainerHigh,
         ),
-        child: Center(
-          child: EmptyState(
-            icon: Icons.route_outlined,
-            title: t.routeNotVisibleTitle,
-            description: t.routeNotVisibleDescription,
-            iconColor: theme.colorScheme.primary,
-            showIconBackground: false,
-            iconSize: 52,
-          ),
+        child: KoloEmptyState(
+          icon: Icons.route_rounded,
+          title: t.routeNotVisibleTitle,
+          message: t.routeNotVisibleDescription,
         ),
       );
     }
@@ -144,7 +138,7 @@ class RouteMap extends StatelessWidget {
     return SizedBox(
       height: height,
       child: ClipRRect(
-        borderRadius: AppRadius.md,
+        borderRadius: KoloRadius.container,
         child: Stack(
           children: [
             FlutterMap(
@@ -195,7 +189,7 @@ class RouteMap extends StatelessWidget {
                     radius: 18,
                     backgroundColor: cs.surface.withValues(alpha: 0.9),
                     child: Icon(
-                      Icons.open_in_full,
+                      Icons.open_in_full_rounded,
                       size: 18,
                       color: cs.onSurface,
                     ),

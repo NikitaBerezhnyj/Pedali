@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
 class MiniStat extends StatelessWidget {
@@ -12,7 +13,12 @@ class MiniStat extends StatelessWidget {
 
     return Column(
       children: [
-        Text(value, style: theme.textTheme.titleSmall),
+        Text(
+          value,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontFeatures: koloTabularFigures,
+          ),
+        ),
         Text(
           label,
           style: theme.textTheme.bodySmall?.copyWith(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:pedali/theme/app_colors.dart';
+import 'package:pedali/app/route_colors.dart';
 import 'package:pedali/features/map/widgets/map_dot.dart';
 
 class RouteEndpointsLayer extends StatelessWidget {
@@ -16,7 +16,7 @@ class RouteEndpointsLayer extends StatelessWidget {
     final valid = segments.where((s) => s.isNotEmpty).toList();
     if (valid.isEmpty) return const SizedBox.shrink();
 
-    final colors = context.appColors;
+    final colors = Theme.of(context).extension<RouteColors>()!;
 
     return MarkerLayer(
       markers: [
@@ -24,13 +24,13 @@ class RouteEndpointsLayer extends StatelessWidget {
           point: valid.first.first,
           width: _size,
           height: _size,
-          child: MapDot(color: colors.mapStart, size: _size),
+          child: MapDot(color: colors.start, size: _size),
         ),
         Marker(
           point: valid.last.last,
           width: _size,
           height: _size,
-          child: MapDot(color: colors.mapEnd, size: _size),
+          child: MapDot(color: colors.end, size: _size),
         ),
       ],
     );

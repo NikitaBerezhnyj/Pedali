@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -10,7 +11,7 @@ class PositionMarker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MapDot(color: Theme.of(context).colorScheme.primary, size: size);
+    return MapDot(color: context.koloColors.seed, size: size);
   }
 }
 

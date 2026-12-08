@@ -99,42 +99,6 @@ abstract class AppLocalizations {
     Locale('uk')
   ];
 
-  /// No description provided for @settingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settingsTitle;
-
-  /// No description provided for @languageLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get languageLabel;
-
-  /// No description provided for @themeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Theme'**
-  String get themeLabel;
-
-  /// No description provided for @systemThemeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get systemThemeLabel;
-
-  /// No description provided for @lightThemeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get lightThemeLabel;
-
-  /// No description provided for @darkThemeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get darkThemeLabel;
-
   /// No description provided for @mapStyleLabel.
   ///
   /// In en, this message translates to:
@@ -243,12 +207,6 @@ abstract class AppLocalizations {
   /// **'Share ride'**
   String get shareRideTitle;
 
-  /// No description provided for @shareButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Share'**
-  String get shareButton;
-
   /// No description provided for @shareImageError.
   ///
   /// In en, this message translates to:
@@ -314,12 +272,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get discardRide;
-
-  /// No description provided for @back.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get back;
 
   /// No description provided for @myLocation.
   ///
@@ -405,23 +357,11 @@ abstract class AppLocalizations {
   /// **'The ride and its route will be permanently deleted.'**
   String get deleteRideMessage;
 
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
-
   /// No description provided for @rideDetailsTitle.
   ///
   /// In en, this message translates to:
   /// **'Ride details'**
   String get rideDetailsTitle;
-
-  /// No description provided for @share.
-  ///
-  /// In en, this message translates to:
-  /// **'Share'**
-  String get share;
 
   /// No description provided for @rideLoadError.
   ///
@@ -543,12 +483,6 @@ abstract class AppLocalizations {
   /// **'Statistics'**
   String get statistics;
 
-  /// No description provided for @settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settings;
-
   /// No description provided for @rideListEmptyTitle.
   ///
   /// In en, this message translates to:
@@ -590,24 +524,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show full route'**
   String get showFullRoute;
-
-  /// No description provided for @tryAgainLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Please try again later.'**
-  String get tryAgainLater;
-
-  /// No description provided for @tryAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get tryAgain;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
 
   /// No description provided for @ridesLoadError.
   ///

@@ -1,5 +1,5 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
-import 'package:pedali/app/app_theme.dart';
 import 'package:pedali/features/share/domain/share_card_data.dart';
 import 'package:pedali/features/share/widget/route_painter.dart';
 import 'package:pedali/l10n/app_localizations.dart';
@@ -14,8 +14,12 @@ class RideShareCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
-    final bg = AppTheme.seed.shade800;
-    final soft = AppTheme.seed.shade100;
+    final brand = koloTheme(
+      seed: context.koloColors.seed,
+      brightness: Brightness.light,
+    ).colorScheme;
+    final bg = brand.primary;
+    final soft = brand.primaryContainer;
     final t = AppLocalizations.of(context)!;
 
     return MediaQuery.withNoTextScaling(
@@ -36,10 +40,14 @@ class RideShareCard extends StatelessWidget {
                       height: 28,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(8),
+                        shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
-                      child: Icon(Icons.directions_bike, size: 17, color: bg),
+                      child: Icon(
+                        Icons.directions_bike_rounded,
+                        size: 17,
+                        color: bg,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Text(
@@ -119,7 +127,10 @@ class _Stat extends StatelessWidget {
           Text(
             label,
             style: tt.labelSmall?.copyWith(
-              color: AppTheme.seed.shade100,
+              color: koloTheme(
+                seed: context.koloColors.seed,
+                brightness: Brightness.light,
+              ).colorScheme.primaryContainer,
               fontSize: 10,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.2,

@@ -1,8 +1,8 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/features/achievements/widgets/achievement_ui.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class AchievementTile extends StatelessWidget {
   const AchievementTile({
@@ -11,7 +11,7 @@ class AchievementTile extends StatelessWidget {
     required this.onTap,
   });
 
-  static const double size = 84;
+  static const double size = 80;
 
   final Achievement achievement;
   final VoidCallback onTap;
@@ -27,26 +27,20 @@ class AchievementTile extends StatelessWidget {
       width: size,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: KoloRadius.inner,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          padding: const EdgeInsets.symmetric(vertical: KoloSpace.sm),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: size,
-                height: size,
-                decoration: BoxDecoration(
-                  color: achieved ? cs.primary : cs.surfaceContainerHighest,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  achievement.metric.icon,
-                  size: 32,
-                  color: achieved ? cs.onPrimary : cs.onSurfaceVariant,
-                ),
+              KoloMark(
+                achievement.metric.icon,
+                size: size,
+                filled: achieved,
+                background: achieved ? null : cs.surfaceContainerHighest,
+                color: achieved ? null : cs.onSurfaceVariant,
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: KoloSpace.sm),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(

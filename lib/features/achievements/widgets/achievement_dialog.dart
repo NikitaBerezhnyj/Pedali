@@ -1,9 +1,9 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/features/achievements/widgets/achievement_share.dart';
 import 'package:pedali/features/achievements/widgets/achievement_ui.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class AchievementDialog extends StatelessWidget {
   const AchievementDialog({super.key, required this.achievement});
@@ -26,26 +26,20 @@ class AchievementDialog extends StatelessWidget {
     final achieved = achievement.achieved;
 
     return Dialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      insetPadding: const EdgeInsets.symmetric(horizontal: KoloSpace.md),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: achieved ? cs.primary : cs.surfaceContainerHighest,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                achievement.metric.icon,
-                size: 40,
-                color: achieved ? cs.onPrimary : cs.onSurfaceVariant,
-              ),
+            KoloMark(
+              achievement.metric.icon,
+              size: 80,
+              filled: achieved,
+              background: achieved ? null : cs.surfaceContainerHighest,
+              color: achieved ? null : cs.onSurfaceVariant,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: KoloSpace.sm),
             Text(
               achievement.label(t),
               textAlign: TextAlign.center,
@@ -59,31 +53,30 @@ class AchievementDialog extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium,
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: KoloSpace.md),
             if (achieved) ...[
               Text(
                 t.achievementCompleted,
                 style: theme.textTheme.labelLarge?.copyWith(color: cs.primary),
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: KoloSpace.md),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                   onPressed: () => _share(context),
-                  icon: const Icon(Icons.ios_share),
-                  label: Text(t.shareButton),
+                  icon: const Icon(Icons.ios_share_rounded),
+                  label: Text(KoloLocalizations.of(context).share),
                 ),
               ),
             ] else ...[
               ClipRRect(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: KoloRadius.mark,
                 child: LinearProgressIndicator(
                   value: achievement.progress,
                   minHeight: 8,
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: KoloSpace.sm),
               Text(
                 achievement.progressText(t),
                 style: theme.textTheme.bodySmall?.copyWith(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pedali/theme/app_tokens.dart';
+import 'package:kolo_app/kolo_app.dart';
 
 class RideSummaryHeader extends StatelessWidget {
   const RideSummaryHeader({
@@ -14,55 +14,35 @@ class RideSummaryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final cs = theme.colorScheme;
 
-    return Container(
+    return SizedBox(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: colorScheme.primaryContainer,
-        borderRadius: AppRadius.lg,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: colorScheme.onPrimaryContainer.withValues(alpha: 0.08),
-              borderRadius: AppRadius.md,
-            ),
-            child: Icon(
-              Icons.directions_bike,
-              color: colorScheme.onPrimaryContainer,
-              size: 30,
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(KoloSpace.lg),
+          child: Column(
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
                   distance,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: colorScheme.onPrimaryContainer,
+                  style: theme.textTheme.displayMedium?.copyWith(
+                    color: cs.primary,
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  startedAt,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onPrimaryContainer.withValues(
-                      alpha: 0.7,
-                    ),
-                  ),
+              ),
+              const SizedBox(height: KoloSpace.xs),
+              Text(
+                startedAt,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: cs.onSurfaceVariant,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

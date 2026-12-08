@@ -1,11 +1,9 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
-import 'package:pedali/core/widgets/app_header.dart';
-import 'package:pedali/core/widgets/app_list_card.dart';
 import 'package:pedali/core/widgets/async_value_view.dart';
-import 'package:pedali/core/widgets/empty_state.dart';
 import 'package:pedali/features/achievements/domain/newly_unlocked_achievements.dart';
 import 'package:pedali/features/achievements/screens/achievement_unlock_screen.dart';
 import 'package:pedali/features/achievements/screens/achievements_screen.dart';
@@ -19,7 +17,6 @@ import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/features/settings/screens/settings_screen.dart';
 import 'package:pedali/features/stats/screens/stats_screen.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class RideListScreen extends ConsumerStatefulWidget {
   const RideListScreen({super.key});
@@ -74,10 +71,9 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
               foregroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(t.delete),
+            child: Text(KoloLocalizations.of(ctx).delete),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(t.continueLabel),
           ),
@@ -184,21 +180,27 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
     );
 
     return Scaffold(
-      appBar: AppHeader(
+      appBar: KoloAppBar(
+        title: 'Pedali',
+        mark: const KoloMark(
+          Icons.directions_bike_rounded,
+          size: 32,
+          filled: true,
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.emoji_events_outlined),
+            icon: const Icon(Icons.emoji_events_rounded),
             tooltip: t.achievementsTitle,
             onPressed: _openAchievements,
           ),
           IconButton(
-            icon: const Icon(Icons.bar_chart),
+            icon: const Icon(Icons.bar_chart_rounded),
             tooltip: t.statistics,
             onPressed: _openStats,
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined),
-            tooltip: t.settings,
+            icon: const Icon(Icons.settings_rounded),
+            tooltip: KoloLocalizations.of(context).settingsTitle,
             onPressed: _openSettings,
           ),
         ],
@@ -209,46 +211,46 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
           Expanded(
             child: AsyncValueView(
               value: ref.watch(finishedRidesProvider),
-              errorTitle: t.ridesLoadError,
-              retryDescription: t.tryAgainLater,
-              retryLabel: t.tryAgain,
+              errorMessage: t.ridesLoadError,
               onRetry: () => ref.invalidate(finishedRidesProvider),
               data: (rides) {
                 if (rides.isEmpty) {
-                  return Center(
-                    child: EmptyState(
-                      icon: Icons.directions_bike,
-                      title: t.rideListEmptyTitle,
-                      description: t.rideListEmptyDescription,
-                    ),
+                  return KoloEmptyState(
+                    icon: Icons.directions_bike_rounded,
+                    title: t.rideListEmptyTitle,
+                    message: t.rideListEmptyDescription,
                   );
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                  padding: const EdgeInsets.all(KoloSpace.md),
                   itemCount: rides.length,
                   itemBuilder: (context, i) {
                     final ride = rides[i];
 
-                    return AppListCard(
-                      title: units.formatDistance(ride.distanceMeters, t),
-                      subtitle:
-                          '${formatStartedAt(ride.startedAt, locale: t.localeName)} • '
-                          '${formatDuration(Duration(milliseconds: ride.movingTimeMs), t)}',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            units.formatSpeed(ride.avgSpeedMps, t),
-                            style: theme.textTheme.titleSmall,
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: KoloSpace.sm),
+                      child: Card(
+                        child: ListTile(
+                          title: Text(
+                            units.formatDistance(ride.distanceMeters, t),
+                            style: theme.textTheme.titleLarge,
                           ),
-                          Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
-                        ],
-                      ),
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => RideDetailScreen(rideId: ride.id),
+                          subtitle: Text(
+                            '${formatStartedAt(ride.startedAt, locale: t.localeName)} • '
+                            '${formatDuration(Duration(milliseconds: ride.movingTimeMs), t)} • '
+                            '${units.formatSpeed(ride.avgSpeedMps, t)}',
+                          ),
+                          trailing: Icon(
+                            Icons.chevron_right_rounded,
+                            color: cs.onSurfaceVariant,
+                          ),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => RideDetailScreen(rideId: ride.id),
+                            ),
+                          ),
                         ),
                       ),
                     );
@@ -259,23 +261,10 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.sm,
-            AppSpacing.md,
-            AppSpacing.md,
-          ),
-          child: SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: _openRecording,
-              icon: const Icon(Icons.directions_bike),
-              label: Text(recording ? t.continueRide : t.startRide),
-            ),
-          ),
-        ),
+      bottomNavigationBar: KoloBottomAction(
+        icon: Icons.directions_bike_rounded,
+        label: recording ? t.continueRide : t.startRide,
+        onPressed: _openRecording,
       ),
     );
   }

@@ -5,11 +5,11 @@ import 'package:pedali/l10n/app_localizations.dart';
 
 extension AchievementMetricUi on AchievementMetric {
   IconData get icon => switch (this) {
-    AchievementMetric.rideDistance => Icons.route_outlined,
-    AchievementMetric.totalDistance => Icons.map_outlined,
-    AchievementMetric.rideCount => Icons.directions_bike,
-    AchievementMetric.maxSpeed => Icons.speed,
-    AchievementMetric.rideDuration => Icons.timer_outlined,
+    AchievementMetric.rideDistance => Icons.route_rounded,
+    AchievementMetric.totalDistance => Icons.map_rounded,
+    AchievementMetric.rideCount => Icons.directions_bike_rounded,
+    AchievementMetric.maxSpeed => Icons.speed_rounded,
+    AchievementMetric.rideDuration => Icons.timer_rounded,
   };
 
   String title(AppLocalizations t) => switch (this) {

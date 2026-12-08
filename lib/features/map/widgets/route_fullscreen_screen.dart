@@ -73,7 +73,7 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppCircleButton(
-                    icon: Icons.close,
+                    icon: Icons.close_rounded,
                     tooltip: t.close,
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -82,7 +82,7 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       AppCircleButton(
-                        icon: Icons.center_focus_strong_outlined,
+                        icon: Icons.center_focus_strong_rounded,
                         tooltip: t.showFullRoute,
                         onPressed: () => _controller.fitCamera(_fit),
                       ),

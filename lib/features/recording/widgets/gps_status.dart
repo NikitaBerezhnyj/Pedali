@@ -1,7 +1,6 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_colors.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class GpsStatus extends StatelessWidget {
   const GpsStatus({
@@ -25,11 +24,11 @@ class GpsStatus extends StatelessWidget {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: cs.errorContainer,
-          borderRadius: AppRadius.md,
+          borderRadius: KoloRadius.inner,
         ),
         child: Row(
           children: [
-            Icon(Icons.gps_off, color: cs.onErrorContainer, size: 18),
+            Icon(Icons.gps_off_rounded, color: cs.onErrorContainer, size: 18),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
@@ -44,7 +43,7 @@ class GpsStatus extends StatelessWidget {
       );
     }
 
-    final colors = context.appColors;
+    final colors = context.koloColors;
     final good = (accuracy ?? 999) <= 20;
 
     return Text(

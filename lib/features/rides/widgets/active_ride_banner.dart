@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pedali/core/utils/format.dart';
@@ -5,7 +6,6 @@ import 'package:pedali/core/utils/units.dart';
 import 'package:pedali/features/recording/providers/recorder_controller_provider.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class ActiveRideBanner extends ConsumerWidget {
   const ActiveRideBanner({super.key, required this.onTap});
@@ -25,14 +25,14 @@ class ActiveRideBanner extends ConsumerWidget {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.md,
-        AppSpacing.md,
+        KoloSpace.md,
+        KoloSpace.md,
+        KoloSpace.md,
         0,
       ),
       child: Material(
         color: cs.primaryContainer,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: KoloRadius.inner,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -40,18 +40,12 @@ class ActiveRideBanner extends ConsumerWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: cs.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    s.isRecording ? Icons.directions_bike : Icons.pause,
-                    size: 20,
-                    color: cs.onPrimary,
-                  ),
+                KoloMark(
+                  s.isRecording
+                      ? Icons.directions_bike_rounded
+                      : Icons.pause_rounded,
+                  size: 36,
+                  filled: true,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -76,7 +70,7 @@ class ActiveRideBanner extends ConsumerWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.chevron_right, color: cs.onPrimaryContainer),
+                Icon(Icons.chevron_right_rounded, color: cs.onPrimaryContainer),
               ],
             ),
           ),

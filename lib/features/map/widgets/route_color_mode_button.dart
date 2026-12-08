@@ -14,7 +14,9 @@ class RouteColorModeButton extends ConsumerWidget {
     final mode = ref.watch(routeColorModeProvider);
 
     return AppCircleButton(
-      icon: mode == RouteColorMode.speed ? Icons.speed : Icons.route,
+      icon: mode == RouteColorMode.speed
+          ? Icons.speed_rounded
+          : Icons.route_rounded,
       tooltip: t.routeColorTooltip,
       onPressed: () => ref.read(routeColorModeProvider.notifier).toggle(),
     );

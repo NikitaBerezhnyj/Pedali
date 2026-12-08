@@ -1,5 +1,5 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pedali/core/providers/shared_prefs_provider.dart';
 import 'package:pedali/core/utils/units.dart';
 
 class UnitsNotifier extends Notifier<UnitSystem> {

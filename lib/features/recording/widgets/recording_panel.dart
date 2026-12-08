@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
@@ -6,7 +7,6 @@ import 'package:pedali/features/recording/widgets/gps_status.dart';
 import 'package:pedali/features/recording/widgets/mini_stat.dart';
 import 'package:pedali/features/recording/widgets/recording_controls.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class RecordingPanel extends StatelessWidget {
   const RecordingPanel({
@@ -48,22 +48,18 @@ class RecordingPanel extends StatelessWidget {
       snapSizes: const [sheetMin, sheetInitial],
       builder: (context, scrollController) {
         return Material(
-          color: cs.surface,
-          elevation: 8,
-          shadowColor: cs.shadow,
+          color: cs.surfaceContainerHigh,
           clipBehavior: Clip.antiAlias,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(AppRadius.xlValue),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: ListView(
             controller: scrollController,
             padding: EdgeInsets.fromLTRB(
               20,
-              AppSpacing.sm,
+              KoloSpace.sm,
               20,
-              MediaQuery.of(context).padding.bottom + AppSpacing.md,
+              MediaQuery.of(context).padding.bottom + KoloSpace.md,
             ),
             children: [
               Center(
@@ -79,13 +75,16 @@ class RecordingPanel extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Text(
-                    speed == null ? '--' : units.formatSpeed(speed, t),
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        speed == null ? '--' : units.formatSpeed(speed, t),
+                        style: theme.textTheme.displaySmall,
+                      ),
                     ),
                   ),
-                  const Spacer(),
                   RecordingControls(
                     status: state.status,
                     onPause: onPause,
@@ -94,13 +93,15 @@ class RecordingPanel extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: KoloSpace.md),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     units.formatDistance(state.distanceMeters, t),
-                    style: theme.textTheme.titleLarge,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontFeatures: koloTabularFigures,
+                    ),
                   ),
                   Text(
                     t.distance,
@@ -111,8 +112,10 @@ class RecordingPanel extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: KoloSpace.md,
+                runSpacing: KoloSpace.sm,
                 children: [
                   MiniStat(
                     label: t.movingTime,
@@ -138,7 +141,7 @@ class RecordingPanel extends StatelessWidget {
                 accuracy: state.gpsAccuracy,
               ),
               if (message != null) ...[
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: KoloSpace.sm),
                 Text(
                   message,
                   style: theme.textTheme.bodySmall?.copyWith(color: cs.error),

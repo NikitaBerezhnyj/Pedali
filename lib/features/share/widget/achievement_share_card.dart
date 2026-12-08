@@ -1,5 +1,5 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
-import 'package:pedali/app/app_theme.dart';
 
 class AchievementShareCard extends StatelessWidget {
   const AchievementShareCard({
@@ -20,8 +20,12 @@ class AchievementShareCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
-    final bg = AppTheme.seed.shade800;
-    final soft = AppTheme.seed.shade100;
+    final brand = koloTheme(
+      seed: context.koloColors.seed,
+      brightness: Brightness.light,
+    ).colorScheme;
+    final bg = brand.primary;
+    final soft = brand.primaryContainer;
 
     return MediaQuery.withNoTextScaling(
       child: SizedBox(
@@ -40,10 +44,14 @@ class AchievementShareCard extends StatelessWidget {
                       height: 28,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(8),
+                        shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
-                      child: Icon(Icons.directions_bike, size: 17, color: bg),
+                      child: Icon(
+                        Icons.directions_bike_rounded,
+                        size: 17,
+                        color: bg,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Text(

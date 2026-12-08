@@ -1,10 +1,10 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/features/achievements/screens/achievements_screen.dart';
 import 'package:pedali/features/achievements/widgets/achievement_share.dart';
 import 'package:pedali/features/achievements/widgets/achievement_ui.dart';
 import 'package:pedali/l10n/app_localizations.dart';
-import 'package:pedali/theme/app_tokens.dart';
 
 class AchievementUnlockScreen extends StatefulWidget {
   const AchievementUnlockScreen({super.key, required this.achievements});
@@ -46,9 +46,23 @@ class _AchievementUnlockScreenState extends State<AchievementUnlockScreen> {
     final total = widget.achievements.length;
 
     return Scaffold(
+      bottomNavigationBar: KoloBottomAction(
+        icon: Icons.ios_share_rounded,
+        label: KoloLocalizations.of(context).share,
+        onPressed: () => openAchievementShare(
+          Navigator.of(context),
+          t,
+          widget.achievements[_index],
+        ),
+        secondary: TextButton(
+          onPressed: _openAll,
+          child: Text(t.viewAllAchievements),
+        ),
+      ),
       body: SafeArea(
+        bottom: false,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(KoloSpace.md),
           child: Column(
             children: [
               Row(
@@ -60,7 +74,7 @@ class _AchievementUnlockScreenState extends State<AchievementUnlockScreen> {
                         : const SizedBox.shrink(),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(Icons.close_rounded),
                     tooltip: t.close,
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -74,24 +88,6 @@ class _AchievementUnlockScreenState extends State<AchievementUnlockScreen> {
                   itemBuilder: (context, i) =>
                       _AchievementPage(achievement: widget.achievements[i]),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: () => openAchievementShare(
-                    Navigator.of(context),
-                    t,
-                    widget.achievements[_index],
-                  ),
-                  icon: const Icon(Icons.ios_share),
-                  label: Text(t.shareButton),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              TextButton(
-                onPressed: _openAll,
-                child: Text(t.viewAllAchievements),
               ),
             ],
           ),
@@ -121,27 +117,15 @@ class _AchievementPage extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: cs.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    achievement.metric.icon,
-                    size: 60,
-                    color: cs.onPrimary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
+                KoloMark(achievement.metric.icon, size: 120, filled: true),
+                const SizedBox(height: KoloSpace.md),
                 Text(
                   t.achievementUnlocked,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: cs.primary,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: KoloSpace.sm),
                 Text(
                   achievement.label(t),
                   textAlign: TextAlign.center,
@@ -149,7 +133,7 @@ class _AchievementPage extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: KoloSpace.sm),
                 Text(
                   achievement.description(t),
                   textAlign: TextAlign.center,

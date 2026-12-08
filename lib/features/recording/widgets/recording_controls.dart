@@ -22,7 +22,7 @@ class RecordingControls extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
 
     final stop = AppCircleButton(
-      icon: Icons.stop,
+      icon: Icons.stop_rounded,
       variant: AppCircleButtonVariant.destructive,
       tooltip: t.finish,
       onPressed: onStop,
@@ -33,7 +33,7 @@ class RecordingControls extends StatelessWidget {
         return Row(
           children: [
             AppCircleButton(
-              icon: Icons.pause,
+              icon: Icons.pause_rounded,
               variant: AppCircleButtonVariant.tonal,
               tooltip: t.pause,
               onPressed: onPause,
@@ -47,7 +47,7 @@ class RecordingControls extends StatelessWidget {
         return Row(
           children: [
             AppCircleButton(
-              icon: Icons.play_arrow,
+              icon: Icons.play_arrow_rounded,
               variant: AppCircleButtonVariant.tonal,
               tooltip: t.resume,
               onPressed: onResume,

@@ -9,24 +9,6 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get settingsTitle => 'Ajustes';
-
-  @override
-  String get languageLabel => 'Idioma';
-
-  @override
-  String get themeLabel => 'Tema';
-
-  @override
-  String get systemThemeLabel => 'Sistema';
-
-  @override
-  String get lightThemeLabel => 'Claro';
-
-  @override
-  String get darkThemeLabel => 'Oscuro';
-
-  @override
   String get mapStyleLabel => 'Estilo del mapa';
 
   @override
@@ -90,9 +72,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shareRideTitle => 'Compartir salida';
 
   @override
-  String get shareButton => 'Compartir';
-
-  @override
   String get shareImageError => 'No se pudo preparar la imagen';
 
   @override
@@ -124,9 +103,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get discardRide => 'Eliminar';
-
-  @override
-  String get back => 'Atrás';
 
   @override
   String get myLocation => 'Mi ubicación';
@@ -173,13 +149,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteRideMessage => 'La salida y su ruta se eliminarán permanentemente.';
 
   @override
-  String get delete => 'Eliminar';
-
-  @override
   String get rideDetailsTitle => 'Detalles de la salida';
-
-  @override
-  String get share => 'Compartir';
 
   @override
   String get rideLoadError => 'No se pudo cargar la salida';
@@ -268,9 +238,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statistics => 'Estadísticas';
 
   @override
-  String get settings => 'Ajustes';
-
-  @override
   String get rideListEmptyTitle => 'Hora de salir';
 
   @override
@@ -290,15 +257,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get showFullRoute => 'Mostrar toda la ruta';
-
-  @override
-  String get tryAgainLater => 'Inténtalo de nuevo más tarde.';
-
-  @override
-  String get tryAgain => 'Intentar de nuevo';
-
-  @override
-  String get cancel => 'Cancelar';
 
   @override
   String get ridesLoadError => 'No se pudieron cargar las salidas';

@@ -9,24 +9,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get settingsTitle => 'Settings';
-
-  @override
-  String get languageLabel => 'Language';
-
-  @override
-  String get themeLabel => 'Theme';
-
-  @override
-  String get systemThemeLabel => 'System';
-
-  @override
-  String get lightThemeLabel => 'Light';
-
-  @override
-  String get darkThemeLabel => 'Dark';
-
-  @override
   String get mapStyleLabel => 'Map style';
 
   @override
@@ -90,9 +72,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareRideTitle => 'Share ride';
 
   @override
-  String get shareButton => 'Share';
-
-  @override
   String get shareImageError => 'Couldn\'t prepare the image';
 
   @override
@@ -124,9 +103,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discardRide => 'Delete';
-
-  @override
-  String get back => 'Back';
 
   @override
   String get myLocation => 'My location';
@@ -173,13 +149,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteRideMessage => 'The ride and its route will be permanently deleted.';
 
   @override
-  String get delete => 'Delete';
-
-  @override
   String get rideDetailsTitle => 'Ride details';
-
-  @override
-  String get share => 'Share';
 
   @override
   String get rideLoadError => 'Couldn\'t load the ride';
@@ -268,9 +238,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statistics => 'Statistics';
 
   @override
-  String get settings => 'Settings';
-
-  @override
   String get rideListEmptyTitle => 'Time to ride';
 
   @override
@@ -290,15 +257,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showFullRoute => 'Show full route';
-
-  @override
-  String get tryAgainLater => 'Please try again later.';
-
-  @override
-  String get tryAgain => 'Try again';
-
-  @override
-  String get cancel => 'Cancel';
 
   @override
   String get ridesLoadError => 'Couldn\'t load rides';

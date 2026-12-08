@@ -1,13 +1,11 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:pedali/core/db/app_database.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
-import 'package:pedali/core/widgets/app_header.dart';
 import 'package:pedali/core/widgets/async_value_view.dart';
-import 'package:pedali/core/widgets/empty_state.dart';
-import 'package:pedali/core/widgets/show_confirm_dialog.dart';
 import 'package:pedali/features/map/providers/route_points_provider.dart';
 import 'package:pedali/features/map/providers/simplified_route_provider.dart';
 import 'package:pedali/features/map/widgets/route_fullscreen_screen.dart';
@@ -16,9 +14,7 @@ import 'package:pedali/features/rides/providers/finished_rides_provider.dart';
 import 'package:pedali/features/rides/providers/records_provider.dart';
 import 'package:pedali/features/rides/providers/ride_provider.dart';
 import 'package:pedali/features/rides/providers/ride_repository_provider.dart';
-import 'package:pedali/features/rides/widgets/record_row.dart';
 import 'package:pedali/features/rides/widgets/ride_summary_header.dart';
-import 'package:pedali/features/rides/widgets/stat_row.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/features/share/domain/share_card_data.dart';
 import 'package:pedali/features/share/screens/ride_share_screen.dart';
@@ -35,12 +31,11 @@ class RideDetailScreen extends ConsumerWidget {
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final t = AppLocalizations.of(context)!;
 
-    final ok = await showConfirmDialog(
+    final ok = await showKoloConfirm(
       context,
       title: t.deleteRideTitle,
       message: t.deleteRideMessage,
-      confirmLabel: t.delete,
-      cancelLabel: t.cancel,
+      confirmLabel: KoloLocalizations.of(context).delete,
       destructive: true,
     );
 
@@ -81,7 +76,6 @@ class RideDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final t = AppLocalizations.of(context)!;
 
     final rideAsync = ref.watch(rideProvider(rideId));
@@ -93,13 +87,12 @@ class RideDetailScreen extends ConsumerWidget {
     final currentRoute = routeAsync.value;
 
     return Scaffold(
-      appBar: AppHeader(
+      appBar: KoloAppBar(
         title: t.rideDetailsTitle,
-        showBackButton: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.ios_share),
-            tooltip: t.share,
+            icon: const Icon(Icons.ios_share_rounded),
+            tooltip: KoloLocalizations.of(context).share,
             onPressed:
                 currentRide != null &&
                     currentRoute != null &&
@@ -108,8 +101,8 @@ class RideDetailScreen extends ConsumerWidget {
                 : null,
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline),
-            tooltip: t.delete,
+            icon: const Icon(Icons.delete_outline_rounded),
+            tooltip: KoloLocalizations.of(context).delete,
             onPressed: currentRide == null
                 ? null
                 : () => _confirmDelete(context, ref),
@@ -118,18 +111,14 @@ class RideDetailScreen extends ConsumerWidget {
       ),
       body: AsyncValueView(
         value: rideAsync,
-        errorTitle: t.rideLoadError,
-        retryDescription: t.tryAgainLater,
-        retryLabel: t.tryAgain,
+        errorMessage: t.rideLoadError,
         onRetry: () => ref.invalidate(rideProvider(rideId)),
         data: (ride) {
           if (ride == null) {
-            return Center(
-              child: EmptyState(
-                icon: Icons.directions_bike_outlined,
-                title: t.rideNotFoundTitle,
-                description: t.rideNotFoundDescription,
-              ),
+            return KoloEmptyState(
+              icon: Icons.directions_bike_rounded,
+              title: t.rideNotFoundTitle,
+              message: t.rideNotFoundDescription,
             );
           }
 
@@ -143,7 +132,7 @@ class RideDetailScreen extends ConsumerWidget {
           return SafeArea(
             top: false,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(KoloSpace.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -159,9 +148,7 @@ class RideDetailScreen extends ConsumerWidget {
                   AsyncValueView(
                     value: ref.watch(routePointsProvider(rideId)),
                     stateHeight: RouteMap.defaultHeight,
-                    errorTitle: t.routeLoadError,
-                    retryDescription: t.tryAgainLater,
-                    retryLabel: t.tryAgain,
+                    errorMessage: t.routeLoadError,
                     onRetry: () => ref.invalidate(routePointsProvider(rideId)),
                     data: (route) => RouteMap(
                       segments: route,
@@ -171,50 +158,65 @@ class RideDetailScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: KoloSpace.md),
                   if (recordLabels.isNotEmpty) ...[
-                    const SizedBox(height: 24),
-                    Text(t.recordsTitle, style: theme.textTheme.titleMedium),
-                    const SizedBox(height: 8),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          children: [
-                            for (final label in recordLabels)
-                              RecordRow(label: label),
-                          ],
-                        ),
-                      ),
+                    KoloSection(
+                      title: t.recordsTitle,
+                      children: [
+                        for (final label in recordLabels)
+                          ListTile(
+                            leading: const KoloMark(
+                              Icons.military_tech_rounded,
+                              size: 36,
+                              filled: true,
+                            ),
+                            title: Text(label),
+                          ),
+                      ],
                     ),
+                    const SizedBox(height: KoloSpace.md),
                   ],
-                  const SizedBox(height: 24),
-                  Text(t.stats, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 8),
-                  StatRow(
-                    icon: Icons.timer_outlined,
-                    label: t.movingTime,
-                    value: formatDuration(
-                      Duration(milliseconds: ride.movingTimeMs),
-                      t,
-                    ),
-                  ),
-                  StatRow(
-                    icon: Icons.schedule,
-                    label: t.totalTime,
-                    value: formatDuration(
-                      Duration(milliseconds: ride.elapsedTimeMs),
-                      t,
-                    ),
-                  ),
-                  StatRow(
-                    icon: Icons.speed,
-                    label: t.averageSpeed,
-                    value: units.formatSpeed(ride.avgSpeedMps, t),
-                  ),
-                  StatRow(
-                    icon: Icons.bolt,
-                    label: t.maximumSpeed,
-                    value: units.formatSpeed(ride.maxSpeedMps, t),
+                  KoloSection(
+                    title: t.stats,
+                    children: [
+                      for (final (icon, label, value) in [
+                        (
+                          Icons.timer_rounded,
+                          t.movingTime,
+                          formatDuration(
+                            Duration(milliseconds: ride.movingTimeMs),
+                            t,
+                          ),
+                        ),
+                        (
+                          Icons.schedule_rounded,
+                          t.totalTime,
+                          formatDuration(
+                            Duration(milliseconds: ride.elapsedTimeMs),
+                            t,
+                          ),
+                        ),
+                        (
+                          Icons.speed_rounded,
+                          t.averageSpeed,
+                          units.formatSpeed(ride.avgSpeedMps, t),
+                        ),
+                        (
+                          Icons.bolt_rounded,
+                          t.maximumSpeed,
+                          units.formatSpeed(ride.maxSpeedMps, t),
+                        ),
+                      ])
+                        ListTile(
+                          leading: Icon(icon),
+                          title: Text(label),
+                          trailing: Text(
+                            value,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontFeatures: koloTabularFigures),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),

@@ -9,24 +9,6 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get settingsTitle => 'Налаштування';
-
-  @override
-  String get languageLabel => 'Мова';
-
-  @override
-  String get themeLabel => 'Тема';
-
-  @override
-  String get systemThemeLabel => 'Системна';
-
-  @override
-  String get lightThemeLabel => 'Світла';
-
-  @override
-  String get darkThemeLabel => 'Темна';
-
-  @override
   String get mapStyleLabel => 'Стиль мапи';
 
   @override
@@ -91,9 +73,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareRideTitle => 'Поділитися поїздкою';
 
   @override
-  String get shareButton => 'Поділитися';
-
-  @override
   String get shareImageError => 'Не вдалося підготувати зображення';
 
   @override
@@ -125,9 +104,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discardRide => 'Видалити';
-
-  @override
-  String get back => 'Назад';
 
   @override
   String get myLocation => 'До моєї позиції';
@@ -174,13 +150,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get deleteRideMessage => 'Поїздку разом із маршрутом буде видалено назавжди.';
 
   @override
-  String get delete => 'Видалити';
-
-  @override
   String get rideDetailsTitle => 'Деталі поїздки';
-
-  @override
-  String get share => 'Поділитися';
 
   @override
   String get rideLoadError => 'Не вдалося завантажити поїздку';
@@ -275,9 +245,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get statistics => 'Статистика';
 
   @override
-  String get settings => 'Налаштування';
-
-  @override
   String get rideListEmptyTitle => 'Час вирушати';
 
   @override
@@ -297,15 +264,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get showFullRoute => 'Показати весь маршрут';
-
-  @override
-  String get tryAgainLater => 'Спробуй ще раз трохи пізніше.';
-
-  @override
-  String get tryAgain => 'Спробувати ще';
-
-  @override
-  String get cancel => 'Скасувати';
 
   @override
   String get ridesLoadError => 'Не вдалося завантажити поїздки';

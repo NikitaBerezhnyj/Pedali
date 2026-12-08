@@ -35,6 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^3.5.0
+  kolo_app:
+    git:
+      url: https://github.com/NikitaBerezhnyj/kolo-core.git
+      path: packages/kolo_app
+      ref: v0.1.0
   geolocator: ^14.0.3
   permission_handler: ^13.1.1
   drift: ^2.35.0
@@ -74,10 +79,6 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   generate: true
-
-  # To add assets to your application, add an assets section, like this:
-  assets:
-    - assets/icon.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

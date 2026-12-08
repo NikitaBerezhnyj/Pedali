@@ -1,12 +1,10 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
-import 'package:pedali/core/widgets/app_header.dart';
-import 'package:pedali/core/widgets/app_list_card.dart';
 import 'package:pedali/core/widgets/async_value_view.dart';
-import 'package:pedali/core/widgets/empty_state.dart';
 import 'package:pedali/features/rides/providers/records_provider.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/features/stats/providers/monthly_stats_provider.dart';
@@ -35,89 +33,78 @@ class StatsScreen extends ConsumerWidget {
     final monthly = ref.watch(monthlyStatsProvider);
 
     return Scaffold(
-      appBar: AppHeader(title: t.statsTitle, showBackButton: true),
+      appBar: KoloAppBar(title: t.statsTitle),
       body: records.isEmpty
-          ? Center(
-              child: EmptyState(
-                icon: Icons.emoji_events_outlined,
-                title: t.statsEmptyTitle,
-                description: t.statsEmptyDescription,
-              ),
+          ? KoloEmptyState(
+              icon: Icons.emoji_events_rounded,
+              title: t.statsEmptyTitle,
+              message: t.statsEmptyDescription,
             )
           : ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(KoloSpace.md),
               children: [
-                Text(t.recordsTitle, style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
-                RecordTile(
-                  icon: Icons.straighten,
-                  label: t.recordLongestDistance,
-                  ride: records.longestDistance,
-                  locale: locale,
-                  valueBuilder: (ride) =>
-                      units.formatDistance(ride.distanceMeters, t),
+                KoloSection(
+                  title: t.recordsTitle,
+                  children: [
+                    RecordTile(
+                      icon: Icons.straighten_rounded,
+                      label: t.recordLongestDistance,
+                      ride: records.longestDistance,
+                      locale: locale,
+                      valueBuilder: (ride) =>
+                          units.formatDistance(ride.distanceMeters, t),
+                    ),
+                    RecordTile(
+                      icon: Icons.timer_rounded,
+                      label: t.recordLongestTime,
+                      ride: records.longestTime,
+                      locale: locale,
+                      valueBuilder: (ride) => formatDuration(
+                        Duration(milliseconds: ride.movingTimeMs),
+                        t,
+                      ),
+                    ),
+                    RecordTile(
+                      icon: Icons.speed_rounded,
+                      label: t.recordHighestAvgSpeed,
+                      ride: records.highestAvgSpeed,
+                      locale: locale,
+                      valueBuilder: (ride) =>
+                          units.formatSpeed(ride.avgSpeedMps, t),
+                    ),
+                    RecordTile(
+                      icon: Icons.bolt_rounded,
+                      label: t.recordHighestMaxSpeed,
+                      ride: records.highestMaxSpeed,
+                      locale: locale,
+                      valueBuilder: (ride) =>
+                          units.formatSpeed(ride.maxSpeedMps, t),
+                    ),
+                  ],
                 ),
-                RecordTile(
-                  icon: Icons.timer_outlined,
-                  label: t.recordLongestTime,
-                  ride: records.longestTime,
-                  locale: locale,
-                  valueBuilder: (ride) => formatDuration(
-                    Duration(milliseconds: ride.movingTimeMs),
-                    t,
-                  ),
-                ),
-                RecordTile(
-                  icon: Icons.speed,
-                  label: t.recordHighestAvgSpeed,
-                  ride: records.highestAvgSpeed,
-                  locale: locale,
-                  valueBuilder: (ride) =>
-                      units.formatSpeed(ride.avgSpeedMps, t),
-                ),
-                RecordTile(
-                  icon: Icons.bolt,
-                  label: t.recordHighestMaxSpeed,
-                  ride: records.highestMaxSpeed,
-                  locale: locale,
-                  valueBuilder: (ride) =>
-                      units.formatSpeed(ride.maxSpeedMps, t),
-                ),
-                const SizedBox(height: 16),
-                Text(t.monthlyStatsTitle, style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
+                const SizedBox(height: KoloSpace.md),
                 AsyncValueView(
                   value: monthly,
-                  errorTitle: t.monthlyStatsErrorTitle,
-                  retryDescription: t.tryAgainLater,
-                  retryLabel: t.tryAgain,
+                  errorMessage: t.monthlyStatsErrorTitle,
                   onRetry: () => ref.invalidate(monthlyStatsProvider),
-                  data: (months) {
-                    if (months.isEmpty) {
-                      return Text(t.monthlyStatsEmpty);
-                    }
-
-                    return Column(
-                      children: months.map((month) {
-                        final duration = formatDuration(
-                          Duration(milliseconds: month.totalMovingTimeMs),
-                          t,
-                        );
-
-                        return AppListCard(
-                          title: _monthLabel(month.monthKey, locale),
-                          subtitle: t.monthlyStatsSubtitle(
-                            month.rideCount,
-                            duration,
-                          ),
-                          trailing: Text(
+                  data: (months) => KoloSection(
+                    title: t.monthlyStatsTitle,
+                    children: [
+                      if (months.isEmpty)
+                        ListTile(title: Text(t.monthlyStatsEmpty)),
+                      for (final month in months)
+                        ListTile(
+                          title: Text(
                             units.formatDistance(month.totalDistanceMeters, t),
-                            style: theme.textTheme.titleMedium,
+                            style: theme.textTheme.titleLarge,
                           ),
-                        );
-                      }).toList(),
-                    );
-                  },
+                          subtitle: Text(
+                            '${_monthLabel(month.monthKey, locale)}\n'
+                            '${t.monthlyStatsSubtitle(month.rideCount, formatDuration(Duration(milliseconds: month.totalMovingTimeMs), t))}',
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ],
             ),
