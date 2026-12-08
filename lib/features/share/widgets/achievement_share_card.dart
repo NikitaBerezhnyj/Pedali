@@ -48,11 +48,7 @@ class AchievementShareCard extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
-                      child: Icon(
-                        PedaliApp.icon,
-                        size: 17,
-                        color: bg,
-                      ),
+                      child: Icon(PedaliApp.icon, size: 17, color: bg),
                     ),
                     const SizedBox(width: 10),
                     Text(

@@ -182,11 +182,7 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
     return Scaffold(
       appBar: KoloAppBar(
         title: 'Pedali',
-        mark: const KoloMark(
-          PedaliApp.icon,
-          size: 32,
-          filled: true,
-        ),
+        mark: const KoloMark(PedaliApp.icon, size: 32, filled: true),
         actions: [
           IconButton(
             icon: const Icon(Icons.emoji_events_rounded),
