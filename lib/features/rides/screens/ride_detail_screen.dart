@@ -5,7 +5,6 @@ import 'package:latlong2/latlong.dart';
 import 'package:pedali/core/db/app_database.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
-import 'package:pedali/core/widgets/async_value_view.dart';
 import 'package:pedali/features/map/providers/route_points_provider.dart';
 import 'package:pedali/features/map/providers/simplified_route_provider.dart';
 import 'package:pedali/features/map/widgets/route_fullscreen_screen.dart';
@@ -109,8 +108,9 @@ class RideDetailScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: AsyncValueView(
+      body: KoloAsyncView(
         value: rideAsync,
+        loading: const KoloListSkeleton(),
         errorMessage: t.rideLoadError,
         onRetry: () => ref.invalidate(rideProvider(rideId)),
         data: (ride) {
@@ -145,8 +145,13 @@ class RideDetailScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  AsyncValueView(
+                  KoloAsyncView(
                     value: ref.watch(routePointsProvider(rideId)),
+                    loading: const KoloSkeleton(
+                      width: double.infinity,
+                      height: RouteMap.defaultHeight,
+                      borderRadius: KoloRadius.container,
+                    ),
                     stateHeight: RouteMap.defaultHeight,
                     errorMessage: t.routeLoadError,
                     onRetry: () => ref.invalidate(routePointsProvider(rideId)),

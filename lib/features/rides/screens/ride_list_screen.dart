@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
-import 'package:pedali/core/widgets/async_value_view.dart';
 import 'package:pedali/features/achievements/domain/newly_unlocked_achievements.dart';
 import 'package:pedali/features/achievements/screens/achievement_unlock_screen.dart';
 import 'package:pedali/features/achievements/screens/achievements_screen.dart';
@@ -209,8 +208,9 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
         children: [
           ActiveRideBanner(onTap: _openRecording),
           Expanded(
-            child: AsyncValueView(
+            child: KoloAsyncView(
               value: ref.watch(finishedRidesProvider),
+              loading: const KoloListSkeleton(),
               errorMessage: t.ridesLoadError,
               onRetry: () => ref.invalidate(finishedRidesProvider),
               data: (rides) {

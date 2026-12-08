@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
-import 'package:pedali/core/widgets/async_value_view.dart';
 import 'package:pedali/features/rides/providers/records_provider.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/features/stats/providers/monthly_stats_provider.dart';
@@ -83,8 +82,13 @@ class StatsScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: KoloSpace.md),
-                AsyncValueView(
+                KoloAsyncView(
                   value: monthly,
+                  loading: const KoloSkeleton(
+                    width: double.infinity,
+                    height: 72,
+                    borderRadius: KoloRadius.container,
+                  ),
                   errorMessage: t.monthlyStatsErrorTitle,
                   onRetry: () => ref.invalidate(monthlyStatsProvider),
                   data: (months) => KoloSection(

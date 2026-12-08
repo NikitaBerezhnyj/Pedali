@@ -2,7 +2,6 @@ import 'package:kolo_app/kolo_app.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pedali/core/widgets/async_value_view.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/features/achievements/providers/achievements_provider.dart';
 import 'package:pedali/features/achievements/widgets/achievement_dialog.dart';
@@ -20,8 +19,9 @@ class AchievementsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: KoloAppBar(title: t.achievementsTitle),
-      body: AsyncValueView(
+      body: KoloAsyncView(
         value: ref.watch(achievementsProvider),
+        loading: const KoloListSkeleton(),
         errorMessage: t.ridesLoadError,
         onRetry: () => ref.invalidate(finishedRidesProvider),
         data: (achievements) => ListView(
