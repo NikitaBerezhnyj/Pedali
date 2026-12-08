@@ -1,3 +1,4 @@
+import 'package:pedali/app/app.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/features/share/domain/share_card_data.dart';
@@ -44,7 +45,7 @@ class RideShareCard extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       child: Icon(
-                        Icons.directions_bike_rounded,
+                        PedaliApp.icon,
                         size: 17,
                         color: bg,
                       ),

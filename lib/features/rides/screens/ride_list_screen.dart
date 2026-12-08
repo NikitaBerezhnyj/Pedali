@@ -1,3 +1,4 @@
+import 'package:pedali/app/app.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -182,7 +183,7 @@ class _RideListScreenState extends ConsumerState<RideListScreen> {
       appBar: KoloAppBar(
         title: 'Pedali',
         mark: const KoloMark(
-          Icons.directions_bike_rounded,
+          PedaliApp.icon,
           size: 32,
           filled: true,
         ),

@@ -8,6 +8,7 @@ class PedaliApp extends StatelessWidget {
   const PedaliApp({super.key});
 
   static const seed = Color(0xFFEF6C00);
+  static const icon = Icons.directions_bike_rounded;
 
   @override
   Widget build(BuildContext context) => KoloApp(
