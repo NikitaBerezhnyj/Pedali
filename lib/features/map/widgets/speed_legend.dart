@@ -6,6 +6,7 @@ import 'package:pedali/features/map/providers/route_color_mode_provider.dart';
 import 'package:pedali/features/map/utils/speed_color_scale.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
+import 'package:kolo_app/kolo_app.dart';
 
 class SpeedLegend extends ConsumerWidget {
   const SpeedLegend({super.key, required this.scale});
@@ -31,7 +32,7 @@ class SpeedLegend extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: cs.surface.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: KoloRadius.inner,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -42,7 +43,7 @@ class SpeedLegend extends ConsumerWidget {
             width: 56,
             height: 6,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: KoloRadius.mark,
               gradient: const LinearGradient(colors: SpeedColorScale.palette),
             ),
           ),
