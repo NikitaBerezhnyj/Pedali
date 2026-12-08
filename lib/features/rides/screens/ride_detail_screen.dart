@@ -7,7 +7,7 @@ import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
 import 'package:pedali/features/map/providers/route_points_provider.dart';
 import 'package:pedali/features/map/providers/simplified_route_provider.dart';
-import 'package:pedali/features/map/widgets/route_fullscreen_screen.dart';
+import 'package:pedali/features/map/screens/route_fullscreen_screen.dart';
 import 'package:pedali/features/map/widgets/route_map.dart';
 import 'package:pedali/features/rides/providers/finished_rides_provider.dart';
 import 'package:pedali/features/rides/providers/records_provider.dart';
