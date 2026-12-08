@@ -44,6 +44,7 @@ extension AchievementUi on Achievement {
     title: label(t),
     description: description(t),
     achieved: achieved,
+    badge: '$target',
     progress: progress,
     progressText: progressText(t),
   );
