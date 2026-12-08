@@ -1,6 +1,6 @@
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
-import 'package:pedali/features/share/domain/share_service.dart';
+import 'package:pedali/features/share/data/share_service.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class ShareCardScreen extends StatefulWidget {

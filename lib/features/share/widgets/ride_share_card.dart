@@ -2,7 +2,7 @@ import 'package:pedali/app/app.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/features/share/domain/share_card_data.dart';
-import 'package:pedali/features/share/widget/route_painter.dart';
+import 'package:pedali/features/share/widgets/route_painter.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class RideShareCard extends StatelessWidget {

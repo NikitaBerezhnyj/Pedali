@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pedali/features/share/domain/share_card_data.dart';
-import 'package:pedali/features/share/widget/ride_share_card.dart';
-import 'package:pedali/features/share/widget/share_card_screen.dart';
+import 'package:pedali/features/share/widgets/ride_share_card.dart';
+import 'package:pedali/features/share/widgets/share_card_screen.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class RideShareScreen extends StatelessWidget {

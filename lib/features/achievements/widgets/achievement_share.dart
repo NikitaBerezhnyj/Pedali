@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kolo_app/kolo_app.dart';
-import 'package:pedali/features/share/widget/achievement_share_card.dart';
-import 'package:pedali/features/share/widget/share_card_screen.dart';
+import 'package:pedali/features/share/widgets/achievement_share_card.dart';
+import 'package:pedali/features/share/widgets/share_card_screen.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 void openAchievementShare(BuildContext context, KoloAchievement achievement) {
