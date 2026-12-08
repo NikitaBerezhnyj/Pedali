@@ -33,7 +33,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsEmptyTitle => 'Your records will appear here';
 
   @override
-  String get statsEmptyDescription => 'Record your first ride to start tracking your stats.';
+  String get statsEmptyDescription =>
+      'Record your first ride to start tracking your stats.';
 
   @override
   String get recordsTitle => 'Records';
@@ -87,7 +88,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finishRideTitle => 'Finish ride?';
 
   @override
-  String get finishRideMessage => 'Recording will stop and the ride will be saved.';
+  String get finishRideMessage =>
+      'Recording will stop and the ride will be saved.';
 
   @override
   String get finishRideConfirm => 'Finish';
@@ -146,7 +148,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteRideTitle => 'Delete ride?';
 
   @override
-  String get deleteRideMessage => 'The ride and its route will be permanently deleted.';
+  String get deleteRideMessage =>
+      'The ride and its route will be permanently deleted.';
 
   @override
   String get rideDetailsTitle => 'Ride details';
@@ -241,7 +244,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rideListEmptyTitle => 'Time to ride';
 
   @override
-  String get rideListEmptyDescription => 'Record your first ride and it will appear here.';
+  String get rideListEmptyDescription =>
+      'Record your first ride and it will appear here.';
 
   @override
   String get startRide => 'Start ride';
@@ -250,7 +254,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeNotVisibleTitle => 'Route not available yet';
 
   @override
-  String get routeNotVisibleDescription => 'There aren\'t enough GPS points in this ride to display the route.';
+  String get routeNotVisibleDescription =>
+      'There aren\'t enough GPS points in this ride to display the route.';
 
   @override
   String get close => 'Close';
@@ -408,7 +413,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordingNotificationText => 'Recording your ride';
 
   @override
-  String get locationAccessError => 'Location access unavailable. Check the permission and make sure location is turned on.';
+  String get locationAccessError =>
+      'Location access unavailable. Check the permission and make sure location is turned on.';
 
   @override
   String get achievementUnlocked => 'New achievement';

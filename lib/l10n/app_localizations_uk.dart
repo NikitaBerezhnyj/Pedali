@@ -33,7 +33,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get statsEmptyTitle => 'Тут будуть твої рекорди';
 
   @override
-  String get statsEmptyDescription => 'Запиши свою першу поїздку, щоб почати збирати статистику.';
+  String get statsEmptyDescription =>
+      'Запиши свою першу поїздку, щоб почати збирати статистику.';
 
   @override
   String get recordsTitle => 'Рекорди';
@@ -147,7 +148,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get deleteRideTitle => 'Видалити поїздку?';
 
   @override
-  String get deleteRideMessage => 'Поїздку разом із маршрутом буде видалено назавжди.';
+  String get deleteRideMessage =>
+      'Поїздку разом із маршрутом буде видалено назавжди.';
 
   @override
   String get rideDetailsTitle => 'Деталі поїздки';
@@ -248,7 +250,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get rideListEmptyTitle => 'Час вирушати';
 
   @override
-  String get rideListEmptyDescription => 'Запиши свою першу поїздку, і вона зʼявиться тут.';
+  String get rideListEmptyDescription =>
+      'Запиши свою першу поїздку, і вона зʼявиться тут.';
 
   @override
   String get startRide => 'Почати поїздку';
@@ -257,7 +260,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get routeNotVisibleTitle => 'Маршрут ще не видно';
 
   @override
-  String get routeNotVisibleDescription => 'У цій поїздці замало GPS-точок для відображення маршруту.';
+  String get routeNotVisibleDescription =>
+      'У цій поїздці замало GPS-точок для відображення маршруту.';
 
   @override
   String get close => 'Закрити';
@@ -421,7 +425,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get recordingNotificationText => 'Записую поїздку';
 
   @override
-  String get locationAccessError => 'Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.';
+  String get locationAccessError =>
+      'Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.';
 
   @override
   String get achievementUnlocked => 'Нове досягнення';

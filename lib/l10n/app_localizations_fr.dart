@@ -21,7 +21,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get milesLabel => 'Milles';
 
   @override
-  String get keepScreenOnLabel => 'Garder l’écran allumé pendant l’enregistrement';
+  String get keepScreenOnLabel =>
+      'Garder l’écran allumé pendant l’enregistrement';
 
   @override
   String get keepScreenOnDescription => 'Consomme davantage de batterie';
@@ -33,7 +34,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsEmptyTitle => 'Vos records apparaîtront ici';
 
   @override
-  String get statsEmptyDescription => 'Enregistrez votre première sortie pour commencer à suivre vos statistiques.';
+  String get statsEmptyDescription =>
+      'Enregistrez votre première sortie pour commencer à suivre vos statistiques.';
 
   @override
   String get recordsTitle => 'Records';
@@ -87,7 +89,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get finishRideTitle => 'Terminer la sortie ?';
 
   @override
-  String get finishRideMessage => 'L’enregistrement s’arrêtera et la sortie sera enregistrée.';
+  String get finishRideMessage =>
+      'L’enregistrement s’arrêtera et la sortie sera enregistrée.';
 
   @override
   String get finishRideConfirm => 'Terminer';
@@ -146,7 +149,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteRideTitle => 'Supprimer la sortie ?';
 
   @override
-  String get deleteRideMessage => 'La sortie et son itinéraire seront définitivement supprimés.';
+  String get deleteRideMessage =>
+      'La sortie et son itinéraire seront définitivement supprimés.';
 
   @override
   String get rideDetailsTitle => 'Détails de la sortie';
@@ -241,7 +245,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rideListEmptyTitle => 'À vélo !';
 
   @override
-  String get rideListEmptyDescription => 'Enregistrez votre première sortie et elle apparaîtra ici.';
+  String get rideListEmptyDescription =>
+      'Enregistrez votre première sortie et elle apparaîtra ici.';
 
   @override
   String get startRide => 'Commencer la sortie';
@@ -250,7 +255,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get routeNotVisibleTitle => 'Itinéraire indisponible';
 
   @override
-  String get routeNotVisibleDescription => 'Il n’y a pas assez de points GPS dans cette sortie pour afficher l’itinéraire.';
+  String get routeNotVisibleDescription =>
+      'Il n’y a pas assez de points GPS dans cette sortie pour afficher l’itinéraire.';
 
   @override
   String get close => 'Fermer';
@@ -408,7 +414,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordingNotificationText => 'Enregistrement de la sortie';
 
   @override
-  String get locationAccessError => 'Accès à la position impossible. Vérifiez la permission et que la localisation est activée.';
+  String get locationAccessError =>
+      'Accès à la position impossible. Vérifiez la permission et que la localisation est activée.';
 
   @override
   String get achievementUnlocked => 'Nouveau succès';

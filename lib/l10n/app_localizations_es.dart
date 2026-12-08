@@ -21,7 +21,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get milesLabel => 'Millas';
 
   @override
-  String get keepScreenOnLabel => 'Mantener la pantalla encendida durante la grabación';
+  String get keepScreenOnLabel =>
+      'Mantener la pantalla encendida durante la grabación';
 
   @override
   String get keepScreenOnDescription => 'Consume más batería';
@@ -33,7 +34,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statsEmptyTitle => 'Tus récords aparecerán aquí';
 
   @override
-  String get statsEmptyDescription => 'Registra tu primera salida para empezar a consultar tus estadísticas.';
+  String get statsEmptyDescription =>
+      'Registra tu primera salida para empezar a consultar tus estadísticas.';
 
   @override
   String get recordsTitle => 'Récords';
@@ -87,7 +89,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get finishRideTitle => '¿Finalizar salida?';
 
   @override
-  String get finishRideMessage => 'La grabación se detendrá y la salida se guardará.';
+  String get finishRideMessage =>
+      'La grabación se detendrá y la salida se guardará.';
 
   @override
   String get finishRideConfirm => 'Finalizar';
@@ -146,7 +149,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteRideTitle => '¿Eliminar salida?';
 
   @override
-  String get deleteRideMessage => 'La salida y su ruta se eliminarán permanentemente.';
+  String get deleteRideMessage =>
+      'La salida y su ruta se eliminarán permanentemente.';
 
   @override
   String get rideDetailsTitle => 'Detalles de la salida';
@@ -158,7 +162,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rideNotFoundTitle => 'Salida no encontrada';
 
   @override
-  String get rideNotFoundDescription => 'Es posible que ya haya sido eliminada.';
+  String get rideNotFoundDescription =>
+      'Es posible que ya haya sido eliminada.';
 
   @override
   String get routeLoadError => 'No se pudo cargar la ruta';
@@ -241,7 +246,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rideListEmptyTitle => 'Hora de salir';
 
   @override
-  String get rideListEmptyDescription => 'Registra tu primera salida y aparecerá aquí.';
+  String get rideListEmptyDescription =>
+      'Registra tu primera salida y aparecerá aquí.';
 
   @override
   String get startRide => 'Comenzar salida';
@@ -250,7 +256,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routeNotVisibleTitle => 'La ruta aún no está disponible';
 
   @override
-  String get routeNotVisibleDescription => 'No hay suficientes puntos GPS en esta salida para mostrar la ruta.';
+  String get routeNotVisibleDescription =>
+      'No hay suficientes puntos GPS en esta salida para mostrar la ruta.';
 
   @override
   String get close => 'Cerrar';
@@ -307,7 +314,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get achievementSectionMaxSpeed => 'Velocidad máxima';
 
   @override
-  String get achievementSectionRideDuration => 'Tiempo en movimiento por recorrido';
+  String get achievementSectionRideDuration =>
+      'Tiempo en movimiento por recorrido';
 
   @override
   String achievementLabelKm(Object n) {
@@ -408,7 +416,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordingNotificationText => 'Grabando tu recorrido';
 
   @override
-  String get locationAccessError => 'Sin acceso a la ubicación. Revisa el permiso y que la ubicación esté activada.';
+  String get locationAccessError =>
+      'Sin acceso a la ubicación. Revisa el permiso y que la ubicación esté activada.';
 
   @override
   String get achievementUnlocked => 'Nuevo logro';
