@@ -55,6 +55,7 @@ class RideDetailScreen extends ConsumerWidget {
     List<List<LatLng>> route,
     UnitSystem units,
     AppLocalizations t,
+    double? elevationGain,
   ) {
     Navigator.push(
       context,
@@ -69,6 +70,9 @@ class RideDetailScreen extends ConsumerWidget {
           avgSpeed: units.formatSpeed(ride.avgSpeedMps, t),
           maxSpeed: units.formatSpeed(ride.maxSpeedMps, t),
           date: formatStartedAt(ride.startedAt, locale: t.localeName),
+          elevationGain: elevationGain == null
+              ? null
+              : units.formatAltitude(elevationGain, t),
         ),
       ),
     );
@@ -98,7 +102,14 @@ class RideDetailScreen extends ConsumerWidget {
                 currentRide != null &&
                     currentRoute != null &&
                     _hasRoute(currentRoute)
-                ? () => _share(context, currentRide, currentRoute, units, t)
+                ? () => _share(
+                    context,
+                    currentRide,
+                    currentRoute,
+                    units,
+                    t,
+                    elevationGain,
+                  )
                 : null,
           ),
           IconButton(

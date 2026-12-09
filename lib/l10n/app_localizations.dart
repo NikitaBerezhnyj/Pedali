@@ -228,6 +228,12 @@ abstract class AppLocalizations {
   /// **'MAX. SPEED'**
   String get shareMaxSpeedLabel;
 
+  /// No description provided for @shareElevationGainLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ELEV. GAIN'**
+  String get shareElevationGainLabel;
+
   /// No description provided for @finishRideTitle.
   ///
   /// In en, this message translates to:

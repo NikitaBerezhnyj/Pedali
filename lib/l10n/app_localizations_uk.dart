@@ -83,6 +83,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareMaxSpeedLabel => 'МАКС. ШВИДКІСТЬ';
 
   @override
+  String get shareElevationGainLabel => 'НАБІР ВИСОТИ';
+
+  @override
   String get finishRideTitle => 'Завершити поїздку?';
 
   @override

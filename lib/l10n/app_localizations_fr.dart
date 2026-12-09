@@ -83,6 +83,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareMaxSpeedLabel => 'VIT. MAXIMALE';
 
   @override
+  String get shareElevationGainLabel => 'DÉNIVELÉ +';
+
+  @override
   String get finishRideTitle => 'Terminer la sortie ?';
 
   @override

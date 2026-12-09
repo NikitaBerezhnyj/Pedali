@@ -88,21 +88,41 @@ class RideShareCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: KoloSpace.md),
-                Row(
-                  children: [
+                _Stats([
+                  _Stat(label: t.shareMovingTimeLabel, value: data.movingTime),
+                  _Stat(label: t.shareAvgSpeedLabel, value: data.avgSpeed),
+                  _Stat(label: t.shareMaxSpeedLabel, value: data.maxSpeed),
+                  if (data.elevationGain != null)
                     _Stat(
-                      label: t.shareMovingTimeLabel,
-                      value: data.movingTime,
+                      label: t.shareElevationGainLabel,
+                      value: data.elevationGain!,
                     ),
-                    _Stat(label: t.shareAvgSpeedLabel, value: data.avgSpeed),
-                    _Stat(label: t.shareMaxSpeedLabel, value: data.maxSpeed),
-                  ],
-                ),
+                ]),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Three stats fit in a row; a fourth would make the labels collide.
+class _Stats extends StatelessWidget {
+  const _Stats(this.stats);
+
+  final List<_Stat> stats;
+
+  @override
+  Widget build(BuildContext context) {
+    if (stats.length <= 3) return Row(children: stats);
+
+    return Column(
+      children: [
+        Row(children: stats.sublist(0, 2)),
+        const SizedBox(height: KoloSpace.md),
+        Row(children: stats.sublist(2)),
+      ],
     );
   }
 }

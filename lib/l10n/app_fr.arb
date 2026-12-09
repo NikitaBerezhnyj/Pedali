@@ -30,6 +30,7 @@
   "shareMovingTimeLabel": "TEMPS EN MOUVEMENT",
   "shareAvgSpeedLabel": "VIT. MOYENNE",
   "shareMaxSpeedLabel": "VIT. MAXIMALE",
+  "shareElevationGainLabel": "DÉNIVELÉ +",
   "finishRideTitle": "Terminer la sortie ?",
   "finishRideMessage": "L’enregistrement s’arrêtera et la sortie sera enregistrée.",
   "finishRideConfirm": "Terminer",

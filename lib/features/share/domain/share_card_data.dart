@@ -8,6 +8,7 @@ class RideShareCardData {
     required this.avgSpeed,
     required this.maxSpeed,
     required this.date,
+    this.elevationGain,
   });
 
   final List<List<LatLng>> segments;
@@ -16,4 +17,5 @@ class RideShareCardData {
   final String avgSpeed;
   final String maxSpeed;
   final String date;
+  final String? elevationGain;
 }

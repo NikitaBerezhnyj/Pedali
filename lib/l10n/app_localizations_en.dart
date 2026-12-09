@@ -82,6 +82,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareMaxSpeedLabel => 'MAX. SPEED';
 
   @override
+  String get shareElevationGainLabel => 'ELEV. GAIN';
+
+  @override
   String get finishRideTitle => 'Finish ride?';
 
   @override

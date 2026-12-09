@@ -30,6 +30,7 @@
   "shareMovingTimeLabel": "ЧАС У РУСІ",
   "shareAvgSpeedLabel": "СЕР. ШВИДКІСТЬ",
   "shareMaxSpeedLabel": "МАКС. ШВИДКІСТЬ",
+  "shareElevationGainLabel": "НАБІР ВИСОТИ",
   "finishRideTitle": "Завершити поїздку?",
   "finishRideMessage": "Запис зупиниться і поїздку буде збережено.",
   "finishRideConfirm": "Завершити",

@@ -30,6 +30,7 @@
   "shareMovingTimeLabel": "MOVING TIME",
   "shareAvgSpeedLabel": "AVG. SPEED",
   "shareMaxSpeedLabel": "MAX. SPEED",
+  "shareElevationGainLabel": "ELEV. GAIN",
   "finishRideTitle": "Finish ride?",
   "finishRideMessage": "Recording will stop and the ride will be saved.",
   "finishRideConfirm": "Finish",
