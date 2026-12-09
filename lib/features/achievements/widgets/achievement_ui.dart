@@ -12,7 +12,6 @@ extension AchievementMetricUi on AchievementMetric {
     AchievementMetric.maxSpeed => Icons.speed_rounded,
     AchievementMetric.rideDuration => Icons.timer_rounded,
     AchievementMetric.rideElevation => Icons.terrain_rounded,
-    AchievementMetric.totalElevation => Icons.hiking_rounded,
   };
 
   String title(AppLocalizations t) => switch (this) {
@@ -22,7 +21,6 @@ extension AchievementMetricUi on AchievementMetric {
     AchievementMetric.maxSpeed => t.achievementSectionMaxSpeed,
     AchievementMetric.rideDuration => t.achievementSectionRideDuration,
     AchievementMetric.rideElevation => t.achievementSectionRideElevation,
-    AchievementMetric.totalElevation => t.achievementSectionTotalElevation,
   };
 }
 
@@ -33,8 +31,7 @@ extension AchievementUi on Achievement {
     AchievementMetric.rideCount => t.achievementLabelRides(target),
     AchievementMetric.maxSpeed => t.achievementLabelKmh(target),
     AchievementMetric.rideDuration => t.achievementLabelHours(target),
-    AchievementMetric.rideElevation ||
-    AchievementMetric.totalElevation => t.achievementLabelMeters(target),
+    AchievementMetric.rideElevation => t.achievementLabelMeters(target),
   };
 
   String description(AppLocalizations t) => switch (metric) {
@@ -44,7 +41,6 @@ extension AchievementUi on Achievement {
     AchievementMetric.maxSpeed => t.achievementDescMaxSpeed(target),
     AchievementMetric.rideDuration => t.achievementDescRideDuration(target),
     AchievementMetric.rideElevation => t.achievementDescRideElevation(target),
-    AchievementMetric.totalElevation => t.achievementDescTotalElevation(target),
   };
 
   KoloAchievement card(AppLocalizations t) => KoloAchievement(

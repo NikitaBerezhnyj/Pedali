@@ -65,13 +65,12 @@ void main() {
     expect(unlocked.map((a) => a.id), ['maxSpeed_30']);
   });
 
-  test('climb is totalled over rides and the best ride is kept', () {
+  test('the best climb of a single ride is kept', () {
     final stats = AchievementStats.fromRides([
       ride(1, climb: 300),
       ride(2, climb: 750),
     ]);
 
-    expect(stats.totalElevationM, 1050);
     expect(stats.bestRideElevationM, 750);
   });
 

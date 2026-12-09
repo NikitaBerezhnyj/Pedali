@@ -708,12 +708,6 @@ abstract class AppLocalizations {
   /// **'Climb in one ride'**
   String get achievementSectionRideElevation;
 
-  /// No description provided for @achievementSectionTotalElevation.
-  ///
-  /// In en, this message translates to:
-  /// **'Total climb'**
-  String get achievementSectionTotalElevation;
-
   /// No description provided for @achievementLabelMeters.
   ///
   /// In en, this message translates to:
@@ -725,12 +719,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Climb {n} m in a single ride'**
   String achievementDescRideElevation(Object n);
-
-  /// No description provided for @achievementDescTotalElevation.
-  ///
-  /// In en, this message translates to:
-  /// **'Climb {n} m in total'**
-  String achievementDescTotalElevation(Object n);
 
   /// No description provided for @achievementProgress.
   ///

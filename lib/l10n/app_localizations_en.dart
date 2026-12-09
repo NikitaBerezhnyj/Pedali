@@ -390,9 +390,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get achievementSectionRideElevation => 'Climb in one ride';
 
   @override
-  String get achievementSectionTotalElevation => 'Total climb';
-
-  @override
   String achievementLabelMeters(Object n) {
     return '$n m';
   }
@@ -400,11 +397,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String achievementDescRideElevation(Object n) {
     return 'Climb $n m in a single ride';
-  }
-
-  @override
-  String achievementDescTotalElevation(Object n) {
-    return 'Climb $n m in total';
   }
 
   @override

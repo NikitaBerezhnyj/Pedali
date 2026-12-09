@@ -402,9 +402,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get achievementSectionRideElevation => 'Набір висоти за поїздку';
 
   @override
-  String get achievementSectionTotalElevation => 'Загальний набір висоти';
-
-  @override
   String achievementLabelMeters(Object n) {
     return '$n м';
   }
@@ -412,11 +409,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String achievementDescRideElevation(Object n) {
     return 'Наберіть $n м висоти за одну поїздку';
-  }
-
-  @override
-  String achievementDescTotalElevation(Object n) {
-    return 'Наберіть $n м висоти загалом';
   }
 
   @override

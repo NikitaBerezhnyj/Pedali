@@ -6,8 +6,7 @@ enum AchievementMetric {
   rideCount,
   maxSpeed,
   rideDuration,
-  rideElevation,
-  totalElevation;
+  rideElevation;
 
   double valueOf(AchievementStats stats) => switch (this) {
     AchievementMetric.rideDistance => stats.bestRideKm,
@@ -16,7 +15,6 @@ enum AchievementMetric {
     AchievementMetric.maxSpeed => stats.maxSpeedKmh,
     AchievementMetric.rideDuration => stats.longestRideHours,
     AchievementMetric.rideElevation => stats.bestRideElevationM,
-    AchievementMetric.totalElevation => stats.totalElevationM,
   };
 }
 
@@ -47,7 +45,6 @@ const _targets = <AchievementMetric, List<int>>{
   AchievementMetric.maxSpeed: [20, 30, 40],
   AchievementMetric.rideDuration: [1, 2, 3],
   AchievementMetric.rideElevation: [100, 300, 500, 1000],
-  AchievementMetric.totalElevation: [1000, 5000, 8849],
 };
 
 List<Achievement> evaluateAchievements(AchievementStats stats) => [
