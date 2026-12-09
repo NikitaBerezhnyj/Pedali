@@ -133,5 +133,7 @@
   "ridePaused": "Поїздка на паузі",
   "recordingNotificationText": "Записую поїздку",
   "locationAccessError": "Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.",
-  "routeColorTooltip": "Колір маршруту"
+  "routeColorSpeedTooltip": "Колір за швидкістю",
+  "routeColorAltitudeTooltip": "Колір за висотою",
+  "routeColorBrandTooltip": "Однотонний маршрут"
 }

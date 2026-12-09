@@ -423,5 +423,11 @@ class AppLocalizationsUk extends AppLocalizations {
       'Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.';
 
   @override
-  String get routeColorTooltip => 'Колір маршруту';
+  String get routeColorSpeedTooltip => 'Колір за швидкістю';
+
+  @override
+  String get routeColorAltitudeTooltip => 'Колір за висотою';
+
+  @override
+  String get routeColorBrandTooltip => 'Однотонний маршрут';
 }

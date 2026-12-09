@@ -26,7 +26,11 @@ class RouteColorModeButton extends ConsumerWidget {
         RouteColorMode.speed => Icons.speed_rounded,
         RouteColorMode.altitude => Icons.terrain_rounded,
       },
-      tooltip: t.routeColorTooltip,
+      tooltip: switch (next) {
+        RouteColorMode.brand => t.routeColorBrandTooltip,
+        RouteColorMode.speed => t.routeColorSpeedTooltip,
+        RouteColorMode.altitude => t.routeColorAltitudeTooltip,
+      },
       onPressed: () => ref
           .read(routeColorModeProvider.notifier)
           .toggle(hasAltitude: hasAltitude),

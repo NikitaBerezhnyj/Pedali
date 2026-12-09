@@ -133,5 +133,7 @@
   "ridePaused": "Ride paused",
   "recordingNotificationText": "Recording your ride",
   "locationAccessError": "Location access unavailable. Check the permission and make sure location is turned on.",
-  "routeColorTooltip": "Route color"
+  "routeColorSpeedTooltip": "Color by speed",
+  "routeColorAltitudeTooltip": "Color by altitude",
+  "routeColorBrandTooltip": "Single-color route"
 }

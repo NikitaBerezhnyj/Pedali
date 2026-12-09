@@ -744,11 +744,23 @@ abstract class AppLocalizations {
   /// **'Location access unavailable. Check the permission and make sure location is turned on.'**
   String get locationAccessError;
 
-  /// No description provided for @routeColorTooltip.
+  /// No description provided for @routeColorSpeedTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Route color'**
-  String get routeColorTooltip;
+  /// **'Color by speed'**
+  String get routeColorSpeedTooltip;
+
+  /// No description provided for @routeColorAltitudeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Color by altitude'**
+  String get routeColorAltitudeTooltip;
+
+  /// No description provided for @routeColorBrandTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Single-color route'**
+  String get routeColorBrandTooltip;
 }
 
 class _AppLocalizationsDelegate

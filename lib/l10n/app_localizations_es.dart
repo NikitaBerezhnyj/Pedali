@@ -414,5 +414,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sin acceso a la ubicación. Revisa el permiso y que la ubicación esté activada.';
 
   @override
-  String get routeColorTooltip => 'Color de la ruta';
+  String get routeColorSpeedTooltip => 'Colorear por velocidad';
+
+  @override
+  String get routeColorAltitudeTooltip => 'Colorear por altitud';
+
+  @override
+  String get routeColorBrandTooltip => 'Ruta de un solo color';
 }

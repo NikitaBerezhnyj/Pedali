@@ -133,5 +133,7 @@
   "ridePaused": "Sortie en pause",
   "recordingNotificationText": "Enregistrement de la sortie",
   "locationAccessError": "Accès à la position impossible. Vérifiez la permission et que la localisation est activée.",
-  "routeColorTooltip": "Couleur du tracé"
+  "routeColorSpeedTooltip": "Colorer selon la vitesse",
+  "routeColorAltitudeTooltip": "Colorer selon l’altitude",
+  "routeColorBrandTooltip": "Tracé unicolore"
 }

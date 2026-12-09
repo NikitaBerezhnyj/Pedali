@@ -411,5 +411,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Location access unavailable. Check the permission and make sure location is turned on.';
 
   @override
-  String get routeColorTooltip => 'Route color';
+  String get routeColorSpeedTooltip => 'Color by speed';
+
+  @override
+  String get routeColorAltitudeTooltip => 'Color by altitude';
+
+  @override
+  String get routeColorBrandTooltip => 'Single-color route';
 }

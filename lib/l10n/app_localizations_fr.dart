@@ -412,5 +412,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Accès à la position impossible. Vérifiez la permission et que la localisation est activée.';
 
   @override
-  String get routeColorTooltip => 'Couleur du tracé';
+  String get routeColorSpeedTooltip => 'Colorer selon la vitesse';
+
+  @override
+  String get routeColorAltitudeTooltip => 'Colorer selon l’altitude';
+
+  @override
+  String get routeColorBrandTooltip => 'Tracé unicolore';
 }
