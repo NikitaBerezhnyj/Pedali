@@ -6,7 +6,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:pedali/features/map/domain/route_color_mode.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
 import 'package:pedali/features/map/providers/route_color_mode_provider.dart';
-import 'package:pedali/features/map/utils/speed_color_scale.dart';
+import 'package:pedali/features/map/domain/speed_color_scale.dart';
 import 'package:pedali/features/map/widgets/app_tile_layer.dart';
 import 'package:pedali/features/map/widgets/route_color_mode_button.dart';
 import 'package:pedali/features/map/widgets/route_endpoints_layer.dart';

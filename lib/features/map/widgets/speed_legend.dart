@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pedali/core/utils/units.dart';
 import 'package:pedali/features/map/domain/route_color_mode.dart';
 import 'package:pedali/features/map/providers/route_color_mode_provider.dart';
-import 'package:pedali/features/map/utils/speed_color_scale.dart';
+import 'package:pedali/features/map/domain/speed_color_scale.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 import 'package:kolo_app/kolo_app.dart';

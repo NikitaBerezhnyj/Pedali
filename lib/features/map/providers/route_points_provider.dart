@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:pedali/core/db/app_database.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
-import 'package:pedali/features/map/utils/route_simplifier.dart';
-import 'package:pedali/features/map/utils/speed_smoother.dart';
+import 'package:pedali/features/map/domain/route_simplifier.dart';
+import 'package:pedali/features/map/domain/speed_smoother.dart';
 import 'package:pedali/features/rides/providers/track_points_provider.dart';
 
 final routePointsProvider = FutureProvider.family<List<List<RoutePoint>>, int>((
