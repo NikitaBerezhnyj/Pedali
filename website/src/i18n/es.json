@@ -1,0 +1,130 @@
+{
+  "code": "es",
+  "meta": {
+    "title": "Pedali — registro de rutas en bici",
+    "description": "Pedali registra tus salidas en bici con GPS: distancia, velocidad, tiempo en movimiento y ruta en un mapa. Sin cuenta, y todos tus datos se quedan en tu dispositivo."
+  },
+  "hero": {
+    "title": "Cada salida, registrada",
+    "subtitle": "Sigue la distancia, la velocidad y la ruta con GPS y revisa cada salida. Sin cuenta, y tus datos se quedan en tu dispositivo.",
+    "google_play": "Google Play",
+    "github_apk": "APK de GitHub",
+    "download_note": "Versión oficial en Google Play con actualizaciones automáticas. O instalación directa del APK desde GitHub, sin cuenta de Google.",
+    "eyebrow": "Un registro para ciclistas"
+  },
+  "features": {
+    "title": "Funciones",
+    "items": [
+      {
+        "icon": "directions_bike",
+        "title": "Grabación de salidas",
+        "desc": "Inicia, pausa, reanuda y termina con controles sencillos. Una salida muy corta pregunta antes de guardarse."
+      },
+      {
+        "icon": "my_location",
+        "title": "Grabación en segundo plano",
+        "desc": "La grabación continúa con la app en segundo plano o la pantalla apagada."
+      },
+      {
+        "icon": "speed",
+        "title": "Estadísticas en vivo",
+        "desc": "Velocidad actual, distancia, tiempo en movimiento y calidad de la señal GPS mientras pedaleas."
+      },
+      {
+        "icon": "map",
+        "title": "Ruta en un mapa",
+        "desc": "Mira la ruta de cada salida coloreada por velocidad, en un mapa ciclista, topográfico o de satélite."
+      },
+      {
+        "icon": "history",
+        "title": "Historial de salidas",
+        "desc": "Consulta salidas pasadas con distancia, tiempo en movimiento y total, velocidad media y máxima, y desnivel positivo."
+      },
+      {
+        "icon": "bar_chart",
+        "title": "Récords y estadísticas mensuales",
+        "desc": "Tus salidas más largas y más rápidas, y tu actividad mes a mes, en kilómetros o millas."
+      },
+      {
+        "icon": "ios_share",
+        "title": "Comparte una salida",
+        "desc": "Convierte una salida en una tarjeta de imagen y envíala donde quieras."
+      },
+      {
+        "icon": "lock",
+        "title": "Local y privado",
+        "desc": "Las salidas y los puntos GPS se guardan en tu dispositivo. Sin cuenta, sin servidor."
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "Política de privacidad",
+    "github": "GitHub",
+    "license": "Licencia",
+    "rights": "Todos los derechos reservados."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 09.12.2026",
+    "intro": "Pedali (la «app», «nosotros») respeta tu privacidad. Esta política explica qué datos procesa la app y cuáles no recoge.",
+    "sections": [
+      {
+        "h": "Qué datos procesamos",
+        "p": "Pedali guarda tus salidas, sus puntos GPS, tus récords y tus ajustes <strong>localmente en tu dispositivo</strong>. Estos datos no se envían a nuestros servidores ni a terceros."
+      },
+      {
+        "h": "Ubicación",
+        "p": "La app pide acceso a tu ubicación para grabar una salida. Se usa para medir la distancia, la velocidad y la ruta, y para mostrar tu posición en el mapa. Mientras se graba una salida, se muestra una notificación para que la grabación pueda continuar en segundo plano. Tu ubicación no se nos envía."
+      },
+      {
+        "h": "Teselas del mapa",
+        "p": "Los mapas se componen de teselas que la app descarga de servidores de terceros: CyclOSM, OpenTopoMap y Esri World Imagery, según el estilo de mapa que elijas. Como cualquier petición por internet, esto expone tu dirección IP y la zona del mapa que miras a esos servicios. Tus salidas grabadas no se les envían. Cada servicio tiene su propia política de privacidad."
+      },
+      {
+        "h": "Sin analítica ni cuentas",
+        "p": "Pedali no usa servicios de analítica ni de informes de fallos, no muestra anuncios, no recoge el identificador publicitario de tu dispositivo y no requiere cuenta."
+      },
+      {
+        "h": "Compartir",
+        "p": "Pedali crea una imagen de la salida solo cuando lo pides y la pasa al menú de compartir de tu dispositivo, donde eliges adónde va."
+      },
+      {
+        "h": "Eliminación de datos",
+        "p": "Puedes borrar cualquier salida en la app. Al desinstalar la app se eliminan los datos guardados localmente, salvo que los conserve el sistema operativo o una copia de seguridad del sistema. Las imágenes que compartiste permanecen donde las dejaste hasta que las borres."
+      },
+      {
+        "h": "Menores",
+        "p": "Pedali no está dirigida a menores de 13 años y no recoge conscientemente datos de niños."
+      },
+      {
+        "h": "Cambios en esta política",
+        "p": "Podemos actualizar esta política cuando cambie la app. La fecha de la última actualización aparece siempre al principio de esta página."
+      }
+    ],
+    "contact_h": "Contacto",
+    "contact_p": "Las preguntas sobre esta política pueden enviarse a:",
+    "back_home": "← Volver al inicio"
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "subtitle": "Tres pasos desde la primera pedalada",
+    "steps": [
+      {
+        "title": "Empieza la salida",
+        "desc": "Pulsa iniciar, guarda el móvil y pedalea. Pausa y reanuda cuando te detengas."
+      },
+      {
+        "title": "Mira los números",
+        "desc": "La velocidad actual, la distancia y el tiempo en movimiento se ven en pantalla, y la grabación sigue con la pantalla apagada."
+      },
+      {
+        "title": "Revisa la salida",
+        "desc": "Termina y mira la ruta en un mapa, tus medias, tus récords y tu mes."
+      }
+    ]
+  },
+  "cta": {
+    "title": "¿Listo para pedalear?",
+    "subtitle": "Instala Pedali, empieza a grabar y solo pedalea."
+  }
+}

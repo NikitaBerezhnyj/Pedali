@@ -1,0 +1,130 @@
+{
+  "code": "fr",
+  "meta": {
+    "title": "Pedali — suivi de sorties à vélo",
+    "description": "Pedali enregistre vos sorties à vélo par GPS : distance, vitesse, temps de déplacement et itinéraire sur une carte. Sans compte, et toutes vos données restent sur votre appareil."
+  },
+  "hero": {
+    "title": "Chaque sortie, enregistrée",
+    "subtitle": "Suivez distance, vitesse et itinéraire par GPS, puis revoyez chaque sortie. Sans compte, vos données restent sur votre appareil.",
+    "google_play": "Google Play",
+    "github_apk": "APK depuis GitHub",
+    "download_note": "Version officielle sur Google Play avec mises à jour automatiques. Ou installation directe de l'APK depuis GitHub, sans compte Google.",
+    "eyebrow": "Un suivi pour les cyclistes"
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "items": [
+      {
+        "icon": "directions_bike",
+        "title": "Enregistrement des sorties",
+        "desc": "Démarrez, mettez en pause, reprenez et terminez avec des commandes simples. Une sortie très courte demande confirmation avant d'être enregistrée."
+      },
+      {
+        "icon": "my_location",
+        "title": "Suivi en arrière-plan",
+        "desc": "L'enregistrement continue quand l'appli est en arrière-plan ou l'écran éteint."
+      },
+      {
+        "icon": "speed",
+        "title": "Statistiques en direct",
+        "desc": "Vitesse actuelle, distance, temps de déplacement et qualité du signal GPS pendant que vous roulez."
+      },
+      {
+        "icon": "map",
+        "title": "Itinéraire sur une carte",
+        "desc": "Voyez l'itinéraire de chaque sortie coloré selon la vitesse, sur une carte cyclable, topographique ou satellite."
+      },
+      {
+        "icon": "history",
+        "title": "Historique des sorties",
+        "desc": "Parcourez vos sorties passées : distance, temps de déplacement et total, vitesse moyenne et maximale, dénivelé positif."
+      },
+      {
+        "icon": "bar_chart",
+        "title": "Records et stats mensuelles",
+        "desc": "Vos sorties les plus longues et les plus rapides, et votre activité mois par mois, en kilomètres ou en miles."
+      },
+      {
+        "icon": "ios_share",
+        "title": "Partagez une sortie",
+        "desc": "Transformez une sortie en carte image et envoyez-la où vous voulez."
+      },
+      {
+        "icon": "lock",
+        "title": "Local et privé",
+        "desc": "Les sorties et les points GPS sont stockés sur votre appareil. Sans compte, sans serveur."
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "Politique de confidentialité",
+    "github": "GitHub",
+    "license": "Licence",
+    "rights": "Tous droits réservés."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : 09.12.2026",
+    "intro": "Pedali (l'« appli », « nous ») respecte votre vie privée. Cette politique explique quelles données l'appli traite et celles qu'elle ne collecte pas.",
+    "sections": [
+      {
+        "h": "Données traitées",
+        "p": "Pedali enregistre vos sorties, leurs points GPS, vos records et vos réglages <strong>localement sur votre appareil</strong>. Ces données ne sont envoyées ni à nos serveurs ni à des tiers."
+      },
+      {
+        "h": "Position",
+        "p": "L'appli demande l'accès à votre position pour enregistrer une sortie. Elle sert à mesurer la distance, la vitesse et l'itinéraire, et à afficher votre position sur la carte. Pendant l'enregistrement, une notification s'affiche pour que l'enregistrement puisse continuer en arrière-plan. Votre position ne nous est pas envoyée."
+      },
+      {
+        "h": "Tuiles de carte",
+        "p": "Les cartes sont composées de tuiles que l'appli télécharge depuis des serveurs tiers : CyclOSM, OpenTopoMap et Esri World Imagery, selon le style de carte choisi. Comme toute requête internet, cela expose votre adresse IP et la zone de carte consultée à ces services. Vos sorties enregistrées ne leur sont pas envoyées. Chaque service a sa propre politique de confidentialité."
+      },
+      {
+        "h": "Ni statistiques ni comptes",
+        "p": "Pedali n'utilise aucun service d'analyse ni de rapport de plantage, n'affiche pas de publicité, ne collecte pas l'identifiant publicitaire de votre appareil et ne demande pas de compte."
+      },
+      {
+        "h": "Partage",
+        "p": "Pedali crée une image de sortie uniquement à votre demande et la transmet au menu de partage de votre appareil, où vous choisissez sa destination."
+      },
+      {
+        "h": "Suppression des données",
+        "p": "Vous pouvez supprimer n'importe quelle sortie dans l'appli. La désinstallation supprime les données stockées localement, sauf si le système d'exploitation ou une sauvegarde système les a conservées. Les images partagées restent là où vous les avez mises jusqu'à ce que vous les supprimiez."
+      },
+      {
+        "h": "Enfants",
+        "p": "Pedali n'est pas destinée aux personnes de moins de 13 ans et ne collecte pas sciemment de données d'enfants."
+      },
+      {
+        "h": "Modifications de cette politique",
+        "p": "Nous pouvons mettre à jour cette politique lorsque l'appli change. La date de la dernière mise à jour figure toujours en haut de cette page."
+      }
+    ],
+    "contact_h": "Contact",
+    "contact_p": "Les questions sur cette politique peuvent être envoyées à :",
+    "back_home": "← Retour à l'accueil"
+  },
+  "how": {
+    "title": "Comment ça marche",
+    "subtitle": "Trois étapes dès le premier coup de pédale",
+    "steps": [
+      {
+        "title": "Lancez la sortie",
+        "desc": "Appuyez sur démarrer, rangez votre téléphone et pédalez. Mettez en pause et reprenez à chaque arrêt."
+      },
+      {
+        "title": "Suivez les chiffres",
+        "desc": "Vitesse actuelle, distance et temps de déplacement restent à l'écran, et l'enregistrement continue écran éteint."
+      },
+      {
+        "title": "Revoyez la sortie",
+        "desc": "Terminez et voyez l'itinéraire sur une carte, vos moyennes, vos records et votre mois."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Prêt à rouler ?",
+    "subtitle": "Installez Pedali, lancez l'enregistrement et pédalez."
+  }
+}

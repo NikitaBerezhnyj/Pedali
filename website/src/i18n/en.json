@@ -1,0 +1,130 @@
+{
+  "code": "en",
+  "meta": {
+    "title": "Pedali — a cycling ride tracker",
+    "description": "Pedali records your bike rides with GPS: distance, speed, moving time and route on a map. No account, and all your data stays on your device."
+  },
+  "hero": {
+    "title": "Every ride, recorded",
+    "subtitle": "Track distance, speed and route with GPS, then look back at every ride. No account, and your data stays on your device.",
+    "google_play": "Google Play",
+    "github_apk": "APK from GitHub",
+    "download_note": "Official version on Google Play with auto-updates. Or direct APK installation from GitHub — without a Google account.",
+    "eyebrow": "A tracker for cyclists"
+  },
+  "features": {
+    "title": "Features",
+    "items": [
+      {
+        "icon": "directions_bike",
+        "title": "Ride recording",
+        "desc": "Start, pause, resume and finish with simple controls. A very short ride asks before it is saved."
+      },
+      {
+        "icon": "my_location",
+        "title": "Background tracking",
+        "desc": "Recording continues while the app is in the background or the screen is off."
+      },
+      {
+        "icon": "speed",
+        "title": "Live statistics",
+        "desc": "Current speed, distance, moving time and GPS signal quality while you ride."
+      },
+      {
+        "icon": "map",
+        "title": "Route on a map",
+        "desc": "See each ride's route colored by speed, on a cycling, topographic or satellite map."
+      },
+      {
+        "icon": "history",
+        "title": "Ride history",
+        "desc": "Browse past rides with distance, moving and total time, average and maximum speed, and elevation gain."
+      },
+      {
+        "icon": "bar_chart",
+        "title": "Records and monthly stats",
+        "desc": "Your longest and fastest rides, and your activity month by month, in kilometers or miles."
+      },
+      {
+        "icon": "ios_share",
+        "title": "Share a ride",
+        "desc": "Turn a ride into a picture card and send it wherever you like."
+      },
+      {
+        "icon": "lock",
+        "title": "Local and private",
+        "desc": "Rides and GPS points are stored on your device. No account, no backend."
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "Privacy Policy",
+    "github": "GitHub",
+    "license": "License",
+    "rights": "All rights reserved."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: 09.12.2026",
+    "intro": "Pedali (the \"app\", \"we\") respects your privacy. This policy explains what data the app processes and what it does not collect.",
+    "sections": [
+      {
+        "h": "What Data We Process",
+        "p": "Pedali stores your rides, their GPS track points, records and settings <strong>locally on your device</strong>. This data is not sent to our servers or to any third party."
+      },
+      {
+        "h": "Location",
+        "p": "The app asks for access to your location to record a ride. Location is used to measure distance, speed and the route, and to show your position on the map. While a ride is recording, a notification is shown so that recording can continue in the background. Your location is not sent to us."
+      },
+      {
+        "h": "Map Tiles",
+        "p": "The maps are made of tiles that the app downloads from third-party servers: CyclOSM, OpenTopoMap and Esri World Imagery, depending on the map style you choose. Like any request over the internet, this exposes your IP address and the map area you are viewing to those services. Your recorded rides are not sent to them. Each service has its own privacy policy."
+      },
+      {
+        "h": "No Analytics, No Accounts",
+        "p": "Pedali does not use analytics or crash-reporting services, does not show ads, does not collect your device's advertising ID and does not require an account."
+      },
+      {
+        "h": "Sharing",
+        "p": "Pedali creates a ride picture only when you ask for one and hands it to your device's share menu, where you choose where it goes."
+      },
+      {
+        "h": "Data Deletion",
+        "p": "You can delete any ride in the app. Uninstalling the app removes the locally stored data, unless it was kept by the operating system or a system backup. Pictures you shared stay where you put them until you delete them."
+      },
+      {
+        "h": "Children",
+        "p": "Pedali is not intended for individuals under the age of 13 and does not knowingly collect data from children."
+      },
+      {
+        "h": "Changes to This Policy",
+        "p": "We may update this policy when the app changes. The date of the latest update is always shown at the beginning of this page."
+      }
+    ],
+    "contact_h": "Contact",
+    "contact_p": "Questions about this policy can be sent to:",
+    "back_home": "← Back to Home"
+  },
+  "how": {
+    "title": "How it works",
+    "subtitle": "Three steps from the first pedal stroke",
+    "steps": [
+      {
+        "title": "Start the ride",
+        "desc": "Tap start, put your phone away, and pedal. Pause and resume whenever you stop."
+      },
+      {
+        "title": "Watch the numbers",
+        "desc": "Current speed, distance and moving time stay on screen, and recording continues with the screen off."
+      },
+      {
+        "title": "Look back",
+        "desc": "Finish the ride and see its route on a map, your averages, your records and your month."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to ride?",
+    "subtitle": "Install Pedali, start recording, and just pedal."
+  }
+}
