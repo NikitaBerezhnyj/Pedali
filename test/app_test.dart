@@ -24,6 +24,8 @@ void main() {
 
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Miles'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Miles'));
     await tester.pump();
 
