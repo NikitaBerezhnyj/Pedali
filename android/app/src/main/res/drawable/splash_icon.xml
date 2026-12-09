@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group
+        android:scaleX="0.165"
+        android:scaleY="0.165"
+        android:translateX="59.5"
+        android:translateY="52.9">
+        <path
+            android:pathData="M85 650a165 165 0 1 0 330 0a165 165 0 1 0 -330 0M609 650a165 165 0 1 0 330 0a165 165 0 1 0 -330 0M250 650L400 380L690 380L774 650M250 650L500 650L400 380M500 650L690 380M690 380L650 290L740 290M400 380L350 360"
+            android:strokeColor="@color/splash_icon"
+            android:strokeWidth="52"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
