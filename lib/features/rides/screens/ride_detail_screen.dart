@@ -9,7 +9,6 @@ import 'package:pedali/features/map/providers/route_points_provider.dart';
 import 'package:pedali/features/map/providers/simplified_route_provider.dart';
 import 'package:pedali/features/map/screens/route_fullscreen_screen.dart';
 import 'package:pedali/features/map/widgets/route_map.dart';
-import 'package:pedali/features/rides/providers/elevation_gain_provider.dart';
 import 'package:pedali/features/rides/providers/finished_rides_provider.dart';
 import 'package:pedali/features/rides/providers/records_provider.dart';
 import 'package:pedali/features/rides/providers/ride_provider.dart';
@@ -55,7 +54,6 @@ class RideDetailScreen extends ConsumerWidget {
     List<List<LatLng>> route,
     UnitSystem units,
     AppLocalizations t,
-    double? elevationGain,
   ) {
     Navigator.push(
       context,
@@ -70,9 +68,9 @@ class RideDetailScreen extends ConsumerWidget {
           avgSpeed: units.formatSpeed(ride.avgSpeedMps, t),
           maxSpeed: units.formatSpeed(ride.maxSpeedMps, t),
           date: formatStartedAt(ride.startedAt, locale: t.localeName),
-          elevationGain: elevationGain == null
-              ? null
-              : units.formatAltitude(elevationGain, t),
+          elevationGain: ride.elevationGainMeters > 0
+              ? units.formatAltitude(ride.elevationGainMeters, t)
+              : null,
         ),
       ),
     );
@@ -86,7 +84,6 @@ class RideDetailScreen extends ConsumerWidget {
     final routeAsync = ref.watch(simplifiedRouteProvider(rideId));
     final records = ref.watch(recordsProvider);
     final units = ref.watch(unitsProvider);
-    final elevationGain = ref.watch(elevationGainProvider(rideId)).value;
 
     final currentRide = rideAsync.value;
     final currentRoute = routeAsync.value;
@@ -102,14 +99,7 @@ class RideDetailScreen extends ConsumerWidget {
                 currentRide != null &&
                     currentRoute != null &&
                     _hasRoute(currentRoute)
-                ? () => _share(
-                    context,
-                    currentRide,
-                    currentRoute,
-                    units,
-                    t,
-                    elevationGain,
-                  )
+                ? () => _share(context, currentRide, currentRoute, units, t)
                 : null,
           ),
           IconButton(
@@ -227,11 +217,11 @@ class RideDetailScreen extends ConsumerWidget {
                           t.maximumSpeed,
                           units.formatSpeed(ride.maxSpeedMps, t),
                         ),
-                        if (elevationGain != null)
+                        if (ride.elevationGainMeters > 0)
                           (
                             Icons.trending_up_rounded,
                             t.elevationGain,
-                            units.formatAltitude(elevationGain, t),
+                            units.formatAltitude(ride.elevationGainMeters, t),
                           ),
                       ])
                         ListTile(
