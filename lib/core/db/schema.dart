@@ -12,6 +12,7 @@ class Rides extends Table {
   IntColumn get elapsedTimeMs => integer().withDefault(const Constant(0))();
   RealColumn get maxSpeedMps => real().withDefault(const Constant(0))();
   RealColumn get avgSpeedMps => real().withDefault(const Constant(0))();
+  RealColumn get elevationGainMeters => real().withDefault(const Constant(0))();
 }
 
 class RideSegments extends Table {

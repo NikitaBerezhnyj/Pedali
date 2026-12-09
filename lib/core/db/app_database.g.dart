@@ -112,6 +112,18 @@ class $RidesTable extends Rides with TableInfo<$RidesTable, Ride> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _elevationGainMetersMeta =
+      const VerificationMeta('elevationGainMeters');
+  @override
+  late final GeneratedColumn<double> elevationGainMeters =
+      GeneratedColumn<double>(
+        'elevation_gain_meters',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0),
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -123,6 +135,7 @@ class $RidesTable extends Rides with TableInfo<$RidesTable, Ride> {
     elapsedTimeMs,
     maxSpeedMps,
     avgSpeedMps,
+    elevationGainMeters,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -198,6 +211,15 @@ class $RidesTable extends Rides with TableInfo<$RidesTable, Ride> {
         ),
       );
     }
+    if (data.containsKey('elevation_gain_meters')) {
+      context.handle(
+        _elevationGainMetersMeta,
+        elevationGainMeters.isAcceptableOrUnknown(
+          data['elevation_gain_meters']!,
+          _elevationGainMetersMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -245,6 +267,10 @@ class $RidesTable extends Rides with TableInfo<$RidesTable, Ride> {
         DriftSqlType.double,
         data['${effectivePrefix}avg_speed_mps'],
       )!,
+      elevationGainMeters: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}elevation_gain_meters'],
+      )!,
     );
   }
 
@@ -267,6 +293,7 @@ class Ride extends DataClass implements Insertable<Ride> {
   final int elapsedTimeMs;
   final double maxSpeedMps;
   final double avgSpeedMps;
+  final double elevationGainMeters;
   const Ride({
     required this.id,
     required this.startedAt,
@@ -277,6 +304,7 @@ class Ride extends DataClass implements Insertable<Ride> {
     required this.elapsedTimeMs,
     required this.maxSpeedMps,
     required this.avgSpeedMps,
+    required this.elevationGainMeters,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -296,6 +324,7 @@ class Ride extends DataClass implements Insertable<Ride> {
     map['elapsed_time_ms'] = Variable<int>(elapsedTimeMs);
     map['max_speed_mps'] = Variable<double>(maxSpeedMps);
     map['avg_speed_mps'] = Variable<double>(avgSpeedMps);
+    map['elevation_gain_meters'] = Variable<double>(elevationGainMeters);
     return map;
   }
 
@@ -312,6 +341,7 @@ class Ride extends DataClass implements Insertable<Ride> {
       elapsedTimeMs: Value(elapsedTimeMs),
       maxSpeedMps: Value(maxSpeedMps),
       avgSpeedMps: Value(avgSpeedMps),
+      elevationGainMeters: Value(elevationGainMeters),
     );
   }
 
@@ -332,6 +362,9 @@ class Ride extends DataClass implements Insertable<Ride> {
       elapsedTimeMs: serializer.fromJson<int>(json['elapsedTimeMs']),
       maxSpeedMps: serializer.fromJson<double>(json['maxSpeedMps']),
       avgSpeedMps: serializer.fromJson<double>(json['avgSpeedMps']),
+      elevationGainMeters: serializer.fromJson<double>(
+        json['elevationGainMeters'],
+      ),
     );
   }
   @override
@@ -349,6 +382,7 @@ class Ride extends DataClass implements Insertable<Ride> {
       'elapsedTimeMs': serializer.toJson<int>(elapsedTimeMs),
       'maxSpeedMps': serializer.toJson<double>(maxSpeedMps),
       'avgSpeedMps': serializer.toJson<double>(avgSpeedMps),
+      'elevationGainMeters': serializer.toJson<double>(elevationGainMeters),
     };
   }
 
@@ -362,6 +396,7 @@ class Ride extends DataClass implements Insertable<Ride> {
     int? elapsedTimeMs,
     double? maxSpeedMps,
     double? avgSpeedMps,
+    double? elevationGainMeters,
   }) => Ride(
     id: id ?? this.id,
     startedAt: startedAt ?? this.startedAt,
@@ -372,6 +407,7 @@ class Ride extends DataClass implements Insertable<Ride> {
     elapsedTimeMs: elapsedTimeMs ?? this.elapsedTimeMs,
     maxSpeedMps: maxSpeedMps ?? this.maxSpeedMps,
     avgSpeedMps: avgSpeedMps ?? this.avgSpeedMps,
+    elevationGainMeters: elevationGainMeters ?? this.elevationGainMeters,
   );
   Ride copyWithCompanion(RidesCompanion data) {
     return Ride(
@@ -394,6 +430,9 @@ class Ride extends DataClass implements Insertable<Ride> {
       avgSpeedMps: data.avgSpeedMps.present
           ? data.avgSpeedMps.value
           : this.avgSpeedMps,
+      elevationGainMeters: data.elevationGainMeters.present
+          ? data.elevationGainMeters.value
+          : this.elevationGainMeters,
     );
   }
 
@@ -408,7 +447,8 @@ class Ride extends DataClass implements Insertable<Ride> {
           ..write('movingTimeMs: $movingTimeMs, ')
           ..write('elapsedTimeMs: $elapsedTimeMs, ')
           ..write('maxSpeedMps: $maxSpeedMps, ')
-          ..write('avgSpeedMps: $avgSpeedMps')
+          ..write('avgSpeedMps: $avgSpeedMps, ')
+          ..write('elevationGainMeters: $elevationGainMeters')
           ..write(')'))
         .toString();
   }
@@ -424,6 +464,7 @@ class Ride extends DataClass implements Insertable<Ride> {
     elapsedTimeMs,
     maxSpeedMps,
     avgSpeedMps,
+    elevationGainMeters,
   );
   @override
   bool operator ==(Object other) =>
@@ -437,7 +478,8 @@ class Ride extends DataClass implements Insertable<Ride> {
           other.movingTimeMs == this.movingTimeMs &&
           other.elapsedTimeMs == this.elapsedTimeMs &&
           other.maxSpeedMps == this.maxSpeedMps &&
-          other.avgSpeedMps == this.avgSpeedMps);
+          other.avgSpeedMps == this.avgSpeedMps &&
+          other.elevationGainMeters == this.elevationGainMeters);
 }
 
 class RidesCompanion extends UpdateCompanion<Ride> {
@@ -450,6 +492,7 @@ class RidesCompanion extends UpdateCompanion<Ride> {
   final Value<int> elapsedTimeMs;
   final Value<double> maxSpeedMps;
   final Value<double> avgSpeedMps;
+  final Value<double> elevationGainMeters;
   const RidesCompanion({
     this.id = const Value.absent(),
     this.startedAt = const Value.absent(),
@@ -460,6 +503,7 @@ class RidesCompanion extends UpdateCompanion<Ride> {
     this.elapsedTimeMs = const Value.absent(),
     this.maxSpeedMps = const Value.absent(),
     this.avgSpeedMps = const Value.absent(),
+    this.elevationGainMeters = const Value.absent(),
   });
   RidesCompanion.insert({
     this.id = const Value.absent(),
@@ -471,6 +515,7 @@ class RidesCompanion extends UpdateCompanion<Ride> {
     this.elapsedTimeMs = const Value.absent(),
     this.maxSpeedMps = const Value.absent(),
     this.avgSpeedMps = const Value.absent(),
+    this.elevationGainMeters = const Value.absent(),
   }) : startedAt = Value(startedAt),
        status = Value(status);
   static Insertable<Ride> custom({
@@ -483,6 +528,7 @@ class RidesCompanion extends UpdateCompanion<Ride> {
     Expression<int>? elapsedTimeMs,
     Expression<double>? maxSpeedMps,
     Expression<double>? avgSpeedMps,
+    Expression<double>? elevationGainMeters,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -494,6 +540,8 @@ class RidesCompanion extends UpdateCompanion<Ride> {
       if (elapsedTimeMs != null) 'elapsed_time_ms': elapsedTimeMs,
       if (maxSpeedMps != null) 'max_speed_mps': maxSpeedMps,
       if (avgSpeedMps != null) 'avg_speed_mps': avgSpeedMps,
+      if (elevationGainMeters != null)
+        'elevation_gain_meters': elevationGainMeters,
     });
   }
 
@@ -507,6 +555,7 @@ class RidesCompanion extends UpdateCompanion<Ride> {
     Value<int>? elapsedTimeMs,
     Value<double>? maxSpeedMps,
     Value<double>? avgSpeedMps,
+    Value<double>? elevationGainMeters,
   }) {
     return RidesCompanion(
       id: id ?? this.id,
@@ -518,6 +567,7 @@ class RidesCompanion extends UpdateCompanion<Ride> {
       elapsedTimeMs: elapsedTimeMs ?? this.elapsedTimeMs,
       maxSpeedMps: maxSpeedMps ?? this.maxSpeedMps,
       avgSpeedMps: avgSpeedMps ?? this.avgSpeedMps,
+      elevationGainMeters: elevationGainMeters ?? this.elevationGainMeters,
     );
   }
 
@@ -553,6 +603,11 @@ class RidesCompanion extends UpdateCompanion<Ride> {
     if (avgSpeedMps.present) {
       map['avg_speed_mps'] = Variable<double>(avgSpeedMps.value);
     }
+    if (elevationGainMeters.present) {
+      map['elevation_gain_meters'] = Variable<double>(
+        elevationGainMeters.value,
+      );
+    }
     return map;
   }
 
@@ -567,7 +622,8 @@ class RidesCompanion extends UpdateCompanion<Ride> {
           ..write('movingTimeMs: $movingTimeMs, ')
           ..write('elapsedTimeMs: $elapsedTimeMs, ')
           ..write('maxSpeedMps: $maxSpeedMps, ')
-          ..write('avgSpeedMps: $avgSpeedMps')
+          ..write('avgSpeedMps: $avgSpeedMps, ')
+          ..write('elevationGainMeters: $elevationGainMeters')
           ..write(')'))
         .toString();
   }
@@ -1450,6 +1506,7 @@ typedef $$RidesTableCreateCompanionBuilder =
       Value<int> elapsedTimeMs,
       Value<double> maxSpeedMps,
       Value<double> avgSpeedMps,
+      Value<double> elevationGainMeters,
     });
 typedef $$RidesTableUpdateCompanionBuilder =
     RidesCompanion Function({
@@ -1462,6 +1519,7 @@ typedef $$RidesTableUpdateCompanionBuilder =
       Value<int> elapsedTimeMs,
       Value<double> maxSpeedMps,
       Value<double> avgSpeedMps,
+      Value<double> elevationGainMeters,
     });
 
 final class $$RidesTableReferences
@@ -1556,6 +1614,11 @@ class $$RidesTableFilterComposer extends Composer<_$AppDatabase, $RidesTable> {
 
   ColumnFilters<double> get avgSpeedMps => $composableBuilder(
     column: $table.avgSpeedMps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get elevationGainMeters => $composableBuilder(
+    column: $table.elevationGainMeters,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1663,6 +1726,11 @@ class $$RidesTableOrderingComposer
     column: $table.avgSpeedMps,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<double> get elevationGainMeters => $composableBuilder(
+    column: $table.elevationGainMeters,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$RidesTableAnnotationComposer
@@ -1708,6 +1776,11 @@ class $$RidesTableAnnotationComposer
 
   GeneratedColumn<double> get avgSpeedMps => $composableBuilder(
     column: $table.avgSpeedMps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get elevationGainMeters => $composableBuilder(
+    column: $table.elevationGainMeters,
     builder: (column) => column,
   );
 
@@ -1799,6 +1872,7 @@ class $$RidesTableTableManager
                 Value<int> elapsedTimeMs = const Value.absent(),
                 Value<double> maxSpeedMps = const Value.absent(),
                 Value<double> avgSpeedMps = const Value.absent(),
+                Value<double> elevationGainMeters = const Value.absent(),
               }) => RidesCompanion(
                 id: id,
                 startedAt: startedAt,
@@ -1809,6 +1883,7 @@ class $$RidesTableTableManager
                 elapsedTimeMs: elapsedTimeMs,
                 maxSpeedMps: maxSpeedMps,
                 avgSpeedMps: avgSpeedMps,
+                elevationGainMeters: elevationGainMeters,
               ),
           createCompanionCallback:
               ({
@@ -1821,6 +1896,7 @@ class $$RidesTableTableManager
                 Value<int> elapsedTimeMs = const Value.absent(),
                 Value<double> maxSpeedMps = const Value.absent(),
                 Value<double> avgSpeedMps = const Value.absent(),
+                Value<double> elevationGainMeters = const Value.absent(),
               }) => RidesCompanion.insert(
                 id: id,
                 startedAt: startedAt,
@@ -1831,6 +1907,7 @@ class $$RidesTableTableManager
                 elapsedTimeMs: elapsedTimeMs,
                 maxSpeedMps: maxSpeedMps,
                 avgSpeedMps: avgSpeedMps,
+                elevationGainMeters: elevationGainMeters,
               ),
           withReferenceMapper: (p0) => p0
               .map(

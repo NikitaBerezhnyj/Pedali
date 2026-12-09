@@ -66,7 +66,12 @@ class RideRepository {
     });
   }
 
-  Future<void> finishRide(int rideId, DateTime endedAt, RideStats stats) {
+  Future<void> finishRide(
+    int rideId,
+    DateTime endedAt,
+    RideStats stats, {
+    double elevationGainMeters = 0,
+  }) {
     return (_db.update(_db.rides)..where((r) => r.id.equals(rideId))).write(
       RidesCompanion(
         status: const Value(RideStatus.finished),
@@ -75,6 +80,7 @@ class RideRepository {
         movingTimeMs: Value(stats.movingTime.inMilliseconds),
         maxSpeedMps: Value(stats.maxSpeedMps),
         avgSpeedMps: Value(stats.avgSpeedMps),
+        elevationGainMeters: Value(elevationGainMeters),
       ),
     );
   }

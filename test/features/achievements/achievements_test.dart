@@ -15,6 +15,7 @@ void main() {
     elapsedTimeMs: 0,
     maxSpeedMps: kmh / 3.6,
     avgSpeedMps: 0,
+    elevationGainMeters: 0,
   );
 
   test('stats total the distance and keep the best of each ride', () {

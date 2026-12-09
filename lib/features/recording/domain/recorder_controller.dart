@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:pedali/core/db/app_database.dart';
+import 'package:pedali/features/map/domain/elevation_gain.dart';
 import 'package:pedali/features/recording/domain/recorder_state.dart';
 import 'package:pedali/features/recording/domain/ride_recovery_info.dart';
 import 'package:pedali/features/rides/data/ride_repository.dart';
@@ -190,7 +191,15 @@ class RecorderController extends Notifier<RecorderState> {
     final now = DateTime.now().toUtc();
     final stats = _accumulator.stats;
 
-    await _repo.finishRide(rideId, now, stats);
+    final elevationGain = elevationGainMeters(
+      await _repo.getTrackPoints(rideId),
+    );
+    await _repo.finishRide(
+      rideId,
+      now,
+      stats,
+      elevationGainMeters: elevationGain ?? 0,
+    );
     await _repo.setElapsedTime(rideId, state.elapsedTime);
 
     state = state.copyWith(status: RecorderStatus.idle);

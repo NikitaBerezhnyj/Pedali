@@ -46,7 +46,7 @@ void main() {
     expect((await rides.findActiveRide())?.id, id);
     expect(await rides.getFinishedRides(), isEmpty);
 
-    await rides.finishRide(id, at(30), stats);
+    await rides.finishRide(id, at(30), stats, elevationGainMeters: 42);
 
     expect(await rides.findActiveRide(), isNull);
     final ride = (await rides.getFinishedRides()).single;
@@ -55,6 +55,7 @@ void main() {
     expect(ride.movingTimeMs, 300000);
     expect(ride.maxSpeedMps, 8);
     expect(ride.avgSpeedMps, 5);
+    expect(ride.elevationGainMeters, 42);
   });
 
   test('finished rides are listed newest first', () async {
