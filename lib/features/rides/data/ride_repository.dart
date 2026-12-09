@@ -56,6 +56,7 @@ class RideRepository {
                 ts: s.time.millisecondsSinceEpoch,
                 lat: s.lat,
                 lon: s.lon,
+                altitude: Value(s.altitudeMeters),
                 accuracy: s.accuracyMeters,
                 speedMps: Value(s.speedMps),
               ),

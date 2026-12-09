@@ -19,13 +19,15 @@ void main() {
 
   DateTime at(int seconds) => DateTime.utc(2026, 9, 15, 12, 0, seconds);
 
-  GPSTrackPoint sample(int seconds, {double? speed}) => GPSTrackPoint(
-    time: at(seconds),
-    lat: 50.45,
-    lon: 30.52,
-    accuracyMeters: 5,
-    speedMps: speed,
-  );
+  GPSTrackPoint sample(int seconds, {double? speed, double? altitude}) =>
+      GPSTrackPoint(
+        time: at(seconds),
+        lat: 50.45,
+        lon: 30.52,
+        accuracyMeters: 5,
+        altitudeMeters: altitude,
+        speedMps: speed,
+      );
 
   const stats = RideStats(
     distanceMeters: 1500,
@@ -69,7 +71,10 @@ void main() {
     final id = await rides.startRide(at(0));
     final segment = await rides.openSegment(id, at(0));
 
-    await rides.insertPoints(id, segment, [sample(9, speed: 4), sample(3)]);
+    await rides.insertPoints(id, segment, [
+      sample(9, speed: 4, altitude: 187.5),
+      sample(3),
+    ]);
 
     final points = await rides.getTrackPoints(id);
     expect(points.map((p) => p.ts), [
@@ -77,6 +82,7 @@ void main() {
       at(9).millisecondsSinceEpoch,
     ]);
     expect(points.map((p) => p.speedMps), [null, 4]);
+    expect(points.map((p) => p.altitude), [null, 187.5]);
   });
 
   test('deleting a ride leaves the other rides whole', () async {
