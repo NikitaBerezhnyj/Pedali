@@ -423,6 +423,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordHighestMaxSpeed => 'Mayor velocidad máxima';
 
   @override
+  String get recordBiggestClimb => 'Mayor desnivel';
+
+  @override
   String get continueRide => 'Continuar recorrido';
 
   @override

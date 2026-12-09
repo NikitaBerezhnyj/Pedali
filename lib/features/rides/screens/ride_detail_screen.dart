@@ -130,6 +130,7 @@ class RideDetailScreen extends ConsumerWidget {
             if (records.longestTime?.id == ride.id) t.recordLongestTime,
             if (records.highestAvgSpeed?.id == ride.id) t.recordHighestAvgSpeed,
             if (records.highestMaxSpeed?.id == ride.id) t.recordHighestMaxSpeed,
+            if (records.biggestClimb?.id == ride.id) t.recordBiggestClimb,
           ];
 
           return SafeArea(

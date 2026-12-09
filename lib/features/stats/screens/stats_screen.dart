@@ -82,6 +82,14 @@ class StatsScreen extends ConsumerWidget {
                       valueBuilder: (ride) =>
                           units.formatSpeed(ride.maxSpeedMps, t),
                     ),
+                    RecordTile(
+                      icon: Icons.terrain_rounded,
+                      label: t.recordBiggestClimb,
+                      ride: records.biggestClimb,
+                      locale: locale,
+                      valueBuilder: (ride) =>
+                          units.formatAltitude(ride.elevationGainMeters, t),
+                    ),
                   ],
                 ),
                 const SizedBox(height: KoloSpace.md),

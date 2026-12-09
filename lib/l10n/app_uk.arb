@@ -135,6 +135,7 @@
   "recordLongestTime": "Найдовша за часом",
   "recordHighestAvgSpeed": "Найбільша середня швидкість",
   "recordHighestMaxSpeed": "Найбільша максимальна швидкість",
+  "recordBiggestClimb": "Найбільший набір висоти",
   "continueRide": "Продовжити поїздку",
   "rideInProgress": "Поїздка триває",
   "ridePaused": "Поїздка на паузі",

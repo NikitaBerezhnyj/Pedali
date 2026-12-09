@@ -432,6 +432,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get recordHighestMaxSpeed => 'Найбільша максимальна швидкість';
 
   @override
+  String get recordBiggestClimb => 'Найбільший набір висоти';
+
+  @override
   String get continueRide => 'Продовжити поїздку';
 
   @override

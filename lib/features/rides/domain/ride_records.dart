@@ -6,6 +6,7 @@ class RideRecords {
     this.longestTime,
     this.highestAvgSpeed,
     this.highestMaxSpeed,
+    this.biggestClimb,
   });
 
   static const minDistanceForSpeedRecord = 1000.0;
@@ -14,12 +15,14 @@ class RideRecords {
   final Ride? longestTime;
   final Ride? highestAvgSpeed;
   final Ride? highestMaxSpeed;
+  final Ride? biggestClimb;
 
   bool get isEmpty =>
       longestDistance == null &&
       longestTime == null &&
       highestAvgSpeed == null &&
-      highestMaxSpeed == null;
+      highestMaxSpeed == null &&
+      biggestClimb == null;
 
   factory RideRecords.fromRides(List<Ride> rides) {
     final speedCandidates = rides.where(
@@ -31,6 +34,10 @@ class RideRecords {
       longestTime: _best(rides, (r) => r.movingTimeMs),
       highestAvgSpeed: _best(speedCandidates, (r) => r.avgSpeedMps),
       highestMaxSpeed: _best(speedCandidates, (r) => r.maxSpeedMps),
+      biggestClimb: _best(
+        rides.where((ride) => ride.elevationGainMeters > 0),
+        (r) => r.elevationGainMeters,
+      ),
     );
   }
 

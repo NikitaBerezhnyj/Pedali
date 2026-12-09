@@ -135,6 +135,7 @@
   "recordLongestTime": "Longest by time",
   "recordHighestAvgSpeed": "Highest average speed",
   "recordHighestMaxSpeed": "Highest max speed",
+  "recordBiggestClimb": "Biggest climb",
   "continueRide": "Continue ride",
   "rideInProgress": "Ride in progress",
   "ridePaused": "Ride paused",

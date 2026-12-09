@@ -756,6 +756,12 @@ abstract class AppLocalizations {
   /// **'Highest max speed'**
   String get recordHighestMaxSpeed;
 
+  /// No description provided for @recordBiggestClimb.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest climb'**
+  String get recordBiggestClimb;
+
   /// No description provided for @continueRide.
   ///
   /// In en, this message translates to:
