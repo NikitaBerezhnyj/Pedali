@@ -71,6 +71,7 @@
   "totalTime": "Temps total",
   "averageSpeed": "Vitesse moyenne",
   "maximumSpeed": "Vitesse maximale",
+  "elevationGain": "Dénivelé positif",
   "unfinishedRideTitle": "Sortie inachevée",
   "unfinishedRideMessage": "Il semble que l’application se soit fermée pendant l’enregistrement.\n\nCommencée il y a {ago} · {distance}\n\nVoulez-vous continuer cette sortie ou supprimer l’enregistrement ?",
   "@unfinishedRideMessage": {

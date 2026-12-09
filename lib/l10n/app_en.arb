@@ -71,6 +71,7 @@
   "totalTime": "Total time",
   "averageSpeed": "Average speed",
   "maximumSpeed": "Maximum speed",
+  "elevationGain": "Elevation gain",
   "unfinishedRideTitle": "Unfinished ride",
   "unfinishedRideMessage": "It looks like the app closed while recording.\n\nStarted {ago} ago · {distance}\n\nWould you like to continue this ride or delete the recording?",
   "@unfinishedRideMessage": {

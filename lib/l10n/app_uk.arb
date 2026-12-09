@@ -71,6 +71,7 @@
   "totalTime": "Загальний час",
   "averageSpeed": "Середня швидкість",
   "maximumSpeed": "Максимальна швидкість",
+  "elevationGain": "Набір висоти",
   "unfinishedRideTitle": "Незавершена поїздка",
   "unfinishedRideMessage": "Схоже, застосунок закрився під час запису.\n\nПочата {ago} тому · {distance}\n\nПродовжити цю поїздку чи видалити запис?",
   "@unfinishedRideMessage": {

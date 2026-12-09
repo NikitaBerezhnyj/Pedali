@@ -190,6 +190,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get maximumSpeed => 'Velocidad máxima';
 
   @override
+  String get elevationGain => 'Desnivel positivo';
+
+  @override
   String get unfinishedRideTitle => 'Salida sin terminar';
 
   @override

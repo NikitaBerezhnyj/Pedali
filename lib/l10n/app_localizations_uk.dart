@@ -188,6 +188,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get maximumSpeed => 'Максимальна швидкість';
 
   @override
+  String get elevationGain => 'Набір висоти';
+
+  @override
   String get unfinishedRideTitle => 'Незавершена поїздка';
 
   @override

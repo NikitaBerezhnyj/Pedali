@@ -432,6 +432,12 @@ abstract class AppLocalizations {
   /// **'Maximum speed'**
   String get maximumSpeed;
 
+  /// No description provided for @elevationGain.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevation gain'**
+  String get elevationGain;
+
   /// No description provided for @unfinishedRideTitle.
   ///
   /// In en, this message translates to:

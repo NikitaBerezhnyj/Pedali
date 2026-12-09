@@ -188,6 +188,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maximumSpeed => 'Maximum speed';
 
   @override
+  String get elevationGain => 'Elevation gain';
+
+  @override
   String get unfinishedRideTitle => 'Unfinished ride';
 
   @override
