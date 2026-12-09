@@ -702,6 +702,36 @@ abstract class AppLocalizations {
   /// **'Keep moving for {count, plural, one{{count} hour} other{{count} hours}} in a single ride'**
   String achievementDescRideDuration(num count);
 
+  /// No description provided for @achievementSectionRideElevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb in one ride'**
+  String get achievementSectionRideElevation;
+
+  /// No description provided for @achievementSectionTotalElevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Total climb'**
+  String get achievementSectionTotalElevation;
+
+  /// No description provided for @achievementLabelMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} m'**
+  String achievementLabelMeters(Object n);
+
+  /// No description provided for @achievementDescRideElevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb {n} m in a single ride'**
+  String achievementDescRideElevation(Object n);
+
+  /// No description provided for @achievementDescTotalElevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb {n} m in total'**
+  String achievementDescTotalElevation(Object n);
+
   /// No description provided for @achievementProgress.
   ///
   /// In en, this message translates to:

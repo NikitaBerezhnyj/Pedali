@@ -399,6 +399,27 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get achievementSectionRideElevation => 'Набір висоти за поїздку';
+
+  @override
+  String get achievementSectionTotalElevation => 'Загальний набір висоти';
+
+  @override
+  String achievementLabelMeters(Object n) {
+    return '$n м';
+  }
+
+  @override
+  String achievementDescRideElevation(Object n) {
+    return 'Наберіть $n м висоти за одну поїздку';
+  }
+
+  @override
+  String achievementDescTotalElevation(Object n) {
+    return 'Наберіть $n м висоти загалом';
+  }
+
+  @override
   String achievementProgress(Object current, Object target) {
     return '$current / $target';
   }

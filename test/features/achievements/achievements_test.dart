@@ -6,7 +6,13 @@ import 'package:pedali/features/achievements/domain/achievement_stats.dart';
 import 'package:pedali/features/achievements/domain/newly_unlocked_achievements.dart';
 
 void main() {
-  Ride ride(int id, {double km = 1, double kmh = 10, int minutes = 10}) => Ride(
+  Ride ride(
+    int id, {
+    double km = 1,
+    double kmh = 10,
+    int minutes = 10,
+    double climb = 0,
+  }) => Ride(
     id: id,
     startedAt: 0,
     status: RideStatus.finished,
@@ -15,7 +21,7 @@ void main() {
     elapsedTimeMs: 0,
     maxSpeedMps: kmh / 3.6,
     avgSpeedMps: 0,
-    elevationGainMeters: 0,
+    elevationGainMeters: climb,
   );
 
   test('stats total the distance and keep the best of each ride', () {
@@ -57,5 +63,24 @@ void main() {
     ], 2);
 
     expect(unlocked.map((a) => a.id), ['maxSpeed_30']);
+  });
+
+  test('climb is totalled over rides and the best ride is kept', () {
+    final stats = AchievementStats.fromRides([
+      ride(1, climb: 300),
+      ride(2, climb: 750),
+    ]);
+
+    expect(stats.totalElevationM, 1050);
+    expect(stats.bestRideElevationM, 750);
+  });
+
+  test('a climb unlocks the highest ride elevation target it reaches', () {
+    final unlocked = newlyUnlockedAchievements([
+      ride(1, km: 5, kmh: 10, climb: 0),
+      ride(2, km: 5, kmh: 10, climb: 600),
+    ], 2);
+
+    expect(unlocked.map((a) => a.id), ['rideElevation_500']);
   });
 }

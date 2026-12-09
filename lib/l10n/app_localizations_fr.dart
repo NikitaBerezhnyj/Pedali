@@ -388,6 +388,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get achievementSectionRideElevation => 'Dénivelé en une sortie';
+
+  @override
+  String get achievementSectionTotalElevation => 'Dénivelé total';
+
+  @override
+  String achievementLabelMeters(Object n) {
+    return '$n m';
+  }
+
+  @override
+  String achievementDescRideElevation(Object n) {
+    return 'Grimpez $n m en une seule sortie';
+  }
+
+  @override
+  String achievementDescTotalElevation(Object n) {
+    return 'Grimpez $n m au total';
+  }
+
+  @override
   String achievementProgress(Object current, Object target) {
     return '$current / $target';
   }
