@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_ground">#121316</color>
+    <color name="splash_ground">#703714</color>
+    <color name="app_ground">#121316</color>
 </resources>

@@ -6,6 +6,6 @@
     </style>
     <!-- The window behind the Flutter UI once it is running. -->
     <style name="NormalTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="android:windowBackground">@color/splash_ground</item>
+        <item name="android:windowBackground">@color/app_ground</item>
     </style>
 </resources>
