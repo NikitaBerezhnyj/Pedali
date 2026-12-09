@@ -1,0 +1,18 @@
+{
+    "editor.formatOnSave": true,
+    "[dart]": {
+        "editor.defaultFormatter": "Dart-Code.dart-code",
+        "editor.formatOnSave": true,
+        "editor.rulers": [
+            80
+        ]
+    },
+    "cSpell.words": [
+        "Lngs",
+        "LTWH",
+        "pedali",
+        "Pedali",
+        "prefs",
+        "Prefs"
+    ]
+}
