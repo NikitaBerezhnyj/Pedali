@@ -12,7 +12,7 @@ extension AchievementMetricUi on AchievementMetric {
     AchievementMetric.maxSpeed => Icons.speed_rounded,
     AchievementMetric.rideDuration => Icons.timer_rounded,
     AchievementMetric.rideElevation => Icons.terrain_rounded,
-    AchievementMetric.totalElevation => Icons.landscape_rounded,
+    AchievementMetric.totalElevation => Icons.hiking_rounded,
   };
 
   String title(AppLocalizations t) => switch (this) {
