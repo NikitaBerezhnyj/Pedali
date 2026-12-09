@@ -280,6 +280,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mileUnit => 'mi';
 
   @override
+  String get meterUnit => 'm';
+
+  @override
+  String get footUnit => 'pi';
+
+  @override
   String get kilometersPerHourUnit => 'km/h';
 
   @override

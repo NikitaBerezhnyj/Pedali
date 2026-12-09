@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:pedali/core/widgets/app_circle_button.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
-import 'package:pedali/features/map/domain/route_color_scale.dart';
 import 'package:pedali/features/map/widgets/app_tile_layer.dart';
 import 'package:pedali/features/map/widgets/route_color_mode_button.dart';
 import 'package:pedali/features/map/widgets/route_endpoints_layer.dart';
 import 'package:pedali/features/map/widgets/route_map.dart';
-import 'package:pedali/features/map/widgets/speed_legend.dart';
+import 'package:pedali/features/map/widgets/route_legend.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class RouteFullscreenScreen extends StatefulWidget {
@@ -28,8 +27,6 @@ class RouteFullscreenScreen extends StatefulWidget {
 
 class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
   final _controller = MapController();
-
-  late final _scale = RouteColorScale.speed(widget.segments);
 
   late final CameraFit _fit = CameraFit.bounds(
     bounds: LatLngBounds.fromPoints(
@@ -100,7 +97,7 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
             bottom: 12,
             child: SafeArea(
               child: IgnorePointer(
-                child: SpeedLegend(segments: widget.segments, scale: _scale),
+                child: RouteLegend(segments: widget.segments),
               ),
             ),
           ),

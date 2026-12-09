@@ -102,6 +102,8 @@
   "secondShort": "s",
   "kilometerUnit": "km",
   "mileUnit": "mi",
+  "meterUnit": "m",
+  "footUnit": "ft",
   "kilometersPerHourUnit": "km/h",
   "milesPerHourUnit": "mph",
   "mapStyleCycling": "Cycling",

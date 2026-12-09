@@ -22,4 +22,12 @@ extension UnitSystemFormat on UnitSystem {
     final kmh = mps * 3.6;
     return '${kmh.toStringAsFixed(1)} ${t.kilometersPerHourUnit}';
   }
+
+  String formatAltitude(double meters, AppLocalizations t) {
+    if (this == UnitSystem.imperial) {
+      return '${(meters * 3.28084).round()} ${t.footUnit}';
+    }
+
+    return '${meters.round()} ${t.meterUnit}';
+  }
 }

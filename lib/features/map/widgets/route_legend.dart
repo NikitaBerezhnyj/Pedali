@@ -9,22 +9,26 @@ import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 import 'package:kolo_app/kolo_app.dart';
 
-class SpeedLegend extends ConsumerWidget {
-  const SpeedLegend({super.key, required this.segments, required this.scale});
+class RouteLegend extends ConsumerWidget {
+  const RouteLegend({super.key, required this.segments});
 
   final List<List<RoutePoint>> segments;
-  final RouteColorScale scale;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (watchRouteColorMode(ref, segments) != RouteColorMode.speed) {
-      return const SizedBox.shrink();
-    }
+    final mode = watchRouteColorMode(ref, segments);
+    if (mode == RouteColorMode.brand) return const SizedBox.shrink();
 
+    final scale = mode == RouteColorMode.speed
+        ? RouteColorScale.speed(segments)
+        : RouteColorScale.altitude(segments);
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final t = AppLocalizations.of(context)!;
     final units = ref.watch(unitsProvider);
+    String format(double value) => mode == RouteColorMode.speed
+        ? units.formatSpeed(value, t)
+        : units.formatAltitude(value, t);
     final labelStyle = theme.textTheme.labelSmall?.copyWith(
       color: cs.onSurface,
       fontWeight: FontWeight.w600,
@@ -42,7 +46,7 @@ class SpeedLegend extends ConsumerWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(units.formatSpeed(scale.min, t), style: labelStyle),
+          Text(format(scale.min), style: labelStyle),
           const SizedBox(width: KoloSpace.sm),
           Container(
             width: 56,
@@ -53,7 +57,7 @@ class SpeedLegend extends ConsumerWidget {
             ),
           ),
           const SizedBox(width: KoloSpace.sm),
-          Text(units.formatSpeed(scale.max, t), style: labelStyle),
+          Text(format(scale.max), style: labelStyle),
         ],
       ),
     );

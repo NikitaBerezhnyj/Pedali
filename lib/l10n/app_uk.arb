@@ -102,6 +102,8 @@
   "secondShort": " с",
   "kilometerUnit": "км",
   "mileUnit": "миль",
+  "meterUnit": "м",
+  "footUnit": "фт",
   "kilometersPerHourUnit": "км/год",
   "milesPerHourUnit": "миль/год",
   "mapStyleCycling": "Вело",

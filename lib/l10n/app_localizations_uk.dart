@@ -285,6 +285,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mileUnit => 'миль';
 
   @override
+  String get meterUnit => 'м';
+
+  @override
+  String get footUnit => 'фт';
+
+  @override
   String get kilometersPerHourUnit => 'км/год';
 
   @override

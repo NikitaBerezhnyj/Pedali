@@ -558,6 +558,18 @@ abstract class AppLocalizations {
   /// **'mi'**
   String get mileUnit;
 
+  /// No description provided for @meterUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get meterUnit;
+
+  /// No description provided for @footUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'ft'**
+  String get footUnit;
+
   /// No description provided for @kilometersPerHourUnit.
   ///
   /// In en, this message translates to:

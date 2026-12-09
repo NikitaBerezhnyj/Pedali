@@ -10,7 +10,7 @@ import 'package:pedali/features/map/domain/route_color_scale.dart';
 import 'package:pedali/features/map/widgets/app_tile_layer.dart';
 import 'package:pedali/features/map/widgets/route_color_mode_button.dart';
 import 'package:pedali/features/map/widgets/route_endpoints_layer.dart';
-import 'package:pedali/features/map/widgets/speed_legend.dart';
+import 'package:pedali/features/map/widgets/route_legend.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class RoutePolylineLayer extends StatelessWidget {
@@ -138,8 +138,6 @@ class RouteMap extends StatelessWidget {
 
   Widget _buildMap(BuildContext context, List<LatLng> points) {
     final cs = Theme.of(context).colorScheme;
-    final scale = RouteColorScale.speed(segments);
-
     return SizedBox(
       height: height,
       child: ClipRRect(
@@ -168,9 +166,7 @@ class RouteMap extends StatelessWidget {
             Positioned(
               left: 12,
               bottom: 12,
-              child: IgnorePointer(
-                child: SpeedLegend(segments: segments, scale: scale),
-              ),
+              child: IgnorePointer(child: RouteLegend(segments: segments)),
             ),
 
             if (onExpand != null)
