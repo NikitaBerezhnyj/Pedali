@@ -30,7 +30,7 @@ class SpeedLegend extends ConsumerWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: 12,
+        horizontal: KoloSpace.md,
         vertical: KoloSpace.sm,
       ),
       decoration: BoxDecoration(

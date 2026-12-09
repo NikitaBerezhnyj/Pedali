@@ -69,7 +69,7 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(KoloSpace.md),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

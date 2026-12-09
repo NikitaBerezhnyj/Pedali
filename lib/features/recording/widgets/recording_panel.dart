@@ -56,9 +56,9 @@ class RecordingPanel extends StatelessWidget {
           child: ListView(
             controller: scrollController,
             padding: EdgeInsets.fromLTRB(
-              20,
+              KoloSpace.lg,
               KoloSpace.sm,
-              20,
+              KoloSpace.lg,
               MediaQuery.of(context).padding.bottom + KoloSpace.md,
             ),
             children: [
@@ -66,7 +66,7 @@ class RecordingPanel extends StatelessWidget {
                 child: Container(
                   width: 36,
                   height: 4,
-                  margin: const EdgeInsets.only(bottom: 12),
+                  margin: const EdgeInsets.only(bottom: KoloSpace.md),
                   decoration: BoxDecoration(
                     color: cs.outlineVariant,
                     borderRadius: BorderRadius.circular(2),
@@ -111,7 +111,7 @@ class RecordingPanel extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: KoloSpace.md),
               Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 spacing: KoloSpace.md,
@@ -135,7 +135,7 @@ class RecordingPanel extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: KoloSpace.md),
               GpsStatus(
                 isAutoPaused: state.status == RecorderStatus.autoPaused,
                 accuracy: state.gpsAccuracy,

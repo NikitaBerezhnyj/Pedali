@@ -37,7 +37,7 @@ class ActiveRideBanner extends ConsumerWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(KoloSpace.md),
             child: Row(
               children: [
                 KoloMark(
@@ -47,7 +47,7 @@ class ActiveRideBanner extends ConsumerWidget {
                   size: 36,
                   filled: true,
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: KoloSpace.sm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +59,7 @@ class ActiveRideBanner extends ConsumerWidget {
                           color: cs.onPrimaryContainer,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: KoloSpace.xs),
                       Text(
                         '${units.formatDistance(s.distanceMeters, t)} · '
                         '${formatDuration(s.elapsedTime, t)}',

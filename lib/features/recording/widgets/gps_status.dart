@@ -21,7 +21,7 @@ class GpsStatus extends StatelessWidget {
     if (isAutoPaused) {
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(KoloSpace.sm),
         decoration: BoxDecoration(
           color: cs.errorContainer,
           borderRadius: KoloRadius.inner,
@@ -29,7 +29,7 @@ class GpsStatus extends StatelessWidget {
         child: Row(
           children: [
             Icon(Icons.gps_off_rounded, color: cs.onErrorContainer, size: 18),
-            const SizedBox(width: 6),
+            const SizedBox(width: KoloSpace.sm),
             Expanded(
               child: Text(
                 t.gpsUnstable,

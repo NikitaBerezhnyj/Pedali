@@ -30,7 +30,7 @@ class RideShareCard extends StatelessWidget {
         child: ColoredBox(
           color: bg,
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(KoloSpace.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -46,7 +46,7 @@ class RideShareCard extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Icon(PedaliApp.icon, size: 17, color: bg),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: KoloSpace.sm),
                     Text(
                       'Pedali',
                       style: tt.labelLarge?.copyWith(
@@ -87,7 +87,7 @@ class RideShareCard extends StatelessWidget {
                     height: 1,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: KoloSpace.md),
                 Row(
                   children: [
                     _Stat(

@@ -35,7 +35,7 @@ class AchievementShareCard extends StatelessWidget {
         child: ColoredBox(
           color: bg,
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(KoloSpace.lg),
             child: Column(
               children: [
                 Row(
@@ -50,7 +50,7 @@ class AchievementShareCard extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Icon(PedaliApp.icon, size: 17, color: bg),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: KoloSpace.sm),
                     Text(
                       'Pedali',
                       style: tt.labelLarge?.copyWith(
@@ -75,7 +75,7 @@ class AchievementShareCard extends StatelessWidget {
                         ),
                         child: Icon(icon, size: 60, color: bg),
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: KoloSpace.lg),
                       Text(
                         completedLabel.toUpperCase(),
                         style: tt.labelSmall?.copyWith(
