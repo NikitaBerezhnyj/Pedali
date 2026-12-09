@@ -1,7 +1,7 @@
 # Pedali
 
 <p align="center">
-  <img src="./assets/icon.png" alt="Pedali app logo" width="200"/>
+  <img src="./assets/icon/icon.png" alt="Pedali app logo" width="200"/>
 </p>
 
 Pedali is a local mobile app for tracking cycling rides.
