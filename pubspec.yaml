@@ -16,12 +16,12 @@ dependencies:
     git:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_app
-      ref: v0.3.3
+      ref: v0.3.4
   kolo_share:
     git:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_share
-      ref: v0.3.3
+      ref: v0.3.4
   geolocator: ^14.0.3
   permission_handler: ^13.1.1
   drift: ^2.35.0
