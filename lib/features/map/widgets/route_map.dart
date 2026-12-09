@@ -6,7 +6,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:pedali/features/map/domain/route_color_mode.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
 import 'package:pedali/features/map/providers/route_color_mode_provider.dart';
-import 'package:pedali/features/map/domain/speed_color_scale.dart';
+import 'package:pedali/features/map/domain/route_color_scale.dart';
 import 'package:pedali/features/map/widgets/app_tile_layer.dart';
 import 'package:pedali/features/map/widgets/route_color_mode_button.dart';
 import 'package:pedali/features/map/widgets/route_endpoints_layer.dart';
@@ -47,7 +47,7 @@ class SpeedPolylineLayer extends StatelessWidget {
   });
 
   final List<List<RoutePoint>> segments;
-  final SpeedColorScale scale;
+  final RouteColorScale scale;
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +76,7 @@ class RouteColorLayer extends ConsumerWidget {
   });
 
   final List<List<RoutePoint>> segments;
-  final SpeedColorScale scale;
+  final RouteColorScale scale;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -133,7 +133,7 @@ class RouteMap extends StatelessWidget {
 
   Widget _buildMap(BuildContext context, List<LatLng> points) {
     final cs = Theme.of(context).colorScheme;
-    final scale = SpeedColorScale.fromSegments(segments);
+    final scale = RouteColorScale.speed(segments);
 
     return SizedBox(
       height: height,

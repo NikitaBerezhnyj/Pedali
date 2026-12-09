@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pedali/core/utils/units.dart';
 import 'package:pedali/features/map/domain/route_color_mode.dart';
 import 'package:pedali/features/map/providers/route_color_mode_provider.dart';
-import 'package:pedali/features/map/domain/speed_color_scale.dart';
+import 'package:pedali/features/map/domain/route_color_scale.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 import 'package:kolo_app/kolo_app.dart';
@@ -11,7 +11,7 @@ import 'package:kolo_app/kolo_app.dart';
 class SpeedLegend extends ConsumerWidget {
   const SpeedLegend({super.key, required this.scale});
 
-  final SpeedColorScale scale;
+  final RouteColorScale scale;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,18 +40,18 @@ class SpeedLegend extends ConsumerWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(units.formatSpeed(scale.minMps, t), style: labelStyle),
+          Text(units.formatSpeed(scale.min, t), style: labelStyle),
           const SizedBox(width: KoloSpace.sm),
           Container(
             width: 56,
             height: 6,
             decoration: BoxDecoration(
               borderRadius: KoloRadius.mark,
-              gradient: const LinearGradient(colors: SpeedColorScale.palette),
+              gradient: LinearGradient(colors: scale.palette),
             ),
           ),
           const SizedBox(width: KoloSpace.sm),
-          Text(units.formatSpeed(scale.maxMps, t), style: labelStyle),
+          Text(units.formatSpeed(scale.max, t), style: labelStyle),
         ],
       ),
     );

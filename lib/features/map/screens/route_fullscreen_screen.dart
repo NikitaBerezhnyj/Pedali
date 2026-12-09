@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:pedali/core/widgets/app_circle_button.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
-import 'package:pedali/features/map/domain/speed_color_scale.dart';
+import 'package:pedali/features/map/domain/route_color_scale.dart';
 import 'package:pedali/features/map/widgets/app_tile_layer.dart';
 import 'package:pedali/features/map/widgets/route_color_mode_button.dart';
 import 'package:pedali/features/map/widgets/route_endpoints_layer.dart';
@@ -29,7 +29,7 @@ class RouteFullscreenScreen extends StatefulWidget {
 class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
   final _controller = MapController();
 
-  late final _scale = SpeedColorScale.fromSegments(widget.segments);
+  late final _scale = RouteColorScale.speed(widget.segments);
 
   late final CameraFit _fit = CameraFit.bounds(
     bounds: LatLngBounds.fromPoints(
