@@ -39,15 +39,15 @@ class RoutePolylineLayer extends StatelessWidget {
   }
 }
 
-class SpeedPolylineLayer extends StatelessWidget {
-  const SpeedPolylineLayer({
+class GradientPolylineLayer extends StatelessWidget {
+  const GradientPolylineLayer({
     super.key,
     required this.segments,
-    required this.scale,
+    required this.colorOf,
   });
 
   final List<List<RoutePoint>> segments;
-  final RouteColorScale scale;
+  final Color Function(RoutePoint point) colorOf;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +60,7 @@ class SpeedPolylineLayer extends StatelessWidget {
               strokeWidth: 5,
               borderStrokeWidth: 1.5,
               borderColor: Colors.white,
-              gradientColors: s.map((p) => scale.colorAt(p.speedMps)).toList(),
+              gradientColors: s.map(colorOf).toList(),
             ),
           )
           .toList(),
@@ -69,22 +69,27 @@ class SpeedPolylineLayer extends StatelessWidget {
 }
 
 class RouteColorLayer extends ConsumerWidget {
-  const RouteColorLayer({
-    super.key,
-    required this.segments,
-    required this.scale,
-  });
+  const RouteColorLayer({super.key, required this.segments});
 
   final List<List<RoutePoint>> segments;
-  final RouteColorScale scale;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return switch (ref.watch(routeColorModeProvider)) {
-      RouteColorMode.speed => SpeedPolylineLayer(
-        segments: segments,
-        scale: scale,
-      ),
+    return switch (watchRouteColorMode(ref, segments)) {
+      RouteColorMode.speed => () {
+        final scale = RouteColorScale.speed(segments);
+        return GradientPolylineLayer(
+          segments: segments,
+          colorOf: (p) => scale.colorAt(p.speedMps),
+        );
+      }(),
+      RouteColorMode.altitude => () {
+        final scale = RouteColorScale.altitude(segments);
+        return GradientPolylineLayer(
+          segments: segments,
+          colorOf: (p) => scale.colorAt(p.altitudeMeters ?? scale.min),
+        );
+      }(),
       RouteColorMode.brand => RoutePolylineLayer(segments: segments.positions),
     };
   }
@@ -154,7 +159,7 @@ class RouteMap extends StatelessWidget {
               ),
               children: [
                 const AppTileLayer(),
-                RouteColorLayer(segments: segments, scale: scale),
+                RouteColorLayer(segments: segments),
                 RouteEndpointsLayer(segments: segments.positions),
                 const AppMapAttribution(),
               ],
@@ -163,7 +168,9 @@ class RouteMap extends StatelessWidget {
             Positioned(
               left: 12,
               bottom: 12,
-              child: IgnorePointer(child: SpeedLegend(scale: scale)),
+              child: IgnorePointer(
+                child: SpeedLegend(segments: segments, scale: scale),
+              ),
             ),
 
             if (onExpand != null)
@@ -175,10 +182,10 @@ class RouteMap extends StatelessWidget {
               ),
 
             // Leaves the corner to the map attribution, which must stay reachable.
-            const Positioned(
+            Positioned(
               right: 12,
               bottom: 56,
-              child: RouteColorModeButton(),
+              child: RouteColorModeButton(segments: segments),
             ),
 
             if (onExpand != null)

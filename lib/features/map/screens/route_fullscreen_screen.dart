@@ -62,7 +62,7 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
             ),
             children: [
               const AppTileLayer(),
-              RouteColorLayer(segments: widget.segments, scale: _scale),
+              RouteColorLayer(segments: widget.segments),
               RouteEndpointsLayer(segments: widget.segments.positions),
               const AppMapAttribution(),
             ],
@@ -88,7 +88,7 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
                         onPressed: () => _controller.fitCamera(_fit),
                       ),
                       const SizedBox(height: KoloSpace.sm),
-                      const RouteColorModeButton(),
+                      RouteColorModeButton(segments: widget.segments),
                     ],
                   ),
                 ],
@@ -99,7 +99,9 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
             left: 12,
             bottom: 12,
             child: SafeArea(
-              child: IgnorePointer(child: SpeedLegend(scale: _scale)),
+              child: IgnorePointer(
+                child: SpeedLegend(segments: widget.segments, scale: _scale),
+              ),
             ),
           ),
         ],

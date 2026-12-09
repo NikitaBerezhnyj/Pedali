@@ -26,6 +26,12 @@ class RouteColorScale {
         speedPalette,
       );
 
+  factory RouteColorScale.altitude(List<List<RoutePoint>> segments) =>
+      RouteColorScale.fromValues(
+        segments.expand((s) => s).map((p) => p.altitudeMeters).nonNulls,
+        altitudePalette,
+      );
+
   static const speedPalette = [
     Color(0xFF2563EB),
     Color(0xFF0891B2),

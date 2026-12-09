@@ -13,6 +13,8 @@ class RoutePoint {
 }
 
 extension RouteSegments on List<List<RoutePoint>> {
+  bool get hasAltitude => any((s) => s.any((p) => p.altitudeMeters != null));
+
   List<List<LatLng>> get positions =>
       map((s) => s.map((p) => p.position).toList()).toList();
 }
