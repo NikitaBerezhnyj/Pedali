@@ -792,11 +792,17 @@ abstract class AppLocalizations {
   /// **'Recording your ride'**
   String get recordingNotificationText;
 
-  /// No description provided for @locationAccessError.
+  /// No description provided for @locationServiceOff.
   ///
   /// In en, this message translates to:
-  /// **'Location access unavailable. Check the permission and make sure location is turned on.'**
-  String get locationAccessError;
+  /// **'Location is turned off.'**
+  String get locationServiceOff;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Pedali has no access to your location.'**
+  String get locationDenied;
 
   /// No description provided for @routeColorSpeedTooltip.
   ///

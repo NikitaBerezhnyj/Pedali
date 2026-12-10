@@ -451,8 +451,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get recordingNotificationText => 'Записую поїздку';
 
   @override
-  String get locationAccessError =>
-      'Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.';
+  String get locationServiceOff => 'Геолокацію вимкнено.';
+
+  @override
+  String get locationDenied => 'Pedali не має доступу до геолокації.';
 
   @override
   String get routeColorSpeedTooltip => 'Колір за швидкістю';

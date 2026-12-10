@@ -137,16 +137,16 @@ class RecorderController extends Notifier<RecorderState> {
 
   Future<void> discardStaleRide(Ride ride) => _repo.deleteRide(ride.id);
 
-  Future<bool> start({required String notificationText}) async {
-    if (state.status != RecorderStatus.idle || _starting) return true;
+  Future<LocationAccess> start({required String notificationText}) async {
+    if (state.status != RecorderStatus.idle || _starting) {
+      return LocationAccess.granted;
+    }
 
     _starting = true;
 
     try {
-      final granted = await _location.ensurePermissions();
-      if (!granted) {
-        return false;
-      }
+      final access = await _location.ensurePermissions();
+      if (access != LocationAccess.granted) return access;
 
       _notificationText = notificationText;
 
@@ -163,7 +163,7 @@ class RecorderController extends Notifier<RecorderState> {
       await _openSegmentAndListen(rideId);
       _tickTimer = Timer.periodic(_tickInterval, (_) => _tick());
 
-      return true;
+      return access;
     } finally {
       _starting = false;
     }

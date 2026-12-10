@@ -27,7 +27,10 @@ class _Location implements LocationSource {
   );
 
   @override
-  Future<bool> ensurePermissions() async => true;
+  Future<LocationAccess> ensurePermissions() async => LocationAccess.granted;
+
+  @override
+  Future<void> openSettings(LocationAccess access) async {}
 
   @override
   Stream<GPSTrackPoint> positions({required String notificationText}) =>

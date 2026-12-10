@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/app/app.dart';
 import 'package:pedali/core/utils/units.dart';
+import 'package:pedali/features/recording/domain/location_source.dart';
+import 'package:pedali/features/recording/providers/location_source_provider.dart';
 import 'package:pedali/features/achievements/domain/newly_unlocked_achievements.dart';
 import 'package:pedali/features/achievements/screens/achievement_unlock_screen.dart';
 import 'package:pedali/features/home/widgets/last_ride_card.dart';
@@ -122,15 +124,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final controller = ref.read(recorderControllerProvider.notifier);
 
     if (!ref.read(recorderControllerProvider).isActive) {
-      final granted = await controller.start(
+      final access = await controller.start(
         notificationText: t.recordingNotificationText,
       );
       if (!mounted) return;
 
-      if (!granted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(t.locationAccessError)));
+      if (access != LocationAccess.granted) {
+        _explainNoLocation(access);
         return;
       }
 
@@ -138,6 +138,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
 
     await _showRecording();
+  }
+
+  void _explainNoLocation(LocationAccess access) {
+    final t = AppLocalizations.of(context)!;
+    final location = ref.read(locationSourceProvider);
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          access == LocationAccess.serviceOff
+              ? t.locationServiceOff
+              : t.locationDenied,
+        ),
+        persist: false,
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: KoloLocalizations.of(context).settingsTitle,
+          onPressed: () => location.openSettings(access),
+        ),
+      ),
+    );
   }
 
   Future<void> _showRecording() async {

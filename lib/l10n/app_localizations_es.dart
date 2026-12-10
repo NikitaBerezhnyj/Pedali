@@ -442,8 +442,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordingNotificationText => 'Grabando tu recorrido';
 
   @override
-  String get locationAccessError =>
-      'Sin acceso a la ubicación. Revisa el permiso y que la ubicación esté activada.';
+  String get locationServiceOff => 'La ubicación está desactivada.';
+
+  @override
+  String get locationDenied => 'Pedali no tiene acceso a tu ubicación.';
 
   @override
   String get routeColorSpeedTooltip => 'Colorear por velocidad';

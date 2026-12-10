@@ -5,8 +5,10 @@ import 'package:permission_handler/permission_handler.dart';
 
 class GeolocatorLocationSource implements LocationSource {
   @override
-  Future<bool> ensurePermissions() async {
-    if (!await Geolocator.isLocationServiceEnabled()) return false;
+  Future<LocationAccess> ensurePermissions() async {
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      return LocationAccess.serviceOff;
+    }
 
     var perm = await Geolocator.checkPermission();
     if (perm == LocationPermission.denied) {
@@ -14,11 +16,20 @@ class GeolocatorLocationSource implements LocationSource {
     }
     if (perm == LocationPermission.denied ||
         perm == LocationPermission.deniedForever) {
-      return false;
+      return LocationAccess.denied;
     }
 
     await Permission.notification.request();
-    return true;
+    return LocationAccess.granted;
+  }
+
+  @override
+  Future<void> openSettings(LocationAccess access) async {
+    if (access == LocationAccess.serviceOff) {
+      await Geolocator.openLocationSettings();
+    } else {
+      await Geolocator.openAppSettings();
+    }
   }
 
   @override
