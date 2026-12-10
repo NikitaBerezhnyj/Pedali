@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/app/app.dart';
 import 'package:pedali/core/utils/units.dart';
-import 'package:pedali/features/recording/domain/location_source.dart';
-import 'package:pedali/features/recording/providers/location_source_provider.dart';
 import 'package:pedali/features/achievements/domain/newly_unlocked_achievements.dart';
 import 'package:pedali/features/achievements/screens/achievement_unlock_screen.dart';
 import 'package:pedali/features/home/widgets/last_ride_card.dart';
 import 'package:pedali/features/home/widgets/month_card.dart';
+import 'package:pedali/features/recording/domain/location_source.dart';
+import 'package:pedali/features/recording/providers/location_source_provider.dart';
 import 'package:pedali/features/recording/providers/recorder_controller_provider.dart';
 import 'package:pedali/features/recording/screens/recording_screen.dart';
 import 'package:pedali/features/rides/providers/finished_rides_provider.dart';
@@ -78,7 +78,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               onPressed: () => Navigator.pop(ctx, false),
               child: Text(KoloLocalizations.of(ctx).delete),
             ),
-            FilledButton(
+            TextButton(
               onPressed: () => Navigator.pop(ctx, true),
               child: Text(t.continueLabel),
             ),

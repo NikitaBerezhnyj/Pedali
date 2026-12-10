@@ -86,6 +86,9 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
             content: Text(t.shortRideMessage),
             actions: [
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(dialog).colorScheme.error,
+                ),
                 onPressed: () => Navigator.pop(dialog, false),
                 child: Text(t.discardRide),
               ),
