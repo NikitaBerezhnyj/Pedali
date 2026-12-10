@@ -40,22 +40,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordsTitle => 'Records';
 
   @override
-  String get longestRideLabel => 'Longest ride';
-
-  @override
-  String get fastestRideLabel => 'Fastest ride';
-
-  @override
-  String get longestRideByTimeLabel => 'Longest ride by duration';
-
-  @override
   String get monthlyStatsTitle => 'By month';
-
-  @override
-  String get monthlyStatsErrorTitle => 'Couldn\'t load statistics';
-
-  @override
-  String get monthlyStatsEmpty => 'No data yet';
 
   @override
   String monthlyStatsSubtitle(int rideCount, String duration) {
@@ -66,7 +51,7 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '$rideCount ride',
       zero: 'No rides',
     );
-    return '$_temp0 • $duration';
+    return '$_temp0 · $duration';
   }
 
   @override
@@ -174,15 +159,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get achievements => 'Achievements';
 
   @override
-  String get longestRideAchievement => 'Longest ride';
-
-  @override
-  String get highestAverageSpeedAchievement => 'Highest average speed';
-
-  @override
-  String get longestMovingTimeAchievement => 'Longest moving time';
-
-  @override
   String get stats => 'Statistics';
 
   @override
@@ -243,9 +219,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startedJustNow => 'just now';
-
-  @override
-  String get statistics => 'Statistics';
 
   @override
   String get rideListEmptyTitle => 'Time to ride';

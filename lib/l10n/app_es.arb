@@ -9,13 +9,8 @@
   "statsEmptyTitle": "Tus récords aparecerán aquí",
   "statsEmptyDescription": "Registra tu primera salida para empezar a consultar tus estadísticas.",
   "recordsTitle": "Récords",
-  "longestRideLabel": "Salida más larga",
-  "fastestRideLabel": "Salida más rápida",
-  "longestRideByTimeLabel": "Salida de mayor duración",
   "monthlyStatsTitle": "Por mes",
-  "monthlyStatsErrorTitle": "No se pudieron cargar las estadísticas",
-  "monthlyStatsEmpty": "Todavía no hay datos",
-  "monthlyStatsSubtitle": "{rideCount, plural, =0{Ninguna salida} one{{rideCount} salida} other{{rideCount} salidas}} • {duration}",
+  "monthlyStatsSubtitle": "{rideCount, plural, =0{Ninguna salida} one{{rideCount} salida} other{{rideCount} salidas}} · {duration}",
   "@monthlyStatsSubtitle": {
     "placeholders": {
       "rideCount": {
@@ -66,9 +61,6 @@
   "rideNotFoundDescription": "Es posible que ya haya sido eliminada.",
   "routeLoadError": "No se pudo cargar la ruta",
   "achievements": "Logros",
-  "longestRideAchievement": "Salida más larga",
-  "highestAverageSpeedAchievement": "Mayor velocidad media",
-  "longestMovingTimeAchievement": "Mayor tiempo en movimiento",
   "stats": "Estadísticas",
   "totalTime": "Tiempo total",
   "averageSpeed": "Velocidad media",
@@ -91,7 +83,6 @@
   "startedHoursAgo": "{count, plural, one{hace {count} hora} other{hace {count} horas}}",
   "startedMinutesAgo": "{count, plural, one{hace {count} minuto} other{hace {count} minutos}}",
   "startedJustNow": "justo ahora",
-  "statistics": "Estadísticas",
   "rideListEmptyTitle": "Hora de salir",
   "rideListEmptyDescription": "Registra tu primera salida y aparecerá aquí.",
   "startRide": "Comenzar salida",

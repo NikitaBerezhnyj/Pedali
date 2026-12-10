@@ -41,22 +41,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordsTitle => 'Récords';
 
   @override
-  String get longestRideLabel => 'Salida más larga';
-
-  @override
-  String get fastestRideLabel => 'Salida más rápida';
-
-  @override
-  String get longestRideByTimeLabel => 'Salida de mayor duración';
-
-  @override
   String get monthlyStatsTitle => 'Por mes';
-
-  @override
-  String get monthlyStatsErrorTitle => 'No se pudieron cargar las estadísticas';
-
-  @override
-  String get monthlyStatsEmpty => 'Todavía no hay datos';
 
   @override
   String monthlyStatsSubtitle(int rideCount, String duration) {
@@ -67,7 +52,7 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '$rideCount salida',
       zero: 'Ninguna salida',
     );
-    return '$_temp0 • $duration';
+    return '$_temp0 · $duration';
   }
 
   @override
@@ -176,15 +161,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get achievements => 'Logros';
 
   @override
-  String get longestRideAchievement => 'Salida más larga';
-
-  @override
-  String get highestAverageSpeedAchievement => 'Mayor velocidad media';
-
-  @override
-  String get longestMovingTimeAchievement => 'Mayor tiempo en movimiento';
-
-  @override
   String get stats => 'Estadísticas';
 
   @override
@@ -245,9 +221,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get startedJustNow => 'justo ahora';
-
-  @override
-  String get statistics => 'Estadísticas';
 
   @override
   String get rideListEmptyTitle => 'Hora de salir';

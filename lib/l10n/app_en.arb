@@ -9,13 +9,8 @@
   "statsEmptyTitle": "Your records will appear here",
   "statsEmptyDescription": "Record your first ride to start tracking your stats.",
   "recordsTitle": "Records",
-  "longestRideLabel": "Longest ride",
-  "fastestRideLabel": "Fastest ride",
-  "longestRideByTimeLabel": "Longest ride by duration",
   "monthlyStatsTitle": "By month",
-  "monthlyStatsErrorTitle": "Couldn't load statistics",
-  "monthlyStatsEmpty": "No data yet",
-  "monthlyStatsSubtitle": "{rideCount, plural, =0{No rides} one{{rideCount} ride} other{{rideCount} rides}} • {duration}",
+  "monthlyStatsSubtitle": "{rideCount, plural, =0{No rides} one{{rideCount} ride} other{{rideCount} rides}} · {duration}",
   "@monthlyStatsSubtitle": {
     "placeholders": {
       "rideCount": {
@@ -66,9 +61,6 @@
   "rideNotFoundDescription": "It may have already been deleted.",
   "routeLoadError": "Couldn't load the route",
   "achievements": "Achievements",
-  "longestRideAchievement": "Longest ride",
-  "highestAverageSpeedAchievement": "Highest average speed",
-  "longestMovingTimeAchievement": "Longest moving time",
   "stats": "Statistics",
   "totalTime": "Total time",
   "averageSpeed": "Average speed",
@@ -91,7 +83,6 @@
   "startedHoursAgo": "{count, plural, one{{count} hour ago} other{{count} hours ago}}",
   "startedMinutesAgo": "{count, plural, one{{count} minute ago} other{{count} minutes ago}}",
   "startedJustNow": "just now",
-  "statistics": "Statistics",
   "rideListEmptyTitle": "Time to ride",
   "rideListEmptyDescription": "Record your first ride and it will appear here.",
   "startRide": "Start ride",

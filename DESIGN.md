@@ -17,7 +17,7 @@ Seed `#EF6C00` (`PedaliApp.seed`). A warm seed, so buttons and marks are the ico
 
 - **Route on the map and position dot:** the seed itself, so it stays visible on light tiles in the dark theme.
 - **Route ends:** `RouteColors` (`lib/app/route_colors.dart`).
-- **Speed gradient:** `SpeedColorScale.palette`, the same in both themes.
+- **Speed gradient:** `RouteColorScale.palette`, the same in both themes.
 
 ## Own components
 

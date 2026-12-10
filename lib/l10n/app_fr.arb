@@ -9,13 +9,8 @@
   "statsEmptyTitle": "Vos records apparaîtront ici",
   "statsEmptyDescription": "Enregistrez votre première sortie pour commencer à suivre vos statistiques.",
   "recordsTitle": "Records",
-  "longestRideLabel": "Sortie la plus longue",
-  "fastestRideLabel": "Sortie la plus rapide",
-  "longestRideByTimeLabel": "Sortie la plus longue en durée",
   "monthlyStatsTitle": "Par mois",
-  "monthlyStatsErrorTitle": "Impossible de charger les statistiques",
-  "monthlyStatsEmpty": "Aucune donnée pour le moment",
-  "monthlyStatsSubtitle": "{rideCount, plural, =0{Aucune sortie} one{{rideCount} sortie} other{{rideCount} sorties}} • {duration}",
+  "monthlyStatsSubtitle": "{rideCount, plural, =0{Aucune sortie} one{{rideCount} sortie} other{{rideCount} sorties}} · {duration}",
   "@monthlyStatsSubtitle": {
     "placeholders": {
       "rideCount": {
@@ -66,9 +61,6 @@
   "rideNotFoundDescription": "Elle a peut-être déjà été supprimée.",
   "routeLoadError": "Impossible de charger l’itinéraire",
   "achievements": "Succès",
-  "longestRideAchievement": "Sortie la plus longue",
-  "highestAverageSpeedAchievement": "Vitesse moyenne la plus élevée",
-  "longestMovingTimeAchievement": "Temps en mouvement le plus long",
   "stats": "Statistiques",
   "totalTime": "Temps total",
   "averageSpeed": "Vitesse moyenne",
@@ -91,7 +83,6 @@
   "startedHoursAgo": "{count, plural, one{il y a {count} heure} other{il y a {count} heures}}",
   "startedMinutesAgo": "{count, plural, one{il y a {count} minute} other{il y a {count} minutes}}",
   "startedJustNow": "à l’instant",
-  "statistics": "Statistiques",
   "rideListEmptyTitle": "À vélo !",
   "rideListEmptyDescription": "Enregistrez votre première sortie et elle apparaîtra ici.",
   "startRide": "Commencer la sortie",

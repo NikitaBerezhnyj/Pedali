@@ -162,46 +162,16 @@ abstract class AppLocalizations {
   /// **'Records'**
   String get recordsTitle;
 
-  /// No description provided for @longestRideLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Longest ride'**
-  String get longestRideLabel;
-
-  /// No description provided for @fastestRideLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Fastest ride'**
-  String get fastestRideLabel;
-
-  /// No description provided for @longestRideByTimeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Longest ride by duration'**
-  String get longestRideByTimeLabel;
-
   /// No description provided for @monthlyStatsTitle.
   ///
   /// In en, this message translates to:
   /// **'By month'**
   String get monthlyStatsTitle;
 
-  /// No description provided for @monthlyStatsErrorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t load statistics'**
-  String get monthlyStatsErrorTitle;
-
-  /// No description provided for @monthlyStatsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No data yet'**
-  String get monthlyStatsEmpty;
-
   /// No description provided for @monthlyStatsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{rideCount, plural, =0{No rides} one{{rideCount} ride} other{{rideCount} rides}} • {duration}'**
+  /// **'{rideCount, plural, =0{No rides} one{{rideCount} ride} other{{rideCount} rides}} · {duration}'**
   String monthlyStatsSubtitle(int rideCount, String duration);
 
   /// No description provided for @shareRideTitle.
@@ -402,24 +372,6 @@ abstract class AppLocalizations {
   /// **'Achievements'**
   String get achievements;
 
-  /// No description provided for @longestRideAchievement.
-  ///
-  /// In en, this message translates to:
-  /// **'Longest ride'**
-  String get longestRideAchievement;
-
-  /// No description provided for @highestAverageSpeedAchievement.
-  ///
-  /// In en, this message translates to:
-  /// **'Highest average speed'**
-  String get highestAverageSpeedAchievement;
-
-  /// No description provided for @longestMovingTimeAchievement.
-  ///
-  /// In en, this message translates to:
-  /// **'Longest moving time'**
-  String get longestMovingTimeAchievement;
-
   /// No description provided for @stats.
   ///
   /// In en, this message translates to:
@@ -491,12 +443,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'just now'**
   String get startedJustNow;
-
-  /// No description provided for @statistics.
-  ///
-  /// In en, this message translates to:
-  /// **'Statistics'**
-  String get statistics;
 
   /// No description provided for @rideListEmptyTitle.
   ///

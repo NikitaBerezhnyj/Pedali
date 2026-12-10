@@ -40,22 +40,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get recordsTitle => 'Рекорди';
 
   @override
-  String get longestRideLabel => 'Найдовша поїздка';
-
-  @override
-  String get fastestRideLabel => 'Найшвидша поїздка';
-
-  @override
-  String get longestRideByTimeLabel => 'Найдовша за часом';
-
-  @override
   String get monthlyStatsTitle => 'По місяцях';
-
-  @override
-  String get monthlyStatsErrorTitle => 'Не вдалося завантажити статистику';
-
-  @override
-  String get monthlyStatsEmpty => 'Поки немає даних';
 
   @override
   String monthlyStatsSubtitle(int rideCount, String duration) {
@@ -67,7 +52,7 @@ class AppLocalizationsUk extends AppLocalizations {
       few: '$rideCount поїздки',
       one: '$rideCount поїздка',
     );
-    return '$_temp0 • $duration';
+    return '$_temp0 · $duration';
   }
 
   @override
@@ -174,15 +159,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get achievements => 'Досягнення';
 
   @override
-  String get longestRideAchievement => 'Найдовша поїздка';
-
-  @override
-  String get highestAverageSpeedAchievement => 'Найвища середня швидкість';
-
-  @override
-  String get longestMovingTimeAchievement => 'Найдовший час у русі';
-
-  @override
   String get stats => 'Показники';
 
   @override
@@ -249,9 +225,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get startedJustNow => 'щойно';
-
-  @override
-  String get statistics => 'Статистика';
 
   @override
   String get rideListEmptyTitle => 'Час вирушати';
@@ -353,12 +326,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String achievementDescRideDistance(Object value) {
-    return 'Проїдьте $value за одну поїздку';
+    return 'Проїдь $value за одну поїздку';
   }
 
   @override
   String achievementDescTotalDistance(Object value) {
-    return 'Проїдьте $value загалом';
+    return 'Проїдь $value загалом';
   }
 
   @override
@@ -371,12 +344,12 @@ class AppLocalizationsUk extends AppLocalizations {
       few: '$count поїздки',
       one: '$count поїздку',
     );
-    return 'Завершіть $_temp0';
+    return 'Заверши $_temp0';
   }
 
   @override
   String achievementDescMaxSpeed(Object value) {
-    return 'Розженіться до $value';
+    return 'Розженися до $value';
   }
 
   @override
@@ -389,7 +362,7 @@ class AppLocalizationsUk extends AppLocalizations {
       few: '$count години',
       one: '$count годину',
     );
-    return 'Будьте в русі $_temp0 за одну поїздку';
+    return 'Будь у русі $_temp0 за одну поїздку';
   }
 
   @override
@@ -397,7 +370,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String achievementDescRideElevation(Object value) {
-    return 'Наберіть $value висоти за одну поїздку';
+    return 'Набери $value висоти за одну поїздку';
   }
 
   @override
