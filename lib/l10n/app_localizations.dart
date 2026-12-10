@@ -843,7 +843,7 @@ abstract class AppLocalizations {
   /// No description provided for @rideCountLabel.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{ride} other{rides}}'**
+  /// **'{count, plural, one{Ride} other{Rides}}'**
   String rideCountLabel(int count);
 }
 

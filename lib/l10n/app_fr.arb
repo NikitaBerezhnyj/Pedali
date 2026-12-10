@@ -149,5 +149,5 @@
   "navProgress": "Progrès",
   "lastRideTitle": "Dernière sortie",
   "distanceThisMonth": "{unit} ce mois-ci",
-  "rideCountLabel": "{count, plural, one{sortie} other{sorties}}"
+  "rideCountLabel": "{count, plural, one{Sortie} other{Sorties}}"
 }

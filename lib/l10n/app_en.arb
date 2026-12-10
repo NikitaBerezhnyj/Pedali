@@ -149,7 +149,7 @@
   "navProgress": "Progress",
   "lastRideTitle": "Last ride",
   "distanceThisMonth": "{unit} this month",
-  "rideCountLabel": "{count, plural, one{ride} other{rides}}",
+  "rideCountLabel": "{count, plural, one{Ride} other{Rides}}",
   "@distanceThisMonth": {"placeholders": {"unit": {"type": "String"}}},
   "@rideCountLabel": {"placeholders": {"count": {"type": "int"}}}
 }

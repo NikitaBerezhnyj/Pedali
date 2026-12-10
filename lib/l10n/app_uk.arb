@@ -149,5 +149,5 @@
   "navProgress": "Прогрес",
   "lastRideTitle": "Остання поїздка",
   "distanceThisMonth": "{unit} цього місяця",
-  "rideCountLabel": "{count, plural, one{поїздка} few{поїздки} many{поїздок} other{поїздки}}"
+  "rideCountLabel": "{count, plural, one{Поїздка} few{Поїздки} many{Поїздок} other{Поїздки}}"
 }

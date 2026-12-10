@@ -149,5 +149,5 @@
   "navProgress": "Progreso",
   "lastRideTitle": "Última ruta",
   "distanceThisMonth": "{unit} este mes",
-  "rideCountLabel": "{count, plural, one{ruta} other{rutas}}"
+  "rideCountLabel": "{count, plural, one{Ruta} other{Rutas}}"
 }

@@ -6,7 +6,7 @@ void main() {
   final t = AppLocalizationsEn();
 
   test('altitude is shown in whole metres or feet', () {
-    expect(UnitSystem.metric.formatAltitude(187.6, t), '188 m');
-    expect(UnitSystem.imperial.formatAltitude(100, t), '328 ft');
+    expect(UnitSystem.metric.formatAltitude(187.6, t), '188\u00a0m');
+    expect(UnitSystem.imperial.formatAltitude(100, t), '328\u00a0ft');
   });
 }

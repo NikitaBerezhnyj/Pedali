@@ -18,16 +18,17 @@ extension UnitSystemFormat on UnitSystem {
       _imperial ? t.milesPerHourUnit : t.kilometersPerHourUnit;
 
   String formatDistance(double meters, AppLocalizations t) =>
-      '${distanceValue(meters)} ${distanceUnit(t)}';
+      '${distanceValue(meters)}\u00a0${distanceUnit(t)}';
 
+  // Keeps a value and its unit on one line: no break at the space or the slash.
   String formatSpeed(double mps, AppLocalizations t) =>
-      '${speedValue(mps)} ${speedUnit(t)}';
+      '${speedValue(mps)}\u00a0${speedUnit(t).replaceAll('/', '/\u2060')}';
 
   String formatAltitude(double meters, AppLocalizations t) {
     if (this == UnitSystem.imperial) {
-      return '${(meters * 3.28084).round()} ${t.footUnit}';
+      return '${(meters * 3.28084).round()}\u00a0${t.footUnit}';
     }
 
-    return '${meters.round()} ${t.meterUnit}';
+    return '${meters.round()}\u00a0${t.meterUnit}';
   }
 }

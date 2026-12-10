@@ -481,10 +481,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'поїздки',
-      many: 'поїздок',
-      few: 'поїздки',
-      one: 'поїздка',
+      other: 'Поїздки',
+      many: 'Поїздок',
+      few: 'Поїздки',
+      one: 'Поїздка',
     );
     return '$_temp0';
   }
