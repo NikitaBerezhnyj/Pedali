@@ -331,16 +331,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tiempo en movimiento por recorrido';
 
   @override
-  String achievementLabelKm(Object n) {
-    return '$n km';
-  }
-
-  @override
-  String achievementLabelKmh(Object n) {
-    return '$n km/h';
-  }
-
-  @override
   String achievementLabelHours(Object n) {
     return '$n h';
   }
@@ -357,13 +347,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String achievementDescRideDistance(Object n) {
-    return 'Recorre $n km en un solo recorrido';
+  String achievementDescRideDistance(Object value) {
+    return 'Recorre $value en un solo recorrido';
   }
 
   @override
-  String achievementDescTotalDistance(Object n) {
-    return 'Recorre $n km en total';
+  String achievementDescTotalDistance(Object value) {
+    return 'Recorre $value en total';
   }
 
   @override
@@ -378,8 +368,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String achievementDescMaxSpeed(Object n) {
-    return 'Alcanza los $n km/h';
+  String achievementDescMaxSpeed(Object value) {
+    return 'Alcanza los $value';
   }
 
   @override
@@ -397,13 +387,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get achievementSectionRideElevation => 'Desnivel en una salida';
 
   @override
-  String achievementLabelMeters(Object n) {
-    return '$n m';
-  }
-
-  @override
-  String achievementDescRideElevation(Object n) {
-    return 'Sube $n m en una sola salida';
+  String achievementDescRideElevation(Object value) {
+    return 'Sube $value en una sola salida';
   }
 
   @override

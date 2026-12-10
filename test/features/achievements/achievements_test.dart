@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pedali/core/db/app_database.dart';
 import 'package:pedali/core/db/schema.dart';
+import 'package:pedali/core/utils/units.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/features/achievements/domain/achievement_stats.dart';
 import 'package:pedali/features/achievements/domain/newly_unlocked_achievements.dart';
@@ -41,6 +42,7 @@ void main() {
     final byId = {
       for (final a in evaluateAchievements(
         AchievementStats.fromRides([ride(1, km: 25)]),
+        UnitSystem.metric,
       ))
         a.id: a,
     };
@@ -51,16 +53,21 @@ void main() {
   });
 
   test('a first ride unlocks only the highest target of each metric', () {
-    final unlocked = newlyUnlockedAchievements([ride(1, km: 30, kmh: 15)], 1);
+    final unlocked = newlyUnlockedAchievements(
+      [ride(1, km: 30, kmh: 15)],
+      1,
+      UnitSystem.metric,
+    );
 
     expect(unlocked.map((a) => a.id), ['rideDistance_25', 'rideCount_1']);
   });
 
   test('achievements earned before the ride are not unlocked again', () {
-    final unlocked = newlyUnlockedAchievements([
-      ride(1, km: 30, kmh: 15),
-      ride(2, km: 26, kmh: 31),
-    ], 2);
+    final unlocked = newlyUnlockedAchievements(
+      [ride(1, km: 30, kmh: 15), ride(2, km: 26, kmh: 31)],
+      2,
+      UnitSystem.metric,
+    );
 
     expect(unlocked.map((a) => a.id), ['maxSpeed_30']);
   });
@@ -75,11 +82,26 @@ void main() {
   });
 
   test('a climb unlocks the highest ride elevation target it reaches', () {
-    final unlocked = newlyUnlockedAchievements([
-      ride(1, km: 5, kmh: 10, climb: 0),
-      ride(2, km: 5, kmh: 10, climb: 600),
-    ], 2);
+    final unlocked = newlyUnlockedAchievements(
+      [ride(1, km: 5, kmh: 10, climb: 0), ride(2, km: 5, kmh: 10, climb: 600)],
+      2,
+      UnitSystem.metric,
+    );
 
     expect(unlocked.map((a) => a.id), ['rideElevation_500']);
+  });
+
+  test('miles have their own targets', () {
+    final byId = {
+      for (final a in evaluateAchievements(
+        AchievementStats.fromRides([ride(1, km: 16.1)]),
+        UnitSystem.imperial,
+      ))
+        a.id: a,
+    };
+
+    expect(byId['rideDistance_10']!.achieved, isTrue);
+    expect(byId['rideElevation_300'], isNotNull);
+    expect(byId['maxSpeed_15']!.achieved, isFalse);
   });
 }

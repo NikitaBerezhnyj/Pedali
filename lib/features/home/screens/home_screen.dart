@@ -172,7 +172,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (rideId == null || !mounted) return;
 
     final rides = await ref.read(rideRepositoryProvider).getFinishedRides();
-    final unlocked = newlyUnlockedAchievements(rides, rideId);
+    final unlocked = newlyUnlockedAchievements(
+      rides,
+      rideId,
+      ref.read(unitsProvider),
+    );
 
     if (!mounted) return;
 

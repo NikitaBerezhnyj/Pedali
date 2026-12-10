@@ -654,18 +654,6 @@ abstract class AppLocalizations {
   /// **'Moving time in one ride'**
   String get achievementSectionRideDuration;
 
-  /// No description provided for @achievementLabelKm.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} km'**
-  String achievementLabelKm(Object n);
-
-  /// No description provided for @achievementLabelKmh.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} km/h'**
-  String achievementLabelKmh(Object n);
-
   /// No description provided for @achievementLabelHours.
   ///
   /// In en, this message translates to:
@@ -681,14 +669,14 @@ abstract class AppLocalizations {
   /// No description provided for @achievementDescRideDistance.
   ///
   /// In en, this message translates to:
-  /// **'Cover {n} km in a single ride'**
-  String achievementDescRideDistance(Object n);
+  /// **'Cover {value} in a single ride'**
+  String achievementDescRideDistance(Object value);
 
   /// No description provided for @achievementDescTotalDistance.
   ///
   /// In en, this message translates to:
-  /// **'Cover {n} km in total'**
-  String achievementDescTotalDistance(Object n);
+  /// **'Cover {value} in total'**
+  String achievementDescTotalDistance(Object value);
 
   /// No description provided for @achievementDescRideCount.
   ///
@@ -699,8 +687,8 @@ abstract class AppLocalizations {
   /// No description provided for @achievementDescMaxSpeed.
   ///
   /// In en, this message translates to:
-  /// **'Reach {n} km/h'**
-  String achievementDescMaxSpeed(Object n);
+  /// **'Reach {value}'**
+  String achievementDescMaxSpeed(Object value);
 
   /// No description provided for @achievementDescRideDuration.
   ///
@@ -714,17 +702,11 @@ abstract class AppLocalizations {
   /// **'Climb in one ride'**
   String get achievementSectionRideElevation;
 
-  /// No description provided for @achievementLabelMeters.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} m'**
-  String achievementLabelMeters(Object n);
-
   /// No description provided for @achievementDescRideElevation.
   ///
   /// In en, this message translates to:
-  /// **'Climb {n} m in a single ride'**
-  String achievementDescRideElevation(Object n);
+  /// **'Climb {value} in a single ride'**
+  String achievementDescRideElevation(Object value);
 
   /// No description provided for @achievementProgress.
   ///

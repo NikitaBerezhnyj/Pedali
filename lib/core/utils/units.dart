@@ -2,11 +2,14 @@ import 'package:pedali/l10n/app_localizations.dart';
 
 enum UnitSystem { metric, imperial }
 
+const metersPerMile = 1609.344;
+const feetPerMeter = 3.28084;
+
 extension UnitSystemFormat on UnitSystem {
   bool get _imperial => this == UnitSystem.imperial;
 
   String distanceValue(double meters) =>
-      (meters / (_imperial ? 1609.344 : 1000)).toStringAsFixed(1);
+      (meters / (_imperial ? metersPerMile : 1000)).toStringAsFixed(1);
 
   String distanceUnit(AppLocalizations t) =>
       _imperial ? t.mileUnit : t.kilometerUnit;
@@ -26,7 +29,7 @@ extension UnitSystemFormat on UnitSystem {
 
   String formatAltitude(double meters, AppLocalizations t) {
     if (this == UnitSystem.imperial) {
-      return '${(meters * 3.28084).round()}\u00a0${t.footUnit}';
+      return '${(meters * feetPerMeter).round()}\u00a0${t.footUnit}';
     }
 
     return '${meters.round()}\u00a0${t.meterUnit}';

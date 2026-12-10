@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/app/app.dart';
+import 'package:pedali/core/utils/units.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/features/achievements/screens/achievement_unlock_screen.dart';
 import 'package:pedali/features/achievements/widgets/achievements_view.dart';
@@ -30,7 +31,12 @@ void main() {
 
     Navigator.of(tester.element(find.byType(HomeScreen))).push(
       achievementUnlockRoute(const [
-        Achievement(metric: AchievementMetric.rideCount, target: 1, value: 1),
+        Achievement(
+          metric: AchievementMetric.rideCount,
+          target: 1,
+          value: 1,
+          units: UnitSystem.metric,
+        ),
       ]),
     );
     await tester.pumpAndSettle();

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:kolo_app/kolo_app.dart';
+import 'package:pedali/core/utils/units.dart';
 import 'package:pedali/features/achievements/domain/achievement.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
@@ -25,22 +26,36 @@ extension AchievementMetricUi on AchievementMetric {
 }
 
 extension AchievementUi on Achievement {
+  String _withUnit(AppLocalizations t) {
+    final unit = switch (metric) {
+      AchievementMetric.maxSpeed => units.speedUnit(t),
+      AchievementMetric.rideElevation =>
+        units == UnitSystem.imperial ? t.footUnit : t.meterUnit,
+      _ => units.distanceUnit(t),
+    };
+
+    return '$target\u00a0$unit';
+  }
+
   String label(AppLocalizations t) => switch (metric) {
-    AchievementMetric.rideDistance ||
-    AchievementMetric.totalDistance => t.achievementLabelKm(target),
     AchievementMetric.rideCount => t.achievementLabelRides(target),
-    AchievementMetric.maxSpeed => t.achievementLabelKmh(target),
     AchievementMetric.rideDuration => t.achievementLabelHours(target),
-    AchievementMetric.rideElevation => t.achievementLabelMeters(target),
+    _ => _withUnit(t),
   };
 
   String description(AppLocalizations t) => switch (metric) {
-    AchievementMetric.rideDistance => t.achievementDescRideDistance(target),
-    AchievementMetric.totalDistance => t.achievementDescTotalDistance(target),
+    AchievementMetric.rideDistance => t.achievementDescRideDistance(
+      _withUnit(t),
+    ),
+    AchievementMetric.totalDistance => t.achievementDescTotalDistance(
+      _withUnit(t),
+    ),
     AchievementMetric.rideCount => t.achievementDescRideCount(target),
-    AchievementMetric.maxSpeed => t.achievementDescMaxSpeed(target),
+    AchievementMetric.maxSpeed => t.achievementDescMaxSpeed(_withUnit(t)),
     AchievementMetric.rideDuration => t.achievementDescRideDuration(target),
-    AchievementMetric.rideElevation => t.achievementDescRideElevation(target),
+    AchievementMetric.rideElevation => t.achievementDescRideElevation(
+      _withUnit(t),
+    ),
   };
 
   KoloAchievement card(AppLocalizations t) => KoloAchievement(

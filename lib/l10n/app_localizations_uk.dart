@@ -334,16 +334,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get achievementSectionRideDuration => 'Час у русі за поїздку';
 
   @override
-  String achievementLabelKm(Object n) {
-    return '$n км';
-  }
-
-  @override
-  String achievementLabelKmh(Object n) {
-    return '$n км/год';
-  }
-
-  @override
   String achievementLabelHours(Object n) {
     return '$n год';
   }
@@ -362,13 +352,13 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String achievementDescRideDistance(Object n) {
-    return 'Проїдьте $n км за одну поїздку';
+  String achievementDescRideDistance(Object value) {
+    return 'Проїдьте $value за одну поїздку';
   }
 
   @override
-  String achievementDescTotalDistance(Object n) {
-    return 'Проїдьте $n км загалом';
+  String achievementDescTotalDistance(Object value) {
+    return 'Проїдьте $value загалом';
   }
 
   @override
@@ -385,8 +375,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String achievementDescMaxSpeed(Object n) {
-    return 'Розженіться до $n км/год';
+  String achievementDescMaxSpeed(Object value) {
+    return 'Розженіться до $value';
   }
 
   @override
@@ -406,13 +396,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get achievementSectionRideElevation => 'Набір висоти за поїздку';
 
   @override
-  String achievementLabelMeters(Object n) {
-    return '$n м';
-  }
-
-  @override
-  String achievementDescRideElevation(Object n) {
-    return 'Наберіть $n м висоти за одну поїздку';
+  String achievementDescRideElevation(Object value) {
+    return 'Наберіть $value висоти за одну поїздку';
   }
 
   @override
