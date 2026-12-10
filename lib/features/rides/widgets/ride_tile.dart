@@ -9,9 +9,12 @@ import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class RideTile extends ConsumerWidget {
-  const RideTile({super.key, required this.ride});
+  const RideTile({super.key, required this.ride, this.tappable = true});
 
   final Ride ride;
+
+  /// False inside a card that is itself the tap target.
+  final bool tappable;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -31,7 +34,9 @@ class RideTile extends ConsumerWidget {
           fontFeatures: koloTabularFigures,
         ),
       ),
-      onTap: () => Navigator.push(context, RideDetailScreen.route(ride.id)),
+      onTap: tappable
+          ? () => Navigator.push(context, RideDetailScreen.route(ride.id))
+          : null,
     );
   }
 }

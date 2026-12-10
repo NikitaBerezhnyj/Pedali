@@ -4,6 +4,7 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/app/route_colors.dart';
 import 'package:pedali/core/db/app_database.dart';
 import 'package:pedali/features/map/providers/simplified_route_provider.dart';
+import 'package:pedali/features/rides/screens/ride_detail_screen.dart';
 import 'package:pedali/features/rides/widgets/ride_tile.dart';
 import 'package:pedali/features/share/widgets/route_painter.dart';
 import 'package:pedali/l10n/app_localizations.dart';
@@ -27,22 +28,26 @@ class LastRideCard extends ConsumerWidget {
     return KoloSection(
       title: t.lastRideTitle,
       children: [
-        Column(
-          children: [
-            if (route != null && route.isNotEmpty)
-              ExcludeSemantics(
-                child: CustomPaint(
-                  size: const Size(double.infinity, _shapeHeight),
-                  painter: RoutePainter(
-                    segments: route,
-                    color: seed,
-                    startColor: Theme.of(context).colorScheme.outline,
-                    endColor: ends.end,
+        // The whole card opens the ride, the drawing of the route included.
+        InkWell(
+          onTap: () => Navigator.push(context, RideDetailScreen.route(ride.id)),
+          child: Column(
+            children: [
+              if (route != null && route.isNotEmpty)
+                ExcludeSemantics(
+                  child: CustomPaint(
+                    size: const Size(double.infinity, _shapeHeight),
+                    painter: RoutePainter(
+                      segments: route,
+                      color: seed,
+                      startColor: Theme.of(context).colorScheme.outline,
+                      endColor: ends.end,
+                    ),
                   ),
                 ),
-              ),
-            RideTile(ride: ride),
-          ],
+              RideTile(ride: ride, tappable: false),
+            ],
+          ),
         ),
       ],
     );
