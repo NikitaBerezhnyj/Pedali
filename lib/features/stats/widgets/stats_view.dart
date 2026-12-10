@@ -19,52 +19,59 @@ class StatsView extends ConsumerWidget {
     final t = AppLocalizations.of(context)!;
     final units = ref.watch(unitsProvider);
     final records = ref.watch(recordsProvider);
-    final rides = ref.watch(finishedRidesProvider).value ?? const [];
 
-    if (records.isEmpty) {
-      return KoloEmptyState(
-        icon: Icons.emoji_events_rounded,
-        title: t.statsEmptyTitle,
-        message: t.statsEmptyDescription,
-      );
-    }
+    return KoloAsyncView(
+      value: ref.watch(finishedRidesProvider),
+      loading: const KoloListSkeleton(),
+      errorMessage: t.ridesLoadError,
+      onRetry: () => ref.invalidate(finishedRidesProvider),
+      data: (rides) {
+        if (records.isEmpty) {
+          return KoloEmptyState(
+            icon: Icons.emoji_events_rounded,
+            title: t.statsEmptyTitle,
+            message: t.statsEmptyDescription,
+          );
+        }
 
-    return ListView(
-      padding: EdgeInsets.symmetric(
-        horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-        vertical: KoloSpace.sm,
-      ),
-      children: [
-        KoloSection(
-          title: t.recordsTitle,
+        return ListView(
+          padding: EdgeInsets.symmetric(
+            horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+            vertical: KoloSpace.sm,
+          ),
           children: [
-            for (final record in records.held)
-              RecordTile(record: record.$1, ride: record.$2),
-          ],
-        ),
-        const SizedBox(height: KoloSpace.md),
-        KoloSection(
-          title: t.monthlyStatsTitle,
-          children: [
-            for (final month in groupByMonth(rides))
-              ListTile(
-                title: Text(formatMonth(month.month, locale: t.localeName)),
-                subtitle: Text(
-                  t.monthlyStatsSubtitle(
-                    month.rides.length,
-                    formatDuration(month.movingTime, t),
+            KoloSection(
+              title: t.recordsTitle,
+              children: [
+                for (final record in records.held)
+                  RecordTile(record: record.$1, ride: record.$2),
+              ],
+            ),
+            const SizedBox(height: KoloSpace.md),
+            KoloSection(
+              title: t.monthlyStatsTitle,
+              children: [
+                for (final month in groupByMonth(rides))
+                  ListTile(
+                    title: Text(formatMonth(month.month, locale: t.localeName)),
+                    subtitle: Text(
+                      t.monthlyStatsSubtitle(
+                        month.rides.length,
+                        formatDuration(month.movingTime, t),
+                      ),
+                    ),
+                    trailing: Text(
+                      units.formatDistance(month.distanceMeters, t),
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontFeatures: koloTabularFigures,
+                      ),
+                    ),
                   ),
-                ),
-                trailing: Text(
-                  units.formatDistance(month.distanceMeters, t),
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontFeatures: koloTabularFigures,
-                  ),
-                ),
-              ),
+              ],
+            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
