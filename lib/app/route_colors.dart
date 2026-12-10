@@ -6,7 +6,7 @@ class RouteColors extends ThemeExtension<RouteColors> {
   const RouteColors({required this.start, required this.end});
 
   factory RouteColors.of(Brightness brightness) => RouteColors(
-    start: Colors.white,
+    start: const Color(0xFF616161),
     end: brightness == Brightness.light
         ? const Color(0xFFFF6D00)
         : const Color(0xFFFFB74D),
