@@ -31,6 +31,8 @@
 		<string>es</string>
 		<string>fr</string>
 	</array>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Pedali uses your location to keep recording your ride while the screen is off.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Pedali uses your location to record the route, distance and speed of your ride.</string>
 	<key>UIBackgroundModes</key>
