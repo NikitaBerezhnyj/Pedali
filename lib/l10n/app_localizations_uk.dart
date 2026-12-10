@@ -116,6 +116,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get gpsSearching => 'GPS: пошук сигналу';
 
   @override
+  String get locationLost =>
+      'Немає даних геолокації. Увімкни її, а тоді постав на паузу й продовж.';
+
+  @override
   String gpsAccuracy(int accuracy) {
     return 'GPS: ±$accuracy м';
   }

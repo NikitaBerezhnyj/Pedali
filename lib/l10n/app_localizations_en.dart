@@ -116,6 +116,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gpsSearching => 'GPS: searching for signal';
 
   @override
+  String get locationLost =>
+      'No location data. Turn location on, then pause and resume.';
+
+  @override
   String gpsAccuracy(int accuracy) {
     return 'GPS: ±$accuracy m';
   }

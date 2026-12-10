@@ -25,7 +25,7 @@ class GeolocatorLocationSource implements LocationSource {
   Stream<GPSTrackPoint> positions({required String notificationText}) {
     final settings = AndroidSettings(
       accuracy: LocationAccuracy.best,
-      distanceFilter: 3,
+      distanceFilter: 0,
       intervalDuration: const Duration(seconds: 1),
       foregroundNotificationConfig: ForegroundNotificationConfig(
         notificationTitle: 'Pedali',

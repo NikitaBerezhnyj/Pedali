@@ -7,10 +7,12 @@ class GpsStatus extends StatelessWidget {
     super.key,
     required this.isAutoPaused,
     required this.accuracy,
+    required this.locationError,
   });
 
   final bool isAutoPaused;
   final double? accuracy;
+  final bool locationError;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +20,7 @@ class GpsStatus extends StatelessWidget {
     final cs = theme.colorScheme;
     final t = AppLocalizations.of(context)!;
 
-    if (isAutoPaused) {
+    if (isAutoPaused || locationError) {
       return Container(
         width: double.infinity,
         padding: const EdgeInsets.all(KoloSpace.sm),
@@ -32,7 +34,7 @@ class GpsStatus extends StatelessWidget {
             const SizedBox(width: KoloSpace.sm),
             Expanded(
               child: Text(
-                t.gpsUnstable,
+                locationError ? t.locationLost : t.gpsUnstable,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: cs.onErrorContainer,
                 ),

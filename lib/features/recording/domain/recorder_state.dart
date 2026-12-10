@@ -13,7 +13,7 @@ class RecorderState {
     this.maxSpeedMps = 0,
     this.currentSpeedMps,
     this.gpsAccuracy,
-    this.message,
+    this.locationError = false,
     this.trackPoints = const [],
     this.currentPosition,
   });
@@ -27,7 +27,7 @@ class RecorderState {
   final double maxSpeedMps;
   final double? currentSpeedMps;
   final double? gpsAccuracy;
-  final String? message;
+  final bool locationError;
   final List<LatLng> trackPoints;
   final LatLng? currentPosition;
 
@@ -49,7 +49,9 @@ class RecorderState {
     double? maxSpeedMps,
     double? currentSpeedMps,
     double? gpsAccuracy,
-    String? message,
+    bool? locationError,
+    bool clearSpeed = false,
+    bool clearAccuracy = false,
     List<LatLng>? trackPoints,
     LatLng? currentPosition,
   }) {
@@ -61,9 +63,11 @@ class RecorderState {
       elapsedTime: elapsedTime ?? this.elapsedTime,
       avgSpeedMps: avgSpeedMps ?? this.avgSpeedMps,
       maxSpeedMps: maxSpeedMps ?? this.maxSpeedMps,
-      currentSpeedMps: currentSpeedMps ?? this.currentSpeedMps,
-      gpsAccuracy: gpsAccuracy ?? this.gpsAccuracy,
-      message: message,
+      currentSpeedMps: clearSpeed
+          ? null
+          : currentSpeedMps ?? this.currentSpeedMps,
+      gpsAccuracy: clearAccuracy ? null : gpsAccuracy ?? this.gpsAccuracy,
+      locationError: locationError ?? this.locationError,
       trackPoints: trackPoints ?? this.trackPoints,
       currentPosition: currentPosition ?? this.currentPosition,
     );

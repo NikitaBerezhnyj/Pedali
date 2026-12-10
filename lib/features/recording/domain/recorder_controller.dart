@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:pedali/core/db/app_database.dart';
@@ -16,6 +17,7 @@ import 'package:pedali/features/rides/providers/ride_repository_provider.dart';
 const _minSavableDistanceMeters = 100.0;
 const _flushInterval = Duration(seconds: 5);
 const _tickInterval = Duration(seconds: 1);
+const _signalTimeout = Duration(seconds: 5);
 
 const _autoPauseAfter = Duration(seconds: 20);
 
@@ -25,6 +27,7 @@ class RecorderController extends Notifier<RecorderState> {
   StreamSubscription<GPSTrackPoint>? _positionSub;
   Timer? _flushTimer;
   Timer? _tickTimer;
+  Timer? _signalTimer;
 
   final _accumulator = RideAccumulator();
   final _filter = const LocationFilter();
@@ -170,7 +173,11 @@ class RecorderController extends Notifier<RecorderState> {
     if (state.status != RecorderStatus.recording) return;
     await _closeCurrentSegment();
     _tickTimer?.cancel();
-    state = state.copyWith(status: RecorderStatus.paused);
+    state = state.copyWith(
+      status: RecorderStatus.paused,
+      locationError: false,
+      clearSpeed: true,
+    );
   }
 
   Future<void> resume() async {
@@ -223,10 +230,16 @@ class RecorderController extends Notifier<RecorderState> {
         .positions(notificationText: _notificationText)
         .listen(
           _onPoint,
-          onError: (e) {
-            state = state.copyWith(message: '$e');
+          onError: (Object e) {
+            debugPrint('Location stream: $e');
+            state = state.copyWith(
+              locationError: true,
+              clearSpeed: true,
+              clearAccuracy: true,
+            );
           },
         );
+    _watchSignal();
     _flushTimer = Timer.periodic(_flushInterval, (_) => _flush());
   }
 
@@ -241,6 +254,7 @@ class RecorderController extends Notifier<RecorderState> {
     await _positionSub?.cancel();
     _positionSub = null;
     _flushTimer?.cancel();
+    _signalTimer?.cancel();
     await _closeSegmentOnly();
   }
 
@@ -258,10 +272,19 @@ class RecorderController extends Notifier<RecorderState> {
     _segmentStartedAt = null;
   }
 
+  void _watchSignal() {
+    _signalTimer?.cancel();
+    _signalTimer = Timer(_signalTimeout, () {
+      state = state.copyWith(clearSpeed: true, clearAccuracy: true);
+    });
+  }
+
   void _onPoint(GPSTrackPoint p) {
+    _watchSignal();
     state = state.copyWith(
       currentSpeedMps: p.speedMps,
       gpsAccuracy: p.accuracyMeters,
+      locationError: false,
     );
 
     if (!_filter.accepts(p)) {
@@ -282,6 +305,7 @@ class RecorderController extends Notifier<RecorderState> {
     }
 
     _registerGoodSignal();
+    if (outcome == PointOutcome.ignoredStationary) return;
     _pendingPoints.add(p);
 
     final position = LatLng(p.lat, p.lon);
@@ -364,5 +388,6 @@ class RecorderController extends Notifier<RecorderState> {
     await _positionSub?.cancel();
     _flushTimer?.cancel();
     _tickTimer?.cancel();
+    _signalTimer?.cancel();
   }
 }

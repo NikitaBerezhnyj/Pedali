@@ -37,7 +37,6 @@ class RecordingPanel extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
 
     final speed = state.currentSpeedMps;
-    final message = state.message;
 
     return DraggableScrollableSheet(
       controller: sheetController,
@@ -139,14 +138,8 @@ class RecordingPanel extends StatelessWidget {
               GpsStatus(
                 isAutoPaused: state.status == RecorderStatus.autoPaused,
                 accuracy: state.gpsAccuracy,
+                locationError: state.locationError,
               ),
-              if (message != null) ...[
-                const SizedBox(height: KoloSpace.sm),
-                Text(
-                  message,
-                  style: theme.textTheme.bodySmall?.copyWith(color: cs.error),
-                ),
-              ],
             ],
           ),
         );

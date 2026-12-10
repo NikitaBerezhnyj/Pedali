@@ -294,6 +294,12 @@ abstract class AppLocalizations {
   /// **'GPS: searching for signal'**
   String get gpsSearching;
 
+  /// No description provided for @locationLost.
+  ///
+  /// In en, this message translates to:
+  /// **'No location data. Turn location on, then pause and resume.'**
+  String get locationLost;
+
   /// No description provided for @gpsAccuracy.
   ///
   /// In en, this message translates to:
