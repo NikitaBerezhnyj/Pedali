@@ -58,7 +58,6 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       title: t.finishRideTitle,
       message: t.finishRideMessage,
       confirmLabel: t.finishRideConfirm,
-      destructive: true,
     );
 
     if (!confirmed || !mounted) return;
