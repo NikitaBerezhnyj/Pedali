@@ -79,19 +79,22 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       final keep = await showDialog<bool>(
         context: context,
         barrierDismissible: false,
-        builder: (dialog) => AlertDialog(
-          title: Text(t.shortRideTitle),
-          content: Text(t.shortRideMessage),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialog, false),
-              child: Text(t.discardRide),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(dialog, true),
-              child: Text(t.saveRide),
-            ),
-          ],
+        builder: (dialog) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            title: Text(t.shortRideTitle),
+            content: Text(t.shortRideMessage),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, false),
+                child: Text(t.discardRide),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, true),
+                child: Text(t.saveRide),
+              ),
+            ],
+          ),
         ),
       );
 

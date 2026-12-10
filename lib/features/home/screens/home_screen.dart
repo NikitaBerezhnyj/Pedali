@@ -57,27 +57,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final resume = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: Text(t.unfinishedRideTitle),
-        content: Text(
-          t.unfinishedRideMessage(
-            agoText,
-            units.formatDistance(info.distanceMeters, t),
-          ),
-        ),
-        actions: [
-          TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(ctx).colorScheme.error,
+      // Back would answer null, which reads as "delete".
+      builder: (ctx) => PopScope(
+        canPop: false,
+        child: AlertDialog(
+          title: Text(t.unfinishedRideTitle),
+          content: Text(
+            t.unfinishedRideMessage(
+              agoText,
+              units.formatDistance(info.distanceMeters, t),
             ),
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(KoloLocalizations.of(ctx).delete),
           ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t.continueLabel),
-          ),
-        ],
+          actions: [
+            TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(ctx).colorScheme.error,
+              ),
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(KoloLocalizations.of(ctx).delete),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(t.continueLabel),
+            ),
+          ],
+        ),
       ),
     );
 
