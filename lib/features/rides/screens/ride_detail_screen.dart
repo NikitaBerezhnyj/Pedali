@@ -97,7 +97,7 @@ class RideDetailScreen extends ConsumerWidget {
         title: t.rideDetailsTitle,
         actions: [
           IconButton(
-            icon: const Icon(Icons.ios_share_rounded),
+            icon: Icon(Icons.adaptive.share_rounded),
             tooltip: KoloLocalizations.of(context).share,
             onPressed:
                 currentRide != null &&
