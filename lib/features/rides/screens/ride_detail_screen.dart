@@ -13,7 +13,8 @@ import 'package:pedali/features/rides/providers/finished_rides_provider.dart';
 import 'package:pedali/features/rides/providers/records_provider.dart';
 import 'package:pedali/features/rides/providers/ride_provider.dart';
 import 'package:pedali/features/rides/providers/ride_repository_provider.dart';
-import 'package:pedali/features/rides/widgets/ride_summary_header.dart';
+import 'package:pedali/features/rides/widgets/record_ui.dart';
+import 'package:pedali/features/rides/widgets/ride_summary_card.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/features/share/domain/share_card_data.dart';
 import 'package:pedali/features/share/screens/ride_share_screen.dart';
@@ -23,6 +24,9 @@ class RideDetailScreen extends ConsumerWidget {
   const RideDetailScreen({super.key, required this.rideId});
 
   final int rideId;
+
+  static Route<void> route(int rideId) =>
+      MaterialPageRoute<void>(builder: (_) => RideDetailScreen(rideId: rideId));
 
   bool _hasRoute(List<List<LatLng>> route) =>
       route.expand((s) => s).length >= 2;
@@ -125,119 +129,57 @@ class RideDetailScreen extends ConsumerWidget {
             );
           }
 
-          final recordLabels = <String>[
-            if (records.longestDistance?.id == ride.id) t.recordLongestDistance,
-            if (records.longestTime?.id == ride.id) t.recordLongestTime,
-            if (records.highestAvgSpeed?.id == ride.id) t.recordHighestAvgSpeed,
-            if (records.highestMaxSpeed?.id == ride.id) t.recordHighestMaxSpeed,
-            if (records.biggestClimb?.id == ride.id) t.recordBiggestClimb,
+          final held = [
+            for (final (record, holder) in records.held)
+              if (holder.id == ride.id) record,
           ];
 
           return SafeArea(
             top: false,
-            child: SingleChildScrollView(
+            child: ListView(
               padding: EdgeInsets.symmetric(
                 horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-                vertical: KoloSpace.md,
+                vertical: KoloSpace.sm,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RideSummaryHeader(
-                    distance: units.formatDistance(ride.distanceMeters, t),
-                    startedAt: formatStartedAt(
-                      ride.startedAt,
-                      locale: t.localeName,
-                      includeTime: true,
+              children: [
+                KoloAsyncView(
+                  value: ref.watch(routePointsProvider(rideId)),
+                  loading: const KoloSkeleton(
+                    width: double.infinity,
+                    height: RouteMap.defaultHeight,
+                    borderRadius: KoloRadius.container,
+                  ),
+                  stateHeight: RouteMap.defaultHeight,
+                  errorMessage: t.routeLoadError,
+                  onRetry: () => ref.invalidate(routePointsProvider(rideId)),
+                  data: (route) => RouteMap(
+                    segments: route,
+                    onExpand: () => Navigator.push(
+                      context,
+                      RouteFullscreenScreen.route(route),
                     ),
                   ),
+                ),
+                const SizedBox(height: KoloSpace.md),
+                RideSummaryCard(ride: ride),
+                if (held.isNotEmpty) ...[
                   const SizedBox(height: KoloSpace.md),
-                  KoloAsyncView(
-                    value: ref.watch(routePointsProvider(rideId)),
-                    loading: const KoloSkeleton(
-                      width: double.infinity,
-                      height: RouteMap.defaultHeight,
-                      borderRadius: KoloRadius.container,
-                    ),
-                    stateHeight: RouteMap.defaultHeight,
-                    errorMessage: t.routeLoadError,
-                    onRetry: () => ref.invalidate(routePointsProvider(rideId)),
-                    data: (route) => RouteMap(
-                      segments: route,
-                      onExpand: () => Navigator.push(
-                        context,
-                        RouteFullscreenScreen.route(route),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: KoloSpace.md),
-                  if (recordLabels.isNotEmpty) ...[
-                    KoloSection(
-                      title: t.recordsTitle,
-                      children: [
-                        for (final label in recordLabels)
-                          ListTile(
-                            leading: const KoloMark(
-                              Icons.military_tech_rounded,
-                              size: 36,
-                              filled: true,
-                            ),
-                            title: Text(label),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: KoloSpace.md),
-                  ],
                   KoloSection(
-                    title: t.stats,
+                    title: t.recordsTitle,
                     children: [
-                      for (final (icon, label, value) in [
-                        (
-                          Icons.timer_rounded,
-                          t.movingTime,
-                          formatDuration(
-                            Duration(milliseconds: ride.movingTimeMs),
-                            t,
-                          ),
-                        ),
-                        (
-                          Icons.schedule_rounded,
-                          t.totalTime,
-                          formatDuration(
-                            Duration(milliseconds: ride.elapsedTimeMs),
-                            t,
-                          ),
-                        ),
-                        (
-                          Icons.speed_rounded,
-                          t.averageSpeed,
-                          units.formatSpeed(ride.avgSpeedMps, t),
-                        ),
-                        (
-                          Icons.bolt_rounded,
-                          t.maximumSpeed,
-                          units.formatSpeed(ride.maxSpeedMps, t),
-                        ),
-                        if (ride.elevationGainMeters > 0)
-                          (
-                            Icons.trending_up_rounded,
-                            t.elevationGain,
-                            units.formatAltitude(ride.elevationGainMeters, t),
-                          ),
-                      ])
+                      for (final record in held)
                         ListTile(
-                          leading: Icon(icon),
-                          title: Text(label),
-                          trailing: Text(
-                            value,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(fontFeatures: koloTabularFigures),
+                          leading: KoloMark(
+                            record.icon,
+                            size: 40,
+                            filled: true,
                           ),
+                          title: Text(record.label(t)),
                         ),
                     ],
                   ),
                 ],
-              ),
+              ],
             ),
           );
         },

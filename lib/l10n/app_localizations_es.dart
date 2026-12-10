@@ -131,7 +131,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resume => 'Continuar';
 
   @override
-  String get distance => 'distancia';
+  String get distance => 'Distancia';
 
   @override
   String get movingTime => 'Tiempo en movimiento';
@@ -449,4 +449,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get routeColorBrandTooltip => 'Ruta de un solo color';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navRides => 'Rutas';
+
+  @override
+  String get navProgress => 'Progreso';
+
+  @override
+  String get lastRideTitle => 'Última ruta';
+
+  @override
+  String distanceThisMonth(String unit) {
+    return '$unit este mes';
+  }
+
+  @override
+  String rideCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'rutas',
+      one: 'ruta',
+    );
+    return '$_temp0';
+  }
 }

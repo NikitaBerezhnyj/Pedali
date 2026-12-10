@@ -130,7 +130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resume => 'Resume';
 
   @override
-  String get distance => 'distance';
+  String get distance => 'Distance';
 
   @override
   String get movingTime => 'Moving time';
@@ -446,4 +446,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routeColorBrandTooltip => 'Single-color route';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navRides => 'Rides';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get lastRideTitle => 'Last ride';
+
+  @override
+  String distanceThisMonth(String unit) {
+    return '$unit this month';
+  }
+
+  @override
+  String rideCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'rides',
+      one: 'ride',
+    );
+    return '$_temp0';
+  }
 }

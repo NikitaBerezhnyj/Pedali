@@ -52,7 +52,7 @@
   "finish": "Finalizar",
   "pause": "Pausa",
   "resume": "Continuar",
-  "distance": "distancia",
+  "distance": "Distancia",
   "movingTime": "Tiempo en movimiento",
   "elapsedTime": "Tiempo total",
   "averageSpeedShort": "Vel. media",
@@ -143,5 +143,11 @@
   "locationAccessError": "Sin acceso a la ubicación. Revisa el permiso y que la ubicación esté activada.",
   "routeColorSpeedTooltip": "Colorear por velocidad",
   "routeColorAltitudeTooltip": "Colorear por altitud",
-  "routeColorBrandTooltip": "Ruta de un solo color"
+  "routeColorBrandTooltip": "Ruta de un solo color",
+  "navHome": "Inicio",
+  "navRides": "Rutas",
+  "navProgress": "Progreso",
+  "lastRideTitle": "Última ruta",
+  "distanceThisMonth": "{unit} este mes",
+  "rideCountLabel": "{count, plural, one{ruta} other{rutas}}"
 }

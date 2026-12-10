@@ -1,5 +1,7 @@
 import 'package:pedali/core/db/app_database.dart';
 
+enum RideRecord { distance, time, avgSpeed, maxSpeed, climb }
+
 class RideRecords {
   const RideRecords({
     this.longestDistance,
@@ -17,12 +19,16 @@ class RideRecords {
   final Ride? highestMaxSpeed;
   final Ride? biggestClimb;
 
-  bool get isEmpty =>
-      longestDistance == null &&
-      longestTime == null &&
-      highestAvgSpeed == null &&
-      highestMaxSpeed == null &&
-      biggestClimb == null;
+  /// The records some ride holds.
+  List<(RideRecord, Ride)> get held => [
+    if (longestDistance case final r?) (RideRecord.distance, r),
+    if (longestTime case final r?) (RideRecord.time, r),
+    if (highestAvgSpeed case final r?) (RideRecord.avgSpeed, r),
+    if (highestMaxSpeed case final r?) (RideRecord.maxSpeed, r),
+    if (biggestClimb case final r?) (RideRecord.climb, r),
+  ];
+
+  bool get isEmpty => held.isEmpty;
 
   factory RideRecords.fromRides(List<Ride> rides) {
     final speedCandidates = rides.where(

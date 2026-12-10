@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/app/route_colors.dart';
-import 'package:pedali/features/rides/screens/ride_list_screen.dart';
+import 'package:pedali/features/home/screens/app_shell.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class PedaliApp extends StatelessWidget {
@@ -16,6 +16,6 @@ class PedaliApp extends StatelessWidget {
     seed: seed,
     localizationsDelegates: const [AppLocalizations.delegate],
     themeExtensions: (brightness) => [RouteColors.of(brightness)],
-    home: const RideListScreen(),
+    home: const AppShell(),
   );
 }

@@ -5,7 +5,7 @@ import 'package:pedali/core/db/schema.dart';
 import 'package:pedali/features/rides/data/ride_repository.dart';
 import 'package:pedali/features/rides/domain/gps_track_point.dart';
 import 'package:pedali/features/rides/domain/ride_stats.dart';
-import 'package:pedali/features/stats/data/stats_repository.dart';
+import 'package:pedali/features/rides/domain/ride_month.dart';
 
 void main() {
   late AppDatabase db;
@@ -129,11 +129,11 @@ void main() {
     await finishedRide(DateTime(2026, 9, 15, 12));
     await rides.startRide(DateTime(2026, 9, 16, 12));
 
-    final months = await StatsRepository(db).getMonthlyStats();
+    final months = groupByMonth(await rides.getFinishedRides());
 
-    expect(months.map((m) => m.monthKey), ['2026-09', '2026-08']);
-    expect(months.first.rideCount, 2);
-    expect(months.first.totalDistanceMeters, 3000);
-    expect(months.first.totalMovingTimeMs, 600000);
+    expect(months.map((m) => m.month), [DateTime(2026, 9), DateTime(2026, 8)]);
+    expect(months.first.rides, hasLength(2));
+    expect(months.first.distanceMeters, 3000);
+    expect(months.first.movingTime, const Duration(minutes: 10));
   });
 }

@@ -13,19 +13,25 @@ String formatDuration(Duration duration, AppLocalizations t) {
   return '$m${t.minuteShort} $s${t.secondShort}';
 }
 
-String formatStartedAt(
-  int startedAtMs, {
-  required String locale,
-  bool includeTime = false,
-}) {
+String formatStartedAt(int startedAtMs, {required String locale}) {
   final dt = DateTime.fromMillisecondsSinceEpoch(
     startedAtMs,
     isUtc: true,
   ).toLocal();
 
-  final formatter = includeTime
-      ? DateFormat.yMd(locale).add_Hm()
-      : DateFormat.yMd(locale);
-
-  return formatter.format(dt);
+  return DateFormat.yMd(locale).format(dt);
 }
+
+String formatRideDay(int startedAtMs, {required String locale}) =>
+    toBeginningOfSentenceCase(
+      DateFormat.MMMMEEEEd(
+        locale,
+      ).format(DateTime.fromMillisecondsSinceEpoch(startedAtMs)),
+    );
+
+String formatMonth(DateTime month, {required String locale}) =>
+    toBeginningOfSentenceCase(DateFormat.yMMMM(locale).format(month));
+
+String formatTime(int startedAtMs, {required String locale}) => DateFormat.Hm(
+  locale,
+).format(DateTime.fromMillisecondsSinceEpoch(startedAtMs));

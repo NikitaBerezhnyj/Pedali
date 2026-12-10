@@ -1,50 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/core/db/app_database.dart';
 import 'package:pedali/core/utils/format.dart';
+import 'package:pedali/features/rides/domain/ride_records.dart';
 import 'package:pedali/features/rides/screens/ride_detail_screen.dart';
+import 'package:pedali/features/rides/widgets/record_ui.dart';
+import 'package:pedali/features/settings/providers/units_provider.dart';
+import 'package:pedali/l10n/app_localizations.dart';
 
-class RecordTile extends StatelessWidget {
-  const RecordTile({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.ride,
-    required this.valueBuilder,
-    required this.locale,
-  });
+class RecordTile extends ConsumerWidget {
+  const RecordTile({super.key, required this.record, required this.ride});
 
-  final IconData icon;
-  final String label;
-  final Ride? ride;
-  final String Function(Ride ride) valueBuilder;
-  final String locale;
+  final RideRecord record;
+  final Ride ride;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final r = ride;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context)!;
+    final units = ref.watch(unitsProvider);
 
     return ListTile(
-      leading: Icon(icon, color: cs.primary),
-      title: Text(
-        r == null ? '—' : valueBuilder(r),
-        style: theme.textTheme.titleLarge,
+      leading: KoloMark(record.icon, size: 40),
+      title: Text(record.label(t)),
+      subtitle: Text(formatRideDay(ride.startedAt, locale: t.localeName)),
+      trailing: Text(
+        record.value(ride, units, t),
+        style: Theme.of(
+          context,
+        ).textTheme.titleMedium?.copyWith(fontFeatures: koloTabularFigures),
       ),
-      subtitle: Text(
-        r == null
-            ? label
-            : '$label\n${formatStartedAt(r.startedAt, locale: locale)}',
-      ),
-      trailing: r == null
-          ? null
-          : Icon(Icons.chevron_right_rounded, color: cs.onSurfaceVariant),
-      onTap: r == null
-          ? null
-          : () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => RideDetailScreen(rideId: r.id)),
-            ),
+      onTap: () => Navigator.push(context, RideDetailScreen.route(ride.id)),
     );
   }
 }

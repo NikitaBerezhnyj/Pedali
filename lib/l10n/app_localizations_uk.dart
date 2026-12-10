@@ -130,7 +130,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get resume => 'Продовжити';
 
   @override
-  String get distance => 'дистанція';
+  String get distance => 'Дистанція';
 
   @override
   String get movingTime => 'Час у русі';
@@ -458,4 +458,34 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get routeColorBrandTooltip => 'Однотонний маршрут';
+
+  @override
+  String get navHome => 'Головна';
+
+  @override
+  String get navRides => 'Поїздки';
+
+  @override
+  String get navProgress => 'Прогрес';
+
+  @override
+  String get lastRideTitle => 'Остання поїздка';
+
+  @override
+  String distanceThisMonth(String unit) {
+    return '$unit цього місяця';
+  }
+
+  @override
+  String rideCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'поїздки',
+      many: 'поїздок',
+      few: 'поїздки',
+      one: 'поїздка',
+    );
+    return '$_temp0';
+  }
 }

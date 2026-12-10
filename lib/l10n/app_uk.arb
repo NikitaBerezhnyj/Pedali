@@ -52,7 +52,7 @@
   "finish": "Завершити",
   "pause": "Пауза",
   "resume": "Продовжити",
-  "distance": "дистанція",
+  "distance": "Дистанція",
   "movingTime": "Час у русі",
   "elapsedTime": "Заг. час",
   "averageSpeedShort": "Сер. швидк.",
@@ -143,5 +143,11 @@
   "locationAccessError": "Немає доступу до геолокації. Перевір дозвіл і чи ввімкнено GPS.",
   "routeColorSpeedTooltip": "Колір за швидкістю",
   "routeColorAltitudeTooltip": "Колір за висотою",
-  "routeColorBrandTooltip": "Однотонний маршрут"
+  "routeColorBrandTooltip": "Однотонний маршрут",
+  "navHome": "Головна",
+  "navRides": "Поїздки",
+  "navProgress": "Прогрес",
+  "lastRideTitle": "Остання поїздка",
+  "distanceThisMonth": "{unit} цього місяця",
+  "rideCountLabel": "{count, plural, one{поїздка} few{поїздки} many{поїздок} other{поїздки}}"
 }

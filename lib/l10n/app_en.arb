@@ -52,7 +52,7 @@
   "finish": "Finish",
   "pause": "Pause",
   "resume": "Resume",
-  "distance": "distance",
+  "distance": "Distance",
   "movingTime": "Moving time",
   "elapsedTime": "Total time",
   "averageSpeedShort": "Avg. speed",
@@ -143,5 +143,13 @@
   "locationAccessError": "Location access unavailable. Check the permission and make sure location is turned on.",
   "routeColorSpeedTooltip": "Color by speed",
   "routeColorAltitudeTooltip": "Color by altitude",
-  "routeColorBrandTooltip": "Single-color route"
+  "routeColorBrandTooltip": "Single-color route",
+  "navHome": "Home",
+  "navRides": "Rides",
+  "navProgress": "Progress",
+  "lastRideTitle": "Last ride",
+  "distanceThisMonth": "{unit} this month",
+  "rideCountLabel": "{count, plural, one{ride} other{rides}}",
+  "@distanceThisMonth": {"placeholders": {"unit": {"type": "String"}}},
+  "@rideCountLabel": {"placeholders": {"count": {"type": "int"}}}
 }

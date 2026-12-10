@@ -321,7 +321,7 @@ abstract class AppLocalizations {
   /// No description provided for @distance.
   ///
   /// In en, this message translates to:
-  /// **'distance'**
+  /// **'Distance'**
   String get distance;
 
   /// No description provided for @movingTime.
@@ -809,6 +809,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Single-color route'**
   String get routeColorBrandTooltip;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Rides'**
+  String get navRides;
+
+  /// No description provided for @navProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get navProgress;
+
+  /// No description provided for @lastRideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last ride'**
+  String get lastRideTitle;
+
+  /// No description provided for @distanceThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} this month'**
+  String distanceThisMonth(String unit);
+
+  /// No description provided for @rideCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{ride} other{rides}}'**
+  String rideCountLabel(int count);
 }
 
 class _AppLocalizationsDelegate

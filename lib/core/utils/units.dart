@@ -3,25 +3,25 @@ import 'package:pedali/l10n/app_localizations.dart';
 enum UnitSystem { metric, imperial }
 
 extension UnitSystemFormat on UnitSystem {
-  String formatDistance(double meters, AppLocalizations t) {
-    if (this == UnitSystem.imperial) {
-      final miles = meters / 1609.344;
-      return '${miles.toStringAsFixed(1)} ${t.mileUnit}';
-    }
+  bool get _imperial => this == UnitSystem.imperial;
 
-    final kilometers = meters / 1000;
-    return '${kilometers.toStringAsFixed(1)} ${t.kilometerUnit}';
-  }
+  String distanceValue(double meters) =>
+      (meters / (_imperial ? 1609.344 : 1000)).toStringAsFixed(1);
 
-  String formatSpeed(double mps, AppLocalizations t) {
-    if (this == UnitSystem.imperial) {
-      final mph = mps * 2.23694;
-      return '${mph.toStringAsFixed(1)} ${t.milesPerHourUnit}';
-    }
+  String distanceUnit(AppLocalizations t) =>
+      _imperial ? t.mileUnit : t.kilometerUnit;
 
-    final kmh = mps * 3.6;
-    return '${kmh.toStringAsFixed(1)} ${t.kilometersPerHourUnit}';
-  }
+  String speedValue(double mps) =>
+      (mps * (_imperial ? 2.23694 : 3.6)).toStringAsFixed(1);
+
+  String speedUnit(AppLocalizations t) =>
+      _imperial ? t.milesPerHourUnit : t.kilometersPerHourUnit;
+
+  String formatDistance(double meters, AppLocalizations t) =>
+      '${distanceValue(meters)} ${distanceUnit(t)}';
+
+  String formatSpeed(double mps, AppLocalizations t) =>
+      '${speedValue(mps)} ${speedUnit(t)}';
 
   String formatAltitude(double meters, AppLocalizations t) {
     if (this == UnitSystem.imperial) {
