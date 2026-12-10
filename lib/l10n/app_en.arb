@@ -151,5 +151,6 @@
   "distanceThisMonth": "{unit} this month",
   "rideCountLabel": "{count, plural, one{Ride} other{Rides}}",
   "@distanceThisMonth": {"placeholders": {"unit": {"type": "String"}}},
-  "@rideCountLabel": {"placeholders": {"count": {"type": "int"}}}
+  "@rideCountLabel": {"placeholders": {"count": {"type": "int"}}},
+  "openFullMap": "Open full map"
 }

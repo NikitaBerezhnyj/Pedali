@@ -845,6 +845,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Ride} other{Rides}}'**
   String rideCountLabel(int count);
+
+  /// No description provided for @openFullMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full map'**
+  String get openFullMap;
 }
 
 class _AppLocalizationsDelegate

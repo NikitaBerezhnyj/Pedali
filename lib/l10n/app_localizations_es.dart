@@ -477,4 +477,7 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get openFullMap => 'Abrir el mapa completo';
 }

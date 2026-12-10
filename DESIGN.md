@@ -22,5 +22,7 @@ Seed `#EF6C00` (`PedaliApp.seed`). A warm seed, so buttons and marks are the ico
 ## Own components
 
 - `AppCircleButton`: round controls of the recording and map screens. Over a map it has an outline instead of a shadow.
+- `RouteLegend`: the scale of the route colors, on the same surface and edge as the map buttons.
+- Map controls sit in a column at the top right, the legend bottom left; the bottom right belongs to the map attribution.
 - `StatRow`: equal columns of a value over its label.
 - Share cards: fixed 360dp images in the light accent, whatever the app theme is.

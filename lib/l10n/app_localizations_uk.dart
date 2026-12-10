@@ -488,4 +488,7 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get openFullMap => 'Відкрити мапу на весь екран';
 }

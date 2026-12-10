@@ -149,5 +149,6 @@
   "navProgress": "Progreso",
   "lastRideTitle": "Última ruta",
   "distanceThisMonth": "{unit} este mes",
-  "rideCountLabel": "{count, plural, one{Ruta} other{Rutas}}"
+  "rideCountLabel": "{count, plural, one{Ruta} other{Rutas}}",
+  "openFullMap": "Abrir el mapa completo"
 }

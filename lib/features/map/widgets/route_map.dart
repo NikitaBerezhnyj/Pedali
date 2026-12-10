@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:pedali/core/widgets/app_circle_button.dart';
 import 'package:pedali/features/map/domain/route_color_mode.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
 import 'package:pedali/features/map/providers/route_color_mode_provider.dart';
@@ -137,7 +138,8 @@ class RouteMap extends StatelessWidget {
   }
 
   Widget _buildMap(BuildContext context, List<LatLng> points) {
-    final cs = Theme.of(context).colorScheme;
+    final t = AppLocalizations.of(context)!;
+
     return SizedBox(
       height: height,
       child: ClipRRect(
@@ -163,43 +165,45 @@ class RouteMap extends StatelessWidget {
               ],
             ),
 
+            // Stops short of the attribution button in the other corner.
             Positioned(
               left: 12,
+              right: 56,
               bottom: 12,
-              child: IgnorePointer(child: RouteLegend(segments: segments)),
+              child: IgnorePointer(
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: RouteLegend(segments: segments),
+                ),
+              ),
             ),
 
             if (onExpand != null)
               Positioned.fill(
                 child: GestureDetector(
                   behavior: HitTestBehavior.translucent,
+                  excludeFromSemantics: true,
                   onTap: onExpand,
                 ),
               ),
 
-            // Leaves the corner to the map attribution, which must stay reachable.
             Positioned(
+              top: 12,
               right: 12,
-              bottom: 56,
-              child: RouteColorModeButton(segments: segments),
-            ),
-
-            if (onExpand != null)
-              Positioned(
-                top: 12,
-                right: 12,
-                child: IgnorePointer(
-                  child: CircleAvatar(
-                    radius: 18,
-                    backgroundColor: cs.surface.withValues(alpha: 0.9),
-                    child: Icon(
-                      Icons.open_in_full_rounded,
-                      size: 18,
-                      color: cs.onSurface,
+              child: Column(
+                children: [
+                  if (onExpand != null) ...[
+                    AppCircleButton(
+                      icon: Icons.open_in_full_rounded,
+                      tooltip: t.openFullMap,
+                      onPressed: onExpand,
                     ),
-                  ),
-                ),
+                    const SizedBox(height: KoloSpace.sm),
+                  ],
+                  RouteColorModeButton(segments: segments),
+                ],
               ),
+            ),
           ],
         ),
       ),

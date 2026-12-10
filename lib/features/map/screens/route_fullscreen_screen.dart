@@ -94,10 +94,14 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
           ),
           Positioned(
             left: 12,
+            right: 56,
             bottom: 12,
             child: SafeArea(
               child: IgnorePointer(
-                child: RouteLegend(segments: widget.segments),
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: RouteLegend(segments: widget.segments),
+                ),
               ),
             ),
           ),
