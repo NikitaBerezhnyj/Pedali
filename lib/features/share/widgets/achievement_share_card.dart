@@ -76,16 +76,6 @@ class AchievementShareCard extends StatelessWidget {
                       ),
                       const SizedBox(height: KoloSpace.lg),
                       Text(
-                        completedLabel.toUpperCase(),
-                        style: tt.labelSmall?.copyWith(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                      const SizedBox(height: KoloSpace.xs),
-                      Text(
                         label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -101,6 +91,16 @@ class AchievementShareCard extends StatelessWidget {
                         description,
                         textAlign: TextAlign.center,
                         style: tt.bodyMedium?.copyWith(color: Colors.white),
+                      ),
+                      const SizedBox(height: KoloSpace.md),
+                      Text(
+                        completedLabel.toUpperCase(),
+                        style: tt.labelSmall?.copyWith(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.2,
+                        ),
                       ),
                     ],
                   ),
