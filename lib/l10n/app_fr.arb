@@ -41,7 +41,7 @@
   "myLocation": "Ma position",
   "gpsUnstable": "GPS instable — enregistrement en pause",
   "gpsSearching": "GPS : recherche du signal",
-  "locationLost": "Aucune donnée de position. Activez la localisation, puis mettez en pause et reprenez.",
+  "locationLost": "Aucune donnée de position. Vérifiez que la localisation est activée. Sinon, mettez en pause puis reprenez.",
   "gpsAccuracy": "GPS : ±{accuracy} m",
   "@gpsAccuracy": {
     "placeholders": {

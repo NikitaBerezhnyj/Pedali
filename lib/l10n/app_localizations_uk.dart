@@ -117,7 +117,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get locationLost =>
-      'Немає даних геолокації. Увімкни її, а тоді постав на паузу й продовж.';
+      'Немає даних геолокації. Перевір, чи ввімкнено GPS. Якщо не відновиться, постав на паузу й продовж.';
 
   @override
   String gpsAccuracy(int accuracy) {

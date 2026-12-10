@@ -297,7 +297,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationLost.
   ///
   /// In en, this message translates to:
-  /// **'No location data. Turn location on, then pause and resume.'**
+  /// **'No location data. Check that location is on. If it does not come back, pause and resume.'**
   String get locationLost;
 
   /// No description provided for @gpsAccuracy.

@@ -118,7 +118,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get locationLost =>
-      'Sin datos de ubicación. Actívala, luego pausa y reanuda.';
+      'Sin datos de ubicación. Comprueba que esté activada. Si no vuelve, pausa y reanuda.';
 
   @override
   String gpsAccuracy(int accuracy) {

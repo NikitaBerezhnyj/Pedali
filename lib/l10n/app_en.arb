@@ -41,7 +41,7 @@
   "myLocation": "My location",
   "gpsUnstable": "GPS is unstable — recording paused",
   "gpsSearching": "GPS: searching for signal",
-  "locationLost": "No location data. Turn location on, then pause and resume.",
+  "locationLost": "No location data. Check that location is on. If it does not come back, pause and resume.",
   "gpsAccuracy": "GPS: ±{accuracy} m",
   "@gpsAccuracy": {
     "placeholders": {
