@@ -74,7 +74,7 @@
   "maximumSpeed": "Velocidad máxima",
   "elevationGain": "Desnivel positivo",
   "unfinishedRideTitle": "Salida sin terminar",
-  "unfinishedRideMessage": "Parece que la aplicación se cerró durante la grabación.\n\nIniciada hace {ago} · {distance}\n\n¿Quieres continuar esta salida o eliminar la grabación?",
+  "unfinishedRideMessage": "Parece que la aplicación se cerró durante la grabación.\n\nIniciada {ago} · {distance}\n\n¿Quieres continuar esta salida o eliminar la grabación?",
   "@unfinishedRideMessage": {
     "placeholders": {
       "ago": {

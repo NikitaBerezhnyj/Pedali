@@ -198,7 +198,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String unfinishedRideMessage(String ago, String distance) {
-    return 'Схоже, застосунок закрився під час запису.\n\nПочата $ago тому · $distance\n\nПродовжити цю поїздку чи видалити запис?';
+    return 'Схоже, застосунок закрився під час запису.\n\nПочата $ago · $distance\n\nПродовжити цю поїздку чи видалити запис?';
   }
 
   @override
@@ -209,10 +209,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count дня',
-      many: '$count днів',
-      few: '$count дні',
-      one: '$count день',
+      other: '$count дня тому',
+      many: '$count днів тому',
+      few: '$count дні тому',
+      one: '$count день тому',
     );
     return '$_temp0';
   }
@@ -222,10 +222,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count години',
-      many: '$count годин',
-      few: '$count години',
-      one: '$count годину',
+      other: '$count години тому',
+      many: '$count годин тому',
+      few: '$count години тому',
+      one: '$count годину тому',
     );
     return '$_temp0';
   }
@@ -235,10 +235,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count хвилини',
-      many: '$count хвилин',
-      few: '$count хвилини',
-      one: '$count хвилину',
+      other: '$count хвилини тому',
+      many: '$count хвилин тому',
+      few: '$count хвилини тому',
+      one: '$count хвилину тому',
     );
     return '$_temp0';
   }

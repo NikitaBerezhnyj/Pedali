@@ -453,7 +453,7 @@ abstract class AppLocalizations {
   /// No description provided for @unfinishedRideMessage.
   ///
   /// In en, this message translates to:
-  /// **'It looks like the app closed while recording.\n\nStarted {ago} ago · {distance}\n\nWould you like to continue this ride or delete the recording?'**
+  /// **'It looks like the app closed while recording.\n\nStarted {ago} · {distance}\n\nWould you like to continue this ride or delete the recording?'**
   String unfinishedRideMessage(String ago, String distance);
 
   /// No description provided for @continueLabel.
@@ -465,19 +465,19 @@ abstract class AppLocalizations {
   /// No description provided for @startedDaysAgo.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  /// **'{count, plural, one{{count} day ago} other{{count} days ago}}'**
   String startedDaysAgo(num count);
 
   /// No description provided for @startedHoursAgo.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  /// **'{count, plural, one{{count} hour ago} other{{count} hours ago}}'**
   String startedHoursAgo(num count);
 
   /// No description provided for @startedMinutesAgo.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  /// **'{count, plural, one{{count} minute ago} other{{count} minutes ago}}'**
   String startedMinutesAgo(num count);
 
   /// No description provided for @startedJustNow.

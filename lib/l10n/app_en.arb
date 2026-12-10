@@ -74,7 +74,7 @@
   "maximumSpeed": "Maximum speed",
   "elevationGain": "Elevation gain",
   "unfinishedRideTitle": "Unfinished ride",
-  "unfinishedRideMessage": "It looks like the app closed while recording.\n\nStarted {ago} ago · {distance}\n\nWould you like to continue this ride or delete the recording?",
+  "unfinishedRideMessage": "It looks like the app closed while recording.\n\nStarted {ago} · {distance}\n\nWould you like to continue this ride or delete the recording?",
   "@unfinishedRideMessage": {
     "placeholders": {
       "ago": {
@@ -86,9 +86,9 @@
     }
   },
   "continueLabel": "Continue",
-  "startedDaysAgo": "{count, plural, one{{count} day} other{{count} days}}",
-  "startedHoursAgo": "{count, plural, one{{count} hour} other{{count} hours}}",
-  "startedMinutesAgo": "{count, plural, one{{count} minute} other{{count} minutes}}",
+  "startedDaysAgo": "{count, plural, one{{count} day ago} other{{count} days ago}}",
+  "startedHoursAgo": "{count, plural, one{{count} hour ago} other{{count} hours ago}}",
+  "startedMinutesAgo": "{count, plural, one{{count} minute ago} other{{count} minutes ago}}",
   "startedJustNow": "just now",
   "statistics": "Statistics",
   "rideListEmptyTitle": "Time to ride",

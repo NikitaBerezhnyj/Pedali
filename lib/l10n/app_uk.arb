@@ -74,7 +74,7 @@
   "maximumSpeed": "Максимальна швидкість",
   "elevationGain": "Набір висоти",
   "unfinishedRideTitle": "Незавершена поїздка",
-  "unfinishedRideMessage": "Схоже, застосунок закрився під час запису.\n\nПочата {ago} тому · {distance}\n\nПродовжити цю поїздку чи видалити запис?",
+  "unfinishedRideMessage": "Схоже, застосунок закрився під час запису.\n\nПочата {ago} · {distance}\n\nПродовжити цю поїздку чи видалити запис?",
   "@unfinishedRideMessage": {
     "placeholders": {
       "ago": {
@@ -86,9 +86,9 @@
     }
   },
   "continueLabel": "Продовжити",
-  "startedDaysAgo": "{count, plural, one{{count} день} few{{count} дні} many{{count} днів} other{{count} дня}}",
-  "startedHoursAgo": "{count, plural, one{{count} годину} few{{count} години} many{{count} годин} other{{count} години}}",
-  "startedMinutesAgo": "{count, plural, one{{count} хвилину} few{{count} хвилини} many{{count} хвилин} other{{count} хвилини}}",
+  "startedDaysAgo": "{count, plural, one{{count} день тому} few{{count} дні тому} many{{count} днів тому} other{{count} дня тому}}",
+  "startedHoursAgo": "{count, plural, one{{count} годину тому} few{{count} години тому} many{{count} годин тому} other{{count} години тому}}",
+  "startedMinutesAgo": "{count, plural, one{{count} хвилину тому} few{{count} хвилини тому} many{{count} хвилин тому} other{{count} хвилини тому}}",
   "startedJustNow": "щойно",
   "statistics": "Статистика",
   "rideListEmptyTitle": "Час вирушати",

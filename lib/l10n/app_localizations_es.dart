@@ -200,7 +200,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String unfinishedRideMessage(String ago, String distance) {
-    return 'Parece que la aplicación se cerró durante la grabación.\n\nIniciada hace $ago · $distance\n\n¿Quieres continuar esta salida o eliminar la grabación?';
+    return 'Parece que la aplicación se cerró durante la grabación.\n\nIniciada $ago · $distance\n\n¿Quieres continuar esta salida o eliminar la grabación?';
   }
 
   @override

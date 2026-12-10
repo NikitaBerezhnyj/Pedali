@@ -199,7 +199,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String unfinishedRideMessage(String ago, String distance) {
-    return 'Il semble que l’application se soit fermée pendant l’enregistrement.\n\nCommencée il y a $ago · $distance\n\nVoulez-vous continuer cette sortie ou supprimer l’enregistrement ?';
+    return 'Il semble que l’application se soit fermée pendant l’enregistrement.\n\nCommencée $ago · $distance\n\nVoulez-vous continuer cette sortie ou supprimer l’enregistrement ?';
   }
 
   @override

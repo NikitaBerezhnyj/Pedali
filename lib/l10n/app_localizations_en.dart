@@ -198,7 +198,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String unfinishedRideMessage(String ago, String distance) {
-    return 'It looks like the app closed while recording.\n\nStarted $ago ago · $distance\n\nWould you like to continue this ride or delete the recording?';
+    return 'It looks like the app closed while recording.\n\nStarted $ago · $distance\n\nWould you like to continue this ride or delete the recording?';
   }
 
   @override
@@ -209,8 +209,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '$count day',
+      other: '$count days ago',
+      one: '$count day ago',
     );
     return '$_temp0';
   }
@@ -220,8 +220,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hours',
-      one: '$count hour',
+      other: '$count hours ago',
+      one: '$count hour ago',
     );
     return '$_temp0';
   }
@@ -231,8 +231,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes',
-      one: '$count minute',
+      other: '$count minutes ago',
+      one: '$count minute ago',
     );
     return '$_temp0';
   }
