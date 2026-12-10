@@ -1,7 +1,8 @@
-import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
+/// The state of the signal, shown over the map.
 class GpsStatus extends StatelessWidget {
   const GpsStatus({
     super.key,
@@ -17,39 +18,54 @@ class GpsStatus extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final t = AppLocalizations.of(context)!;
-
-    if (isAutoPaused) {
-      return Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(KoloSpace.sm),
-        decoration: BoxDecoration(
-          color: cs.errorContainer,
-          borderRadius: KoloRadius.inner,
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.gps_off_rounded, color: cs.onErrorContainer, size: 18),
-            const SizedBox(width: KoloSpace.sm),
-            Expanded(
-              child: Text(
-                t.gpsUnstable,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.onErrorContainer,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
     final colors = context.koloColors;
     final good = (accuracy ?? 999) <= 20;
 
-    return Text(
-      accuracy == null ? t.gpsSearching : t.gpsAccuracy(accuracy!.round()),
-      style: theme.textTheme.bodySmall?.copyWith(
-        color: good ? colors.success : colors.warning,
+    final (background, foreground, icon, text) = isAutoPaused
+        ? (
+            cs.errorContainer,
+            cs.onErrorContainer,
+            Icons.gps_off_rounded,
+            t.gpsUnstable,
+          )
+        : (
+            cs.surfaceContainerHigh,
+            good ? colors.success : colors.warning,
+            good ? Icons.gps_fixed_rounded : Icons.gps_not_fixed_rounded,
+            accuracy == null
+                ? t.gpsSearching
+                : t.gpsAccuracy(accuracy!.round()),
+          );
+
+    return Semantics(
+      liveRegion: isAutoPaused,
+      child: Material(
+        color: background,
+        borderRadius: KoloRadius.inner,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: KoloSpace.md,
+              vertical: KoloSpace.sm,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: foreground, size: 18),
+                const SizedBox(width: KoloSpace.sm),
+                Flexible(
+                  child: Text(
+                    text,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: foreground,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

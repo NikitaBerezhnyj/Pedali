@@ -1,17 +1,15 @@
-import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:pedali/core/utils/format.dart';
 import 'package:pedali/core/utils/units.dart';
+import 'package:pedali/core/widgets/stat_row.dart';
 import 'package:pedali/features/recording/domain/recorder_state.dart';
-import 'package:pedali/features/recording/widgets/gps_status.dart';
-import 'package:pedali/features/recording/widgets/mini_stat.dart';
 import 'package:pedali/features/recording/widgets/recording_controls.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
 class RecordingPanel extends StatelessWidget {
   const RecordingPanel({
     super.key,
-    required this.sheetController,
     required this.state,
     required this.units,
     required this.onPause,
@@ -19,16 +17,11 @@ class RecordingPanel extends StatelessWidget {
     required this.onStop,
   });
 
-  final DraggableScrollableController sheetController;
   final RecorderState state;
   final UnitSystem units;
   final VoidCallback onPause;
   final VoidCallback onResume;
   final VoidCallback onStop;
-
-  static const sheetMin = 0.10;
-  static const sheetInitial = 0.30;
-  static const sheetMax = 0.5;
 
   @override
   Widget build(BuildContext context) {
@@ -39,118 +32,92 @@ class RecordingPanel extends StatelessWidget {
     final speed = state.currentSpeedMps;
     final message = state.message;
 
-    return DraggableScrollableSheet(
-      controller: sheetController,
-      initialChildSize: sheetInitial,
-      minChildSize: sheetMin,
-      maxChildSize: sheetMax,
-      snap: true,
-      snapSizes: const [sheetMin, sheetInitial],
-      builder: (context, scrollController) {
-        return Material(
-          color: cs.surfaceContainerHigh,
-          clipBehavior: Clip.antiAlias,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          child: ListView(
-            controller: scrollController,
-            padding: EdgeInsets.fromLTRB(
-              KoloSpace.lg,
-              KoloSpace.sm,
-              KoloSpace.lg,
-              MediaQuery.of(context).padding.bottom + KoloSpace.md,
-            ),
+    return Material(
+      color: cs.surfaceContainerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.all(KoloSpace.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: KoloSpace.md),
-                  decoration: BoxDecoration(
-                    color: cs.outlineVariant,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        speed == null ? '--' : units.formatSpeed(speed, t),
-                        style: theme.textTheme.displaySmall,
+              // Large text scrolls the numbers; the controls never leave.
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      MergeSemantics(
+                        child: Column(
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                units.speedValue(speed ?? 0),
+                                style: theme.textTheme.displayLarge,
+                              ),
+                            ),
+                            Text(
+                              units.speedUnit(t),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: cs.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: KoloSpace.md),
+                      StatRow(
+                        large: true,
+                        stats: [
+                          (
+                            units.formatDistance(state.distanceMeters, t),
+                            t.distance,
+                          ),
+                          (formatDuration(state.movingTime, t), t.movingTime),
+                        ],
+                      ),
+                      const SizedBox(height: KoloSpace.sm),
+                      StatRow(
+                        stats: [
+                          (
+                            units.formatSpeed(state.avgSpeedMps, t),
+                            t.averageSpeedShort,
+                          ),
+                          (
+                            units.formatSpeed(state.maxSpeedMps, t),
+                            t.maximumShort,
+                          ),
+                          (formatDuration(state.elapsedTime, t), t.elapsedTime),
+                        ],
+                      ),
+                      if (message != null) ...[
+                        const SizedBox(height: KoloSpace.sm),
+                        Text(
+                          message,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: cs.error,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                  RecordingControls(
-                    status: state.status,
-                    onPause: onPause,
-                    onResume: onResume,
-                    onStop: onStop,
-                  ),
-                ],
-              ),
-              const SizedBox(height: KoloSpace.md),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    units.formatDistance(state.distanceMeters, t),
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontFeatures: koloTabularFigures,
-                    ),
-                  ),
-                  Text(
-                    t.distance,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: KoloSpace.md),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                spacing: KoloSpace.md,
-                runSpacing: KoloSpace.sm,
-                children: [
-                  MiniStat(
-                    label: t.movingTime,
-                    value: formatDuration(state.movingTime, t),
-                  ),
-                  MiniStat(
-                    label: t.elapsedTime,
-                    value: formatDuration(state.elapsedTime, t),
-                  ),
-                  MiniStat(
-                    label: t.averageSpeedShort,
-                    value: units.formatSpeed(state.avgSpeedMps, t),
-                  ),
-                  MiniStat(
-                    label: t.maximumShort,
-                    value: units.formatSpeed(state.maxSpeedMps, t),
-                  ),
-                ],
-              ),
-              const SizedBox(height: KoloSpace.md),
-              GpsStatus(
-                isAutoPaused: state.status == RecorderStatus.autoPaused,
-                accuracy: state.gpsAccuracy,
-              ),
-              if (message != null) ...[
-                const SizedBox(height: KoloSpace.sm),
-                Text(
-                  message,
-                  style: theme.textTheme.bodySmall?.copyWith(color: cs.error),
                 ),
-              ],
+              ),
+              const SizedBox(height: KoloSpace.md),
+              RecordingControls(
+                status: state.status,
+                onPause: onPause,
+                onResume: onResume,
+                onStop: onStop,
+              ),
             ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
