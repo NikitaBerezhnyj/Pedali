@@ -20,7 +20,6 @@ class RideShareCard extends StatelessWidget {
       brightness: Brightness.light,
     ).colorScheme;
     final bg = brand.primary;
-    final soft = brand.primaryContainer;
     final t = AppLocalizations.of(context)!;
 
     return MediaQuery.withNoTextScaling(
@@ -59,7 +58,10 @@ class RideShareCard extends StatelessWidget {
                     const Spacer(),
                     Text(
                       data.date,
-                      style: tt.bodySmall?.copyWith(color: soft, fontSize: 12),
+                      style: tt.bodySmall?.copyWith(
+                        color: Colors.white,
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ),
@@ -144,10 +146,7 @@ class _Stat extends StatelessWidget {
           Text(
             label,
             style: tt.labelSmall?.copyWith(
-              color: koloTheme(
-                seed: context.koloColors.seed,
-                brightness: Brightness.light,
-              ).colorScheme.primaryContainer,
+              color: Colors.white,
               fontSize: 10,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.2,

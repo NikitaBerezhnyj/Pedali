@@ -26,7 +26,6 @@ class AchievementShareCard extends StatelessWidget {
       brightness: Brightness.light,
     ).colorScheme;
     final bg = brand.primary;
-    final soft = brand.primaryContainer;
 
     return MediaQuery.withNoTextScaling(
       child: SizedBox(
@@ -79,7 +78,7 @@ class AchievementShareCard extends StatelessWidget {
                       Text(
                         completedLabel.toUpperCase(),
                         style: tt.labelSmall?.copyWith(
-                          color: soft,
+                          color: Colors.white,
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 1.2,
@@ -101,7 +100,7 @@ class AchievementShareCard extends StatelessWidget {
                       Text(
                         description,
                         textAlign: TextAlign.center,
-                        style: tt.bodyMedium?.copyWith(color: soft),
+                        style: tt.bodyMedium?.copyWith(color: Colors.white),
                       ),
                     ],
                   ),
