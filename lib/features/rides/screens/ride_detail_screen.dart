@@ -139,7 +139,7 @@ class RideDetailScreen extends ConsumerWidget {
             child: ListView(
               padding: EdgeInsets.symmetric(
                 horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-                vertical: KoloSpace.sm,
+                vertical: KoloSpace.md,
               ),
               children: [
                 RideSummaryCard(ride: ride),

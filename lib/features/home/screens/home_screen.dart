@@ -225,7 +225,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                       children: [
                         MonthCard(rides: rides),
-                        const SizedBox(height: KoloSpace.lg),
+                        const SizedBox(height: KoloSpace.md),
                         LastRideCard(ride: rides.first),
                       ],
                     ),
