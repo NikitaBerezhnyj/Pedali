@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_ground">#1A120D</color>
-    <color name="splash_icon">#FFB68F</color>
+    <color name="splash_ground">#121316</color>
+    <color name="splash_icon">#EF6C00</color>
     <color name="app_ground">#121316</color>
 </resources>

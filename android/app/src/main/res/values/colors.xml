@@ -2,8 +2,8 @@
 <resources>
     <color name="ic_launcher_background">#EF6C00</color>
     <!-- A soft tint of the seed, and the primary of the app theme. -->
-    <color name="splash_ground">#FFF8F6</color>
-    <color name="splash_icon">#9C4400</color>
+    <color name="splash_ground">#F3F3F5</color>
+    <color name="splash_icon">#EF6C00</color>
     <!-- surface of the app theme, the window behind the Flutter UI. -->
     <color name="app_ground">#F3F3F5</color>
 </resources>
