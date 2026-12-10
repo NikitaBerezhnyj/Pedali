@@ -1,6 +1,7 @@
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:pedali/features/map/widgets/map_status_bar.dart';
 import 'package:pedali/core/widgets/app_circle_button.dart';
 import 'package:pedali/features/map/domain/route_point.dart';
 import 'package:pedali/features/map/widgets/app_tile_layer.dart';
@@ -46,66 +47,68 @@ class _RouteFullscreenScreenState extends State<RouteFullscreenScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          FlutterMap(
-            mapController: _controller,
-            options: MapOptions(
-              initialCameraFit: _fit,
-              interactionOptions: const InteractionOptions(
-                flags: InteractiveFlag.all,
+    return MapStatusBar(
+      child: Scaffold(
+        body: Stack(
+          children: [
+            FlutterMap(
+              mapController: _controller,
+              options: MapOptions(
+                initialCameraFit: _fit,
+                interactionOptions: const InteractionOptions(
+                  flags: InteractiveFlag.all,
+                ),
               ),
+              children: [
+                const AppTileLayer(),
+                RouteColorLayer(segments: widget.segments),
+                RouteEndpointsLayer(segments: widget.segments.positions),
+                const AppMapAttribution(),
+              ],
             ),
-            children: [
-              const AppTileLayer(),
-              RouteColorLayer(segments: widget.segments),
-              RouteEndpointsLayer(segments: widget.segments.positions),
-              const AppMapAttribution(),
-            ],
-          ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(KoloSpace.md),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppCircleButton(
-                    icon: Icons.close_rounded,
-                    tooltip: t.close,
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                  const Spacer(),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AppCircleButton(
-                        icon: Icons.center_focus_strong_rounded,
-                        tooltip: t.showFullRoute,
-                        onPressed: () => _controller.fitCamera(_fit),
-                      ),
-                      const SizedBox(height: KoloSpace.sm),
-                      RouteColorModeButton(segments: widget.segments),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            left: 12,
-            right: 56,
-            bottom: 12,
-            child: SafeArea(
-              child: IgnorePointer(
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: RouteLegend(segments: widget.segments),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(KoloSpace.md),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppCircleButton(
+                      icon: Icons.close_rounded,
+                      tooltip: t.close,
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                    const Spacer(),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppCircleButton(
+                          icon: Icons.center_focus_strong_rounded,
+                          tooltip: t.showFullRoute,
+                          onPressed: () => _controller.fitCamera(_fit),
+                        ),
+                        const SizedBox(height: KoloSpace.sm),
+                        RouteColorModeButton(segments: widget.segments),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
-          ),
-        ],
+            Positioned(
+              left: 12,
+              right: 56,
+              bottom: 12,
+              child: SafeArea(
+                child: IgnorePointer(
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: RouteLegend(segments: widget.segments),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
