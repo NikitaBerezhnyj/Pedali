@@ -62,108 +62,115 @@ class RecordingPanel extends StatelessWidget {
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
-          child: ListView(
-            controller: scrollController,
-            padding: EdgeInsets.fromLTRB(
-              KoloSpace.lg,
-              KoloSpace.sm,
-              KoloSpace.lg,
-              MediaQuery.of(context).padding.bottom + KoloSpace.md,
-            ),
-            children: [
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: KoloSpace.md),
-                  decoration: BoxDecoration(
-                    color: cs.outlineVariant,
-                    borderRadius: BorderRadius.circular(2),
+          // Padding outside the list keeps the next row from peeking into the
+          // gesture area while the panel is collapsed.
+          child: Padding(
+            padding: EdgeInsets.only(bottom: media.padding.bottom),
+            child: ListView(
+              controller: scrollController,
+              padding: EdgeInsets.fromLTRB(
+                KoloSpace.lg,
+                KoloSpace.sm,
+                KoloSpace.lg,
+                KoloSpace.md,
+              ),
+              children: [
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    margin: const EdgeInsets.only(bottom: KoloSpace.md),
+                    decoration: BoxDecoration(
+                      color: cs.outlineVariant,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
                 ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text.rich(
-                        TextSpan(
-                          text: speed == null ? '--' : units.speedValue(speed),
-                          style: theme.textTheme.displayMedium,
-                          children: [
-                            TextSpan(
-                              text: '\u00a0${units.speedUnit(t)}',
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: cs.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                        maxLines: 1,
-                      ),
-                    ),
-                  ),
-                  RecordingControls(
-                    status: state.status,
-                    onPause: onPause,
-                    onResume: onResume,
-                    onStop: onStop,
-                  ),
-                ],
-              ),
-              const SizedBox(height: KoloSpace.md),
-              MergeSemantics(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Row(
                   children: [
-                    Text(
-                      units.formatDistance(state.distanceMeters, t),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontFeatures: koloTabularFigures,
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text.rich(
+                          TextSpan(
+                            text: speed == null
+                                ? '--'
+                                : units.speedValue(speed),
+                            style: theme.textTheme.displayMedium,
+                            children: [
+                              TextSpan(
+                                text: '\u00a0${units.speedUnit(t)}',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  color: cs.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                          maxLines: 1,
+                        ),
                       ),
                     ),
-                    Text(
-                      t.distance,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: cs.onSurfaceVariant,
-                      ),
+                    RecordingControls(
+                      status: state.status,
+                      onPause: onPause,
+                      onResume: onResume,
+                      onStop: onStop,
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: KoloSpace.md),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                spacing: KoloSpace.md,
-                runSpacing: KoloSpace.sm,
-                children: [
-                  MiniStat(
-                    label: t.movingTime,
-                    value: formatDuration(state.movingTime, t),
+                const SizedBox(height: KoloSpace.md),
+                MergeSemantics(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        units.formatDistance(state.distanceMeters, t),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontFeatures: koloTabularFigures,
+                        ),
+                      ),
+                      Text(
+                        t.distance,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
-                  MiniStat(
-                    label: t.elapsedTime,
-                    value: formatDuration(state.elapsedTime, t),
-                  ),
-                  MiniStat(
-                    label: t.averageSpeedShort,
-                    value: units.formatSpeed(state.avgSpeedMps, t),
-                  ),
-                  MiniStat(
-                    label: t.maximumShort,
-                    value: units.formatSpeed(state.maxSpeedMps, t),
-                  ),
-                ],
-              ),
-              const SizedBox(height: KoloSpace.md),
-              GpsStatus(
-                isAutoPaused: state.status == RecorderStatus.autoPaused,
-                accuracy: state.gpsAccuracy,
-                locationError: state.locationError,
-              ),
-            ],
+                ),
+                const SizedBox(height: KoloSpace.md),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: KoloSpace.md,
+                  runSpacing: KoloSpace.sm,
+                  children: [
+                    MiniStat(
+                      label: t.movingTime,
+                      value: formatDuration(state.movingTime, t),
+                    ),
+                    MiniStat(
+                      label: t.elapsedTime,
+                      value: formatDuration(state.elapsedTime, t),
+                    ),
+                    MiniStat(
+                      label: t.averageSpeedShort,
+                      value: units.formatSpeed(state.avgSpeedMps, t),
+                    ),
+                    MiniStat(
+                      label: t.maximumShort,
+                      value: units.formatSpeed(state.maxSpeedMps, t),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: KoloSpace.md),
+                GpsStatus(
+                  isAutoPaused: state.status == RecorderStatus.autoPaused,
+                  accuracy: state.gpsAccuracy,
+                  locationError: state.locationError,
+                ),
+              ],
+            ),
           ),
         );
       },
