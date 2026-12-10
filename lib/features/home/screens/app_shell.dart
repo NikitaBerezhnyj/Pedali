@@ -22,7 +22,7 @@ class AppShell extends ConsumerWidget {
         (
           icon: Icons.home_rounded,
           label: t.navHome,
-          screen: const HomeScreen(),
+          screen: const ScaffoldMessenger(child: HomeScreen()),
         ),
         (
           icon: Icons.route_rounded,
