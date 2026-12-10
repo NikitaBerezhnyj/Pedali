@@ -22,6 +22,7 @@ class AppShell extends ConsumerWidget {
         (
           icon: Icons.home_rounded,
           label: t.navHome,
+          // Its own messenger keeps a snackbar above the start button.
           screen: const ScaffoldMessenger(child: HomeScreen()),
         ),
         (
