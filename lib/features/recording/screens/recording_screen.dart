@@ -115,9 +115,13 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
 
-    final s = ref.watch(recorderControllerProvider);
+    // Elapsed time ticks every second, so only the panel watches the whole state.
+    final saving = ref.watch(
+      recorderControllerProvider.select(
+        (s) => s.status == RecorderStatus.saving,
+      ),
+    );
     final c = ref.read(recorderControllerProvider.notifier);
-    final units = ref.watch(unitsProvider);
 
     ref.listen(recorderControllerProvider, (previous, next) {
       if (_followMe && next.currentPosition != null) {
@@ -130,23 +134,32 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     const gapAboveSheet = 56.0;
 
     return PopScope(
-      canPop: s.status != RecorderStatus.saving,
+      canPop: !saving,
       child: MapStatusBar(
         child: Scaffold(
           body: Stack(
             fit: StackFit.expand,
             children: [
-              RecordingMap(
-                mapController: _mapController,
-                sheetController: _sheetController,
-                initialPosition:
-                    s.currentPosition ?? const LatLng(50.45, 30.52),
-                trackPoints: s.trackPoints,
-                currentPosition: s.currentPosition,
-                onPositionChanged: (position, hasGesture) {
-                  if (hasGesture && _followMe) {
-                    setState(() => _followMe = false);
-                  }
+              Consumer(
+                builder: (context, ref, _) {
+                  final (track, position) = ref.watch(
+                    recorderControllerProvider.select(
+                      (s) => (s.trackPoints, s.currentPosition),
+                    ),
+                  );
+
+                  return RecordingMap(
+                    mapController: _mapController,
+                    sheetController: _sheetController,
+                    initialPosition: position ?? const LatLng(50.45, 30.52),
+                    trackPoints: track,
+                    currentPosition: position,
+                    onPositionChanged: (_, hasGesture) {
+                      if (hasGesture && _followMe) {
+                        setState(() => _followMe = false);
+                      }
+                    },
+                  );
                 },
               ),
               Positioned(
@@ -175,16 +188,20 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
                   child: AppCircleButton(
                     icon: Icons.my_location_rounded,
                     tooltip: t.myLocation,
-                    onPressed: () => _recenter(s.currentPosition),
+                    onPressed: () => _recenter(
+                      ref.read(recorderControllerProvider).currentPosition,
+                    ),
                   ),
                 ),
-              RecordingPanel(
-                sheetController: _sheetController,
-                state: s,
-                units: units,
-                onPause: c.pause,
-                onResume: c.resume,
-                onStop: _confirmStop,
+              Consumer(
+                builder: (context, ref, _) => RecordingPanel(
+                  sheetController: _sheetController,
+                  state: ref.watch(recorderControllerProvider),
+                  units: ref.watch(unitsProvider),
+                  onPause: c.pause,
+                  onResume: c.resume,
+                  onStop: _confirmStop,
+                ),
               ),
             ],
           ),
