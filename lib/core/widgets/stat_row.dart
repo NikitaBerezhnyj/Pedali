@@ -14,6 +14,10 @@ class StatRow extends StatelessWidget {
     final valueStyle =
         (large ? theme.textTheme.headlineSmall : theme.textTheme.titleMedium)
             ?.copyWith(fontFeatures: koloTabularFigures);
+    // Fixed, so a value scaled down to fit leaves its label in line.
+    final valueHeight = MediaQuery.textScalerOf(
+      context,
+    ).scale(valueStyle!.fontSize! * valueStyle.height!);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,9 +29,12 @@ class StatRow extends StatelessWidget {
               child: MergeSemantics(
                 child: Column(
                   children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(value, style: valueStyle),
+                    SizedBox(
+                      height: valueHeight,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(value, style: valueStyle),
+                      ),
                     ),
                     Text(
                       label,
