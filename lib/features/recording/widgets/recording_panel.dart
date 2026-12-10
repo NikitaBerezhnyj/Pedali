@@ -62,8 +62,10 @@ class RecordingPanel extends StatelessWidget {
           return Material(
             color: cs.surfaceContainerHigh,
             clipBehavior: Clip.antiAlias,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: KoloRadius.container.topLeft,
+              ),
             ),
             // Padding outside the list keeps the next row from peeking into the
             // gesture area while the panel is collapsed.

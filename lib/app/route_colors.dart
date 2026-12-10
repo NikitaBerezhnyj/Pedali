@@ -6,6 +6,7 @@ class RouteColors extends ThemeExtension<RouteColors> {
   const RouteColors({required this.start, required this.end});
 
   factory RouteColors.of(Brightness brightness) => RouteColors(
+    // The same in both themes, because map tiles do not follow the theme.
     start: const Color(0xFF616161),
     end: brightness == Brightness.light
         ? const Color(0xFFFF6D00)
