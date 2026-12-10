@@ -142,6 +142,8 @@ class RideDetailScreen extends ConsumerWidget {
                 vertical: KoloSpace.sm,
               ),
               children: [
+                RideSummaryCard(ride: ride),
+                const SizedBox(height: KoloSpace.md),
                 KoloAsyncView(
                   value: ref.watch(routePointsProvider(rideId)),
                   loading: const KoloSkeleton(
@@ -160,8 +162,6 @@ class RideDetailScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: KoloSpace.md),
-                RideSummaryCard(ride: ride),
                 if (held.isNotEmpty) ...[
                   const SizedBox(height: KoloSpace.md),
                   KoloSection(

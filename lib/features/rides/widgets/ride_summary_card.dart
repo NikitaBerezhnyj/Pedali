@@ -8,6 +8,7 @@ import 'package:pedali/core/widgets/stat_row.dart';
 import 'package:pedali/features/settings/providers/units_provider.dart';
 import 'package:pedali/l10n/app_localizations.dart';
 
+/// The distance, three numbers worth comparing, and the rest in one quiet line.
 class RideSummaryCard extends ConsumerWidget {
   const RideSummaryCard({super.key, required this.ride});
 
@@ -16,24 +17,30 @@ class RideSummaryCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
     final t = AppLocalizations.of(context)!;
     final units = ref.watch(unitsProvider);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+
+    final climbed = ride.elevationGainMeters > 0;
+    final maxSpeed = units.formatSpeed(ride.maxSpeedMps, t);
+    final totalTime = formatDuration(
+      Duration(milliseconds: ride.elapsedTimeMs),
+      t,
+    );
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: KoloSpace.md,
-          vertical: KoloSpace.lg,
-        ),
+        padding: const EdgeInsets.all(KoloSpace.md),
         child: Column(
           children: [
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
                 units.formatDistance(ride.distanceMeters, t),
-                style: theme.textTheme.displayMedium?.copyWith(
-                  color: cs.primary,
+                style: theme.textTheme.displaySmall?.copyWith(
+                  color: theme.colorScheme.primary,
                 ),
               ),
             ),
@@ -41,37 +48,33 @@ class RideSummaryCard extends ConsumerWidget {
               '${formatRideDay(ride.startedAt, locale: t.localeName)} · '
               '${formatTime(ride.startedAt, locale: t.localeName)}',
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: cs.onSurfaceVariant,
-              ),
+              style: muted,
             ),
             const SizedBox(height: KoloSpace.md),
-            const Divider(),
-            const SizedBox(height: KoloSpace.md),
             StatRow(
-              large: true,
               stats: [
                 (
                   formatDuration(Duration(milliseconds: ride.movingTimeMs), t),
                   t.movingTime,
                 ),
-                (
-                  formatDuration(Duration(milliseconds: ride.elapsedTimeMs), t),
-                  t.totalTime,
-                ),
-              ],
-            ),
-            const SizedBox(height: KoloSpace.md),
-            StatRow(
-              stats: [
                 (units.formatSpeed(ride.avgSpeedMps, t), t.averageSpeed),
-                (units.formatSpeed(ride.maxSpeedMps, t), t.maximumSpeed),
-                if (ride.elevationGainMeters > 0)
+                if (climbed)
                   (
                     units.formatAltitude(ride.elevationGainMeters, t),
                     t.elevationGain,
-                  ),
+                  )
+                else
+                  (maxSpeed, t.maximumSpeed),
               ],
+            ),
+            const Divider(height: KoloSpace.lg),
+            Text(
+              [
+                '${t.totalTime}: $totalTime',
+                if (climbed) '${t.maximumSpeed}: $maxSpeed',
+              ].join(' · '),
+              textAlign: TextAlign.center,
+              style: muted,
             ),
           ],
         ),

@@ -10,7 +10,8 @@ Seed `#EF6C00` (`PedaliApp.seed`). A warm seed, so buttons and marks are the ico
 
 - Tabs, as in Bloody: Home (this month's distance, the last ride, the start button), Rides (by month), Progress (statistics and achievements).
 - A finished ride opens its details; newly unlocked achievements open over them.
-- Recording: the map above a fixed panel with one big speed. Nothing is dragged or hidden while riding.
+- Recording: the map under a sheet that drags between collapsed, default and half height.
+- Ride details: the numbers, then the map, then the records the ride holds.
 
 ## Domain colors
 
@@ -20,6 +21,6 @@ Seed `#EF6C00` (`PedaliApp.seed`). A warm seed, so buttons and marks are the ico
 
 ## Own components
 
-- `AppCircleButton`: round controls of the recording and map screens. Over a map it has an outline instead of a shadow. The recording toggle is 80dp.
+- `AppCircleButton`: round controls of the recording and map screens. Over a map it has an outline instead of a shadow.
 - `StatRow`: equal columns of a value over its label.
 - Share cards: fixed 360dp images in the light accent, whatever the app theme is.
