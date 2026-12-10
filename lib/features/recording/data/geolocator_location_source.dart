@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:pedali/features/recording/domain/location_source.dart';
 import 'package:pedali/features/rides/domain/gps_track_point.dart';
@@ -34,18 +35,27 @@ class GeolocatorLocationSource implements LocationSource {
 
   @override
   Stream<GPSTrackPoint> positions({required String notificationText}) {
-    final settings = AndroidSettings(
-      accuracy: LocationAccuracy.best,
-      distanceFilter: 0,
-      intervalDuration: const Duration(seconds: 1),
-      foregroundNotificationConfig: ForegroundNotificationConfig(
-        notificationTitle: 'Pedali',
-        notificationText: notificationText,
-        enableWakeLock: true,
-        setOngoing: true,
-        notificationIcon: const AndroidResource(name: 'ic_notification'),
-      ),
-    );
+    final settings = defaultTargetPlatform == TargetPlatform.iOS
+        ? AppleSettings(
+            accuracy: LocationAccuracy.best,
+            distanceFilter: 0,
+            activityType: ActivityType.fitness,
+            pauseLocationUpdatesAutomatically: false,
+            allowBackgroundLocationUpdates: true,
+            showBackgroundLocationIndicator: true,
+          )
+        : AndroidSettings(
+            accuracy: LocationAccuracy.best,
+            distanceFilter: 0,
+            intervalDuration: const Duration(seconds: 1),
+            foregroundNotificationConfig: ForegroundNotificationConfig(
+              notificationTitle: 'Pedali',
+              notificationText: notificationText,
+              enableWakeLock: true,
+              setOngoing: true,
+              notificationIcon: const AndroidResource(name: 'ic_notification'),
+            ),
+          );
     return Geolocator.getPositionStream(
       locationSettings: settings,
     ).map(_toPoint);
