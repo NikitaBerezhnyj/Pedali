@@ -52,7 +52,7 @@
   "finish": "Finalizar",
   "pause": "Pausa",
   "resume": "Continuar",
-  "distance": "Distancia",
+  "distance": "distancia",
   "movingTime": "Tiempo en movimiento",
   "elapsedTime": "Tiempo total",
   "averageSpeedShort": "Vel. media",

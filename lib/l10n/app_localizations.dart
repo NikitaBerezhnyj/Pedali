@@ -321,7 +321,7 @@ abstract class AppLocalizations {
   /// No description provided for @distance.
   ///
   /// In en, this message translates to:
-  /// **'Distance'**
+  /// **'distance'**
   String get distance;
 
   /// No description provided for @movingTime.

@@ -131,7 +131,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get resume => 'Reprendre';
 
   @override
-  String get distance => 'Distance';
+  String get distance => 'distance';
 
   @override
   String get movingTime => 'Temps en mouvement';

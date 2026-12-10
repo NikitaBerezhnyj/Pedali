@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum AppCircleButtonVariant { surface, primary, destructive }
+enum AppCircleButtonVariant { surface, tonal, destructive }
 
 /// A round control of the recording and map screens.
 class AppCircleButton extends StatelessWidget {
@@ -10,14 +10,12 @@ class AppCircleButton extends StatelessWidget {
     required this.onPressed,
     this.variant = AppCircleButtonVariant.surface,
     this.tooltip,
-    this.size = 48,
   });
 
   final IconData icon;
   final VoidCallback? onPressed;
   final AppCircleButtonVariant variant;
   final String? tooltip;
-  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +28,9 @@ class AppCircleButton extends StatelessWidget {
         cs.onSurface,
         BorderSide(color: cs.outline),
       ),
-      AppCircleButtonVariant.primary => (
-        cs.primary,
-        cs.onPrimary,
+      AppCircleButtonVariant.tonal => (
+        cs.secondaryContainer,
+        cs.onSecondaryContainer,
         BorderSide.none,
       ),
       AppCircleButtonVariant.destructive => (
@@ -50,8 +48,6 @@ class AppCircleButton extends StatelessWidget {
         backgroundColor: background,
         foregroundColor: foreground,
         side: side,
-        fixedSize: Size.square(size),
-        iconSize: size / 2,
       ),
     );
   }

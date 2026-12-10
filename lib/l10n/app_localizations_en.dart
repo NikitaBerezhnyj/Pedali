@@ -130,7 +130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resume => 'Resume';
 
   @override
-  String get distance => 'Distance';
+  String get distance => 'distance';
 
   @override
   String get movingTime => 'Moving time';

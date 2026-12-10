@@ -130,7 +130,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get resume => 'Продовжити';
 
   @override
-  String get distance => 'Дистанція';
+  String get distance => 'дистанція';
 
   @override
   String get movingTime => 'Час у русі';

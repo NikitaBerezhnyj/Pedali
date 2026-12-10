@@ -6,7 +6,6 @@ import 'package:latlong2/latlong.dart';
 import 'package:pedali/core/widgets/app_circle_button.dart';
 import 'package:pedali/features/recording/domain/recorder_state.dart';
 import 'package:pedali/features/recording/providers/recorder_controller_provider.dart';
-import 'package:pedali/features/recording/widgets/gps_status.dart';
 import 'package:pedali/features/recording/widgets/recording_map.dart';
 import 'package:pedali/features/recording/widgets/recording_panel.dart';
 import 'package:pedali/features/settings/providers/keep_screen_on_provider.dart';
@@ -23,6 +22,7 @@ class RecordingScreen extends ConsumerStatefulWidget {
 
 class _RecordingScreenState extends ConsumerState<RecordingScreen> {
   final _mapController = MapController();
+  final _sheetController = DraggableScrollableController();
 
   bool _followMe = true;
 
@@ -37,6 +37,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
 
   @override
   void dispose() {
+    _sheetController.dispose();
     WakelockPlus.disable();
     super.dispose();
   }
@@ -83,9 +84,6 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
           content: Text(t.shortRideMessage),
           actions: [
             TextButton(
-              style: TextButton.styleFrom(
-                foregroundColor: Theme.of(dialog).colorScheme.error,
-              ),
               onPressed: () => Navigator.pop(dialog, false),
               child: Text(t.discardRide),
             ),
@@ -124,81 +122,62 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       }
     });
 
+    final screenHeight = MediaQuery.of(context).size.height;
+    const gapAboveSheet = KoloSpace.md;
+
     return PopScope(
       canPop: s.status != RecorderStatus.saving,
       child: Scaffold(
-        body: Column(
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            Expanded(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  RecordingMap(
-                    mapController: _mapController,
-                    initialPosition:
-                        s.currentPosition ?? const LatLng(50.45, 30.52),
-                    trackPoints: s.trackPoints,
-                    currentPosition: s.currentPosition,
-                    onPositionChanged: (position, hasGesture) {
-                      if (hasGesture && _followMe) {
-                        setState(() => _followMe = false);
-                      }
-                    },
-                  ),
-                  SafeArea(
-                    bottom: false,
-                    child: Padding(
-                      padding: const EdgeInsets.all(KoloSpace.sm),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AppCircleButton(
-                            icon: Icons.arrow_back_rounded,
-                            tooltip: MaterialLocalizations.of(
-                              context,
-                            ).backButtonTooltip,
-                            onPressed: () => Navigator.maybePop(context),
-                          ),
-                          const SizedBox(width: KoloSpace.sm),
-                          Expanded(
-                            child: Align(
-                              alignment: Alignment.topRight,
-                              child: GpsStatus(
-                                isAutoPaused:
-                                    s.status == RecorderStatus.autoPaused,
-                                accuracy: s.gpsAccuracy,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  // Sits above the map attribution, which must stay reachable.
-                  if (!_followMe)
-                    Positioned(
-                      right: 12,
-                      bottom: 56,
-                      child: AppCircleButton(
-                        icon: Icons.my_location_rounded,
-                        tooltip: t.myLocation,
-                        onPressed: () => _recenter(s.currentPosition),
-                      ),
-                    ),
-                ],
+            RecordingMap(
+              mapController: _mapController,
+              initialPosition: s.currentPosition ?? const LatLng(50.45, 30.52),
+              trackPoints: s.trackPoints,
+              currentPosition: s.currentPosition,
+              onPositionChanged: (position, hasGesture) {
+                if (hasGesture && _followMe) {
+                  setState(() => _followMe = false);
+                }
+              },
+            ),
+            Positioned(
+              top: MediaQuery.of(context).padding.top + KoloSpace.sm,
+              left: 12,
+              child: AppCircleButton(
+                icon: Icons.arrow_back_rounded,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                onPressed: () => Navigator.maybePop(context),
               ),
             ),
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(context).height * 0.6,
+            if (!_followMe)
+              AnimatedBuilder(
+                animation: _sheetController,
+                builder: (context, child) {
+                  final sheetExtent = _sheetController.isAttached
+                      ? _sheetController.size
+                      : RecordingPanel.sheetInitial;
+
+                  return Positioned(
+                    right: 12,
+                    bottom: screenHeight * sheetExtent + gapAboveSheet,
+                    child: child!,
+                  );
+                },
+                child: AppCircleButton(
+                  icon: Icons.my_location_rounded,
+                  tooltip: t.myLocation,
+                  onPressed: () => _recenter(s.currentPosition),
+                ),
               ),
-              child: RecordingPanel(
-                state: s,
-                units: units,
-                onPause: c.pause,
-                onResume: c.resume,
-                onStop: _confirmStop,
-              ),
+            RecordingPanel(
+              sheetController: _sheetController,
+              state: s,
+              units: units,
+              onPause: c.pause,
+              onResume: c.resume,
+              onStop: _confirmStop,
             ),
           ],
         ),
