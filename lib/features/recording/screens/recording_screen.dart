@@ -126,7 +126,8 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     });
 
     final screenHeight = MediaQuery.of(context).size.height;
-    const gapAboveSheet = KoloSpace.md;
+    // Clears the attribution button under it.
+    const gapAboveSheet = 56.0;
 
     return PopScope(
       canPop: s.status != RecorderStatus.saving,
@@ -136,6 +137,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
           children: [
             RecordingMap(
               mapController: _mapController,
+              sheetController: _sheetController,
               initialPosition: s.currentPosition ?? const LatLng(50.45, 30.52),
               trackPoints: s.trackPoints,
               currentPosition: s.currentPosition,

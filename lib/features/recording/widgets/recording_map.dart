@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:pedali/features/map/widgets/app_tile_layer.dart';
 import 'package:pedali/features/map/widgets/position_marker.dart';
 import 'package:pedali/features/map/widgets/route_map.dart';
+import 'package:pedali/features/recording/widgets/recording_panel.dart';
 
 class RecordingMap extends StatelessWidget {
   const RecordingMap({
@@ -13,6 +14,7 @@ class RecordingMap extends StatelessWidget {
     required this.trackPoints,
     required this.currentPosition,
     required this.onPositionChanged,
+    required this.sheetController,
   });
 
   final MapController mapController;
@@ -20,6 +22,7 @@ class RecordingMap extends StatelessWidget {
   final List<LatLng> trackPoints;
   final LatLng? currentPosition;
   final void Function(MapCamera camera, bool hasGesture) onPositionChanged;
+  final DraggableScrollableController sheetController;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +38,25 @@ class RecordingMap extends StatelessWidget {
         RoutePolylineLayer(segments: [trackPoints]),
         if (currentPosition != null)
           PositionMarkerLayer(position: currentPosition!),
-        const AppMapAttribution(),
+        // The licences require it in sight, so it rides above the panel.
+        AnimatedBuilder(
+          animation: sheetController,
+          builder: (context, child) => Padding(
+            padding: EdgeInsets.only(
+              bottom:
+                  MediaQuery.sizeOf(context).height *
+                  (sheetController.isAttached
+                      ? sheetController.size
+                      : RecordingPanel.sheetInitial),
+            ),
+            child: child,
+          ),
+          child: MediaQuery.removePadding(
+            context: context,
+            removeBottom: true,
+            child: const AppMapAttribution(),
+          ),
+        ),
       ],
     );
   }
