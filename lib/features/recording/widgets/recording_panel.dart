@@ -78,9 +78,20 @@ class RecordingPanel extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        speed == null ? '--' : units.formatSpeed(speed, t),
-                        style: theme.textTheme.displaySmall,
+                      child: Text.rich(
+                        TextSpan(
+                          text: speed == null ? '--' : units.speedValue(speed),
+                          style: theme.textTheme.displayMedium,
+                          children: [
+                            TextSpan(
+                              text: '\u00a0${units.speedUnit(t)}',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: cs.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                        maxLines: 1,
                       ),
                     ),
                   ),
@@ -93,22 +104,24 @@ class RecordingPanel extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: KoloSpace.md),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    units.formatDistance(state.distanceMeters, t),
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontFeatures: koloTabularFigures,
+              MergeSemantics(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      units.formatDistance(state.distanceMeters, t),
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontFeatures: koloTabularFigures,
+                      ),
                     ),
-                  ),
-                  Text(
-                    t.distance,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurfaceVariant,
+                    Text(
+                      t.distance,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: cs.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: KoloSpace.md),
               Wrap(

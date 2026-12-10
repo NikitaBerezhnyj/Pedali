@@ -39,7 +39,7 @@ class RecordingControls extends StatelessWidget {
               tooltip: t.pause,
               onPressed: onPause,
             ),
-            const SizedBox(width: KoloSpace.sm),
+            const SizedBox(width: KoloSpace.md),
             stop,
           ],
         );
@@ -53,7 +53,7 @@ class RecordingControls extends StatelessWidget {
               tooltip: t.resume,
               onPressed: onResume,
             ),
-            const SizedBox(width: KoloSpace.sm),
+            const SizedBox(width: KoloSpace.md),
             stop,
           ],
         );
