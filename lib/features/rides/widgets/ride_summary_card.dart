@@ -40,7 +40,7 @@ class RideSummaryCard extends ConsumerWidget {
               child: Text(
                 units.formatDistance(ride.distanceMeters, t),
                 style: theme.textTheme.displaySmall?.copyWith(
-                  color: theme.colorScheme.primary,
+                  color: context.koloColors.accent,
                 ),
               ),
             ),

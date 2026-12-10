@@ -43,7 +43,7 @@ class MonthCard extends ConsumerWidget {
                     child: Text(
                       units.distanceValue(month.distanceMeters),
                       style: theme.textTheme.displayLarge?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: context.koloColors.accent,
                       ),
                     ),
                   ),
