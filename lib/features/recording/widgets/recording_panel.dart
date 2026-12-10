@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:pedali/core/utils/format.dart';
@@ -26,7 +28,6 @@ class RecordingPanel extends StatelessWidget {
   final VoidCallback onResume;
   final VoidCallback onStop;
 
-  static const sheetMin = 0.10;
   static const sheetInitial = 0.30;
   static const sheetMax = 0.5;
 
@@ -38,13 +39,22 @@ class RecordingPanel extends StatelessWidget {
 
     final speed = state.currentSpeedMps;
 
+    // Collapsed keeps the handle, the speed and the buttons clear of the
+    // system gesture area at any text size.
+    final media = MediaQuery.of(context);
+    final speedRow = math.max(48.0, media.textScaler.scale(52));
+    final sheetMin =
+        ((28 + speedRow + KoloSpace.sm + media.padding.bottom) /
+                media.size.height)
+            .clamp(0.1, 0.25);
+
     return DraggableScrollableSheet(
       controller: sheetController,
       initialChildSize: sheetInitial,
       minChildSize: sheetMin,
       maxChildSize: sheetMax,
       snap: true,
-      snapSizes: const [sheetMin, sheetInitial],
+      snapSizes: [sheetMin, sheetInitial],
       builder: (context, scrollController) {
         return Material(
           color: cs.surfaceContainerHigh,
