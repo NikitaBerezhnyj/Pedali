@@ -31,7 +31,7 @@ class ActiveRideBanner extends ConsumerWidget {
         0,
       ),
       child: Material(
-        color: cs.primaryContainer,
+        color: theme.cardTheme.color,
         borderRadius: KoloRadius.inner,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -56,7 +56,6 @@ class ActiveRideBanner extends ConsumerWidget {
                         s.isRecording ? t.rideInProgress : t.ridePaused,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: cs.onPrimaryContainer,
                         ),
                       ),
                       const SizedBox(height: KoloSpace.xs),
@@ -64,13 +63,13 @@ class ActiveRideBanner extends ConsumerWidget {
                         '${units.formatDistance(s.distanceMeters, t)} · '
                         '${formatDuration(s.elapsedTime, t)}',
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: cs.onPrimaryContainer,
+                          color: cs.onSurfaceVariant,
                         ),
                       ),
                     ],
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, color: cs.onPrimaryContainer),
+                Icon(Icons.chevron_right_rounded, color: cs.onSurfaceVariant),
               ],
             ),
           ),
